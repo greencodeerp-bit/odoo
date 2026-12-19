@@ -3,20 +3,25 @@ import { Many2XAutocomplete } from "@web/views/fields/relational_utils";
 import { SelectCreateDialog } from "@web/views/view_dialogs/select_create_dialog";
 import { WebClient } from "@web/webclient/webclient";
 
-import { expect, getFixture, test } from "@odoo/hoot";
 import {
+    animationFrame,
     click,
+    Deferred,
     edit,
+    expect,
+    getFixture,
+    mockDate,
     press,
     queryAll,
     queryAllTexts,
     queryAllValues,
     queryAttribute,
     queryFirst,
+    runAllTimers,
     select,
+    test,
     waitFor,
-} from "@odoo/hoot-dom";
-import { animationFrame, mockDate, runAllTimers } from "@odoo/hoot-mock";
+} from "@odoo/hoot";
 import {
     getPickerApplyButton,
     getPickerCell,
@@ -29,6 +34,7 @@ import {
     defineModels,
     fields,
     getService,
+    makeServerError,
     models,
     mountView,
     mountWithCleanup,
@@ -528,12 +534,10 @@ test("properties: selection", async () => {
         "Selection"
     );
 
-    const getOptions = () => {
-        return queryAll(".o_property_field_popover .o_field_property_selection_option");
-    };
-    const getOptionsValues = () => {
-        return queryAllValues(".o_property_field_popover .o_field_property_selection_option input");
-    };
+    const getOptions = () =>
+        queryAll(".o_property_field_popover .o_field_property_selection_option");
+    const getOptionsValues = () =>
+        queryAllValues(".o_property_field_popover .o_field_property_selection_option input");
 
     // Create a new selection option
     await click(".o_field_property_selection .fa-plus");
@@ -590,13 +594,12 @@ test("properties: selection", async () => {
         message: "Should have added a new option at the correct spot",
     });
 
-    const getOptionDraggableElement = (index) => {
-        return queryFirst(
+    const getOptionDraggableElement = (index) =>
+        queryFirst(
             `.o_field_property_selection_option:nth-child(${
                 index + 1
             }) .o_field_property_selection_drag`
         );
-    };
 
     await contains(getOptionDraggableElement(0)).dragAndDrop(getOptionDraggableElement(2));
     expect(getOptionsValues()).toEqual(["C", "New option 2", "A", "New option"]);
@@ -943,6 +946,59 @@ test("properties: many2one", async () => {
     );
 });
 
+test.tags("desktop");
+test("properties: a relational property with an unevaluable domain shows no record count", async () => {
+    onRpc(({ method, model }) => {
+        if (method === "has_access") {
+            return true;
+        } else if (method === "get_available_models" && model === "ir.model") {
+            return [{ model: "res.users", display_name: "User" }];
+        } else if (method === "fields_get" && model === "res.users") {
+            return { name: { searchable: true, string: "Name", type: "char" } };
+        } else if (method === "search_count" && model === "res.users") {
+            throw makeServerError({ message: "Wrong path" });
+        }
+    });
+
+    await mountView({
+        type: "form",
+        resModel: "partner",
+        resId: 2,
+        arch: /* xml */ `
+            <form>
+                <sheet>
+                    <group>
+                        <field name="company_id"/>
+                        <field name="properties"/>
+                    </group>
+                </sheet>
+            </form>`,
+    });
+
+    for (const propertyType of ["many2one", "many2many"]) {
+        await click(".o_property_field:nth-child(2) .o_field_property_open_popover");
+        await waitFor(".o_property_field_popover");
+        const popover = queryFirst(".o_property_field_popover");
+        await changeType(propertyType);
+
+        // Selecting the model triggers the matching-records count, which fails here.
+        await click(".o_field_property_definition_model input", { root: popover });
+        await animationFrame();
+        await click(".o_field_property_definition_model .ui-menu-item:first-child", {
+            root: popover,
+        });
+        await animationFrame();
+
+        expect(".o_property_field_popover").toHaveCount(1, {
+            message: `the ${propertyType} property editor stays open`,
+        });
+        expect(queryFirst(".o_property_field_popover").textContent).not.toInclude("record(s)", {
+            message: "no matching record count is shown when the domain cannot be evaluated",
+        });
+        await closePopover();
+    }
+});
+
 /**
  * Test the properties many2many
  */
@@ -1051,7 +1107,7 @@ test("properties: many2many", async () => {
  * modal should correspond to the selected model and should be updated dynamically.
  */
 test.tags("desktop");
-test("properties: many2one 'Search more...'", async () => {
+test("properties: many2one 'Search more...' +  internal link save keeps data", async () => {
     onRpc(({ method, model }) => {
         if (["has_access", "has_group"].includes(method)) {
             return true;
@@ -1065,6 +1121,8 @@ test("properties: many2one 'Search more...'", async () => {
                 { model: "partner", display_name: "Partner" },
                 { model: "res.users", display_name: "User" },
             ];
+        } else if (method === "get_formview_id") {
+            return false;
         }
     });
 
@@ -1092,6 +1150,14 @@ test("properties: many2one 'Search more...'", async () => {
             <field name="id"/>
             <field name="display_name"/>
         </list>`;
+    User._views[["form", false]] = /* xml */ `
+        <form>
+            <sheet>
+                <group>
+                    <field name="display_name"/>
+                </group>
+            </sheet>
+        </form>`;
     User._views[["list", false]] = /* xml */ `
         <list>
             <field name="id"/>
@@ -1161,6 +1227,21 @@ test("properties: many2one 'Search more...'", async () => {
     await animationFrame();
     // Checking the model loaded
     expect.verifySteps(["res.users"]);
+
+    // Select the first value
+    await click(".o_list_table tbody tr:first-child td[name='display_name']");
+    await animationFrame();
+
+    // Click on external button
+    await click(".o_properties_external_button");
+    await animationFrame();
+
+    // Click on Save & close button
+    await click(".modal .o_form_button_save");
+    await animationFrame();
+
+    // Check that value does not disappear
+    expect(".o_field_property_definition_value input").toHaveValue("Alice");
 });
 
 test("properties: date(time) property manipulations", async () => {
@@ -1925,6 +2006,35 @@ test("properties: discard changes", async () => {
     expect(".o_property_field:first-child input").toHaveValue("char value");
 });
 
+test("properties: quick successive changes are all saved", async () => {
+    Partner._onChanges.properties = () => {};
+    const onchangeDef = new Deferred();
+    onRpc("onchange", async () => {
+        await onchangeDef;
+    });
+    onRpc("has_access", () => true);
+    onRpc("web_save", ({ args }) => {
+        expect.step(args[1].properties.map((property) => property.value));
+    });
+    await mountView({
+        type: "form",
+        resModel: "partner",
+        resId: 1,
+        arch: /* xml */ `
+            <form>
+                <field name="company_id"/>
+                <field name="properties"/>
+            </form>`,
+    });
+    // the second change is made while the onchange of the first is pending
+    await contains(".o_property_field:first-child input").edit("char updated");
+    await contains(".o_property_field:nth-child(2) select").select("a");
+    onchangeDef.resolve();
+    await animationFrame();
+    await clickSave();
+    expect.verifySteps([["char updated", "a", false, false]]);
+});
+
 // ---------------------------------------------------
 // Test the properties groups
 // ---------------------------------------------------
@@ -2098,11 +2208,8 @@ test("properties: separators move properties", async () => {
     await makePropertiesGroupView([false, true, true, false, true, true, false]);
 
     // return true if the given separator is folded
-    const foldState = (separatorName) => {
-        return !queryFirst(
-            `div[property-name='${separatorName}'] .o_field_property_label .fa-caret-down`
-        );
-    };
+    const foldState = (separatorName) =>
+        !queryFirst(`div[property-name='${separatorName}'] .o_field_property_label .fa-caret-down`);
 
     const assertFolded = (values) => {
         expect(values.length).toBe(4);
@@ -2283,9 +2390,8 @@ test("properties: separators drag and drop", async () => {
         ],
     ]);
 
-    const getPropertyHandleElement = (propertyName) => {
-        return queryFirst(`*[property-name='${propertyName}'] .oi-draggable`);
-    };
+    const getPropertyHandleElement = (propertyName) =>
+        queryFirst(`*[property-name='${propertyName}'] .oi-draggable`);
 
     // if we move properties inside the same column, do not generate the group
     await contains(getPropertyHandleElement("property_1"), { visible: false }).dragAndDrop(
@@ -2592,5 +2698,52 @@ test("properties: split, moving property from 1st group to 2nd", async () => {
             ["Property 3", "property_3"],
             ["Property 6", "property_6"],
         ],
+    ]);
+});
+
+test.tags("desktop");
+test("properties: Create a property with an onchange methods", async () => {
+    expect.errors(0);
+    for (const record of Partner._records) {
+        record.properties = {};
+    }
+    ResCompany._records[0].definitions = [];
+    Partner._onChanges.properties = () => {};
+    onRpc("onchange", async () => {
+        expect.step("on_change_called");
+        await new Promise((resolve) => setTimeout(resolve, 100));
+    });
+
+    onRpc("has_access", () => true);
+    patchWithCleanup(PropertiesField.prototype, {
+        onPropertyCreate() {
+            expect.step("onPropertyCreate");
+            return super.onPropertyCreate(...arguments);
+        },
+        _openPropertyDefinition() {
+            expect.step("_openPropertyDefinition");
+            return super._openPropertyDefinition(...arguments);
+        },
+    });
+    await mountView({
+        type: "form",
+        resModel: "partner",
+        resId: 1,
+        arch: `
+            <form>
+                <field name="company_id"/>
+                <field name="properties"/>
+            </form>`,
+        actionMenus: {},
+    });
+    await toggleActionMenu();
+    await contains(".o_popover span .fa-cogs").click();
+    await runAllTimers();
+    await closePopover();
+    expect.verifySteps([
+        "onPropertyCreate",
+        "on_change_called",
+        "_openPropertyDefinition",
+        "on_change_called",
     ]);
 });

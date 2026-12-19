@@ -1,10 +1,12 @@
 import { useOwnDebugContext } from "@web/core/debug/debug_context";
+import { Deferred } from "@web/core/utils/concurrency";
 import { DebugMenu } from "@web/core/debug/debug_menu";
 import { localization } from "@web/core/l10n/localization";
 import { MainComponentsContainer } from "@web/core/main_components_container";
 import { registry } from "@web/core/registry";
 import { useBus, useService } from "@web/core/utils/hooks";
 import { ActionContainer } from "./actions/action_container";
+import { ServerActionFromUrlError } from "./actions/action_service";
 import { NavBar } from "./navbar/navbar";
 
 import { Component, onMounted, onWillStart, useExternalListener, useState } from "@odoo/owl";
@@ -59,6 +61,7 @@ export class WebClient extends Component {
             this.env.bus.trigger("WEB_CLIENT_READY");
         });
         useExternalListener(window, "click", this.onGlobalClick, { capture: true });
+        this.serviceWorkerActivatedDeferred = new Deferred();
         onWillStart(this.registerServiceWorker);
     }
 
@@ -96,8 +99,17 @@ export class WebClient extends Component {
             const menu = this.menuService.getAll().find((m) => menuId === m.id);
             const actionId = menu && menu.actionID;
             if (actionId) {
-                await this.actionService.doAction(actionId, { clearBreadcrumbs: true });
-                stateLoaded = true;
+                try {
+                    await this.actionService.doAction(actionId, {
+                        clearBreadcrumbs: true,
+                        loadState: true,
+                    });
+                    stateLoaded = true;
+                } catch (error) {
+                    if (!(error instanceof ServerActionFromUrlError)) {
+                        throw error;
+                    }
+                }
             }
         }
 
@@ -168,6 +180,19 @@ export class WebClient extends Component {
         if (navigator.serviceWorker) {
             navigator.serviceWorker
                 .register("/web/service-worker.js", { scope: "/odoo" })
+                .then((registration) => {
+                    if (registration.active && registration.active.state === "activated") {
+                        this.serviceWorkerActivatedDeferred.resolve();
+                    } else {
+                        const sw =
+                            registration.installing || registration.waiting || registration.active;
+                        sw.addEventListener("statechange", (e) => {
+                            if (e.target.state === "activated") {
+                                this.serviceWorkerActivatedDeferred.resolve();
+                            }
+                        });
+                    }
+                })
                 .catch((error) => {
                     console.error("Service worker registration failed, error:", error);
                 });

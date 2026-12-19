@@ -1,5 +1,5 @@
 from odoo import _, api, fields, models
-from odoo.exceptions import RedirectWarning
+from odoo.tools.sql import column_exists, create_column
 
 
 class AccountMove(models.Model):
@@ -79,6 +79,18 @@ class AccountMove(models.Model):
         copy=False,
     )
 
+    def _auto_init(self):
+        """Create columns `l10n_es_edi_verifactu_state` and `l10n_es_edi_verifactu_clave_regimen`
+        to avoid computing them during the installation of the module.
+        """
+        if not column_exists(self.env.cr, 'account_move', 'l10n_es_edi_verifactu_state'):
+            create_column(self.env.cr, 'account_move', 'l10n_es_edi_verifactu_state', 'varchar')
+
+        if not column_exists(self.env.cr, 'account_move', 'l10n_es_edi_verifactu_clave_regimen'):
+            create_column(self.env.cr, 'account_move', 'l10n_es_edi_verifactu_clave_regimen', 'varchar')
+
+        return super()._auto_init()
+
     @api.model
     def _l10n_es_edi_verifactu_clave_regimen_selection(self):
         return [
@@ -90,6 +102,7 @@ class AccountMove(models.Model):
             # VAT & IGIC
             ('01', _("General regime operation")),
             ('02', _("Export")),
+            ('08', _("IPSI/IGIC")),
             ('11', _("Leasing of business premises")),
             # VAT only
             ('17_iva', _("Operation under one of the regimes provided for in Chapter XI of Title IX (OSS and IOSS).")),
@@ -236,6 +249,7 @@ class AccountMove(models.Model):
         }
 
     def l10n_es_edi_verifactu_button_cancel(self):
+        self.check_access('write')
         self._l10n_es_edi_verifactu_mark_for_next_batch(cancellation=True)
 
     def _l10n_es_edi_verifactu_check(self, cancellation=False):
@@ -335,25 +349,6 @@ class AccountMove(models.Model):
             move._l10n_es_edi_verifactu_get_record_values(cancellation=cancellation)
             for move in self
         ]
-
-        for move, vals in zip(self, record_values_list):
-            # Add redirect warnings to journal entries with missing Veri*Factu documents for easier user flow.
-            if vals['verifactu_move_type'] == 'correction_substitution' and not vals['substituted_document']:
-                substituted_move = move.l10n_es_edi_verifactu_substituted_entry_id
-                msg = _("There is no Veri*Factu document for the substituted record.")
-                action = self._l10n_es_edi_verifactu_action_go_to_journal_entry(substituted_move)
-                raise RedirectWarning(msg, action, _("Go to the journal entry"))
-            if vals['verifactu_move_type'] == 'correction_substitution' and not vals['substituted_document_reversal_document']:
-                substituted_move = move.l10n_es_edi_verifactu_substituted_entry_id
-                msg = _("There is no Veri*Factu document for the reversal of the substituted record.")
-                action = self._l10n_es_edi_verifactu_action_go_to_journal_entry(substituted_move.reversal_move_ids)
-                raise RedirectWarning(msg, action, _("Go to the journal entry"))
-            if vals['verifactu_move_type'] in ('correction_incremental', 'reversal_for_substitution') and not vals['refunded_document']:
-                reversed_move = move.reversed_entry_id
-                msg = _("There is no Veri*Factu document for the refunded record.")
-                action = self._l10n_es_edi_verifactu_action_go_to_journal_entry(reversed_move)
-                raise RedirectWarning(msg, action, _("Go to the journal entry"))
-
         return {
             record_values['record']: self.env['l10n_es_edi_verifactu.document']._create_for_record(record_values)
             for record_values in record_values_list

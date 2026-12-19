@@ -443,6 +443,32 @@ class TestDiscuss(MailCommon, TestRecipients):
         res = self.env['mail.message'].with_user(user2)._message_fetch(domain=[['needaction', '=', True]])
         self.assertEqual(len(res["messages"]), 2)
 
+    def test_fields_of_current_user(self):
+        message = self.test_record.message_post(body="Test", partner_ids=self.partner_employee.ids)
+        self.test_record.message_subscribe(self.partner_employee.ids)
+        self.env["mail.notification"].create({
+            "author_id": self.partner_employee.id,
+            "is_read": True,
+            "mail_message_id": message.id,
+            "notification_status": "exception",
+            "notification_type": "email",
+            "res_partner_id": self.partner_admin.id,
+        })
+        record_admin = self.test_record.with_user(self.user_admin)
+        self.assertFalse(record_admin.message_has_error)
+        self.assertEqual(record_admin.message_has_error_counter, 0)
+        self.assertFalse(record_admin.message_is_follower)
+        self.assertFalse(record_admin.message_needaction)
+        self.assertEqual(record_admin.message_needaction_counter, 0)
+        self.assertFalse(message.with_user(self.user_admin).needaction)
+        record_employee = self.test_record.with_user(self.user_employee)
+        self.assertTrue(record_employee.message_has_error)
+        self.assertEqual(record_employee.message_has_error_counter, 1)
+        self.assertTrue(record_employee.message_is_follower)
+        self.assertTrue(record_employee.message_needaction)
+        self.assertEqual(record_employee.message_needaction_counter, 1)
+        self.assertTrue(message.with_user(self.user_employee).needaction)
+
     def test_notification_has_error_filter(self):
         """Ensure message_has_error filter is only returning threads for which
         the current user is author of a failed message."""
@@ -511,6 +537,33 @@ class TestDiscuss(MailCommon, TestRecipients):
 @tagged('mail_thread')
 class TestNoThread(MailCommon, TestRecipients):
     """ Specific tests for cross models thread features """
+
+    @users('employee')
+    def test_mail_composer_layout(self):
+        """ Test email layout rendering for non-thread models. Should work
+        even if not inheriting from thread, thread notification methods being
+        called on mixin itself instead of record. """
+        test_records, test_partners = self._create_records_for_batch('mail.test.nothread', 2)
+        test_template = self.env['mail.template'].sudo().create({
+            'body_html': '<p>TemplateBody</p>',
+            'email_layout_xmlid': 'mail.mail_notification_light',
+            'model_id': self.env['ir.model']._get_id('mail.test.nothread'),
+            'partner_to': '{{ object.customer_id.id }}',
+        })
+        composer = self.env['mail.compose.message'].with_context(
+            self._get_mail_composer_web_context(test_records, default_template_id=test_template.id)
+        ).create({})
+
+        with self.mock_mail_gateway():
+            composer._action_send_mail()
+
+        for partner in test_partners:
+            self.assertMailMail(
+                partner,
+                'sent',
+                author=self.partner_employee,
+                email_values={'body_content': 'Your NoThread Model'},
+            )
 
     @users('employee')
     def test_mail_sending_on_non_thread_model(self):

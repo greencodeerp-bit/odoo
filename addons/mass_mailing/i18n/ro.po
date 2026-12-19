@@ -1,27 +1,32 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* mass_mailing
-# 
+# * mass_mailing
+#
 # Translators:
 # Corina Calin, 2024
 # Lyall Kindmurr, 2024
 # Maria Muntean, 2024
 # Wil Odoo, 2024
 # Larisa_nexterp, 2025
-# 
+#
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
+# Dorin Hongu <dhongu@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-05-14 20:47+0000\n"
-"PO-Revision-Date: 2024-09-25 09:41+0000\n"
-"Last-Translator: Larisa_nexterp, 2025\n"
-"Language-Team: Romanian (https://app.transifex.com/odoo/teams/41243/ro/)\n"
+"POT-Creation-Date: 2026-10-24 17:37+0000\n"
+"PO-Revision-Date: 2026-11-20 12:08+0000\n"
+"Last-Translator: Dorin Hongu <dhongu@gmail.com>\n"
+"Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18/"
+"mass_mailing/ro/>\n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Language: ro\n"
-"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
+"20)) ? 1 : 2;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mass_mailing
 #. odoo-python
@@ -44,11 +49,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:mass_mailing.field_mailing_mailing__mailing_filter_count
 msgid "# Favorite Filters"
 msgstr "# Filtre Favorite"
-
-#. module: mass_mailing
-#: model_terms:ir.ui.view,arch_db:mass_mailing.s_comparisons
-msgid "$18"
-msgstr "$18"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_list_view_form
@@ -115,12 +115,6 @@ msgid "(scheduled for %s)"
 msgstr "(programat pentru %s)"
 
 #. module: mass_mailing
-#: model_terms:ir.ui.view,arch_db:mass_mailing.s_hr_options
-#: model_terms:ir.ui.view,arch_db:mass_mailing.snippet_options
-msgid "100%"
-msgstr "100%"
-
-#. module: mass_mailing
 #: model:ir.model.fields,field_description:mass_mailing.field_res_config_settings__mass_mailing_reports
 msgid "24H Stat Mailing Reports"
 msgstr "Rapoarte statistice de mailing 24H"
@@ -132,27 +126,9 @@ msgid "24H Stats of %(mailing_type)s \"%(mailing_name)s\""
 msgstr "Statistici 24H pentru %(mailing_type)s \"%(mailing_name)s\""
 
 #. module: mass_mailing
-#: model_terms:ir.ui.view,arch_db:mass_mailing.s_hr_options
-#: model_terms:ir.ui.view,arch_db:mass_mailing.snippet_options
-msgid "25%"
-msgstr "25%"
-
-#. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.snippet_options
 msgid "400px"
 msgstr "400px"
-
-#. module: mass_mailing
-#: model_terms:ir.ui.view,arch_db:mass_mailing.s_hr_options
-#: model_terms:ir.ui.view,arch_db:mass_mailing.snippet_options
-msgid "50%"
-msgstr "50%"
-
-#. module: mass_mailing
-#: model_terms:ir.ui.view,arch_db:mass_mailing.s_hr_options
-#: model_terms:ir.ui.view,arch_db:mass_mailing.snippet_options
-msgid "75%"
-msgstr "75%"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.snippet_options
@@ -169,22 +145,26 @@ msgstr "<b>John DOE</b> • CEO MyCompany"
 msgid ""
 "<br/>\n"
 "                                    <span class=\"text-muted\">\n"
-"                                        <i class=\"fa fa-envelope-o\"/> Contacts\n"
+"                                        <i class=\"fa fa-envelope-o\"/> "
+"Contacts\n"
 "                                    </span>"
 msgstr ""
 "<br/>\n"
 "                                    <span class=\"text-muted\">\n"
-"                                        <i class=\"fa fa-envelope-o\"/> Contacte\n"
+"                                        <i class=\"fa fa-envelope-o\"/> "
+"Contacte\n"
 "                                    </span>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_list_view_kanban
 msgid ""
 "<br/>\n"
-"                                    <span class=\"text-muted\">Blacklist</span>"
+"                                    <span class=\"text-muted\">Blacklist</"
+"span>"
 msgstr ""
 "<br/>\n"
-"                                    <span class=\"text-muted\">Listă neagră</span>"
+"                                    <span class=\"text-muted\">Listă neagră</"
+"span>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_list_view_kanban
@@ -193,16 +173,19 @@ msgid ""
 "                                    <span class=\"text-muted\">Bounce</span>"
 msgstr ""
 "<br/>\n"
-"                                    <span class=\"text-muted\">Răspunsuri</span>"
+"                                    <span class=\"text-muted\">Răspunsuri</"
+"span>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_list_view_kanban
 msgid ""
 "<br/>\n"
-"                                    <span class=\"text-muted\">Mailings</span>"
+"                                    <span class=\"text-muted\">Mailings</"
+"span>"
 msgstr ""
 "<br/>\n"
-"                                    <span class=\"text-muted\">Corespondențe</span>"
+"                                    <span class=\"text-"
+"muted\">Corespondențe</span>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_list_view_kanban
@@ -211,16 +194,23 @@ msgid ""
 "                                    <span class=\"text-muted\">Opt-Out</span>"
 msgstr ""
 "<br/>\n"
-"                                    <span class=\"text-muted\">Renunțare</span>"
+"                                    <span class=\"text-muted\">Renunțare</"
+"span>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.theme_default_template
 msgid ""
-"<br/>We want to take this opportunity to welcome you to our ever-growing community!\n"
-"                <br/>Your platform is ready for work, it will help you reduce the costs of digital signatures, attract new customers and increase sales."
+"<br/>We want to take this opportunity to welcome you to our ever-growing "
+"community!\n"
+"                <br/>Your platform is ready for work, it will help you "
+"reduce the costs of digital signatures, attract new customers and increase "
+"sales."
 msgstr ""
-"<br/>Vrem să profităm de această ocazie pentru a vă ura bun venit în comunitatea noastră în continuă creștere!\n"
-"                <br/>Platforma dvs. este gata de lucru, vă va ajuta să reduceți costurile cu semnăturile digitale, să atrageți noi clienți și să creșteți vânzările."
+"<br/>Vrem să profităm de această ocazie pentru a vă ura bun venit în "
+"comunitatea noastră în continuă creștere!\n"
+"                <br/>Platforma dvs. este gata de lucru, vă va ajuta să "
+"reduceți costurile cu semnăturile digitale, să atrageți noi clienți și să "
+"creșteți vânzările."
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_event
@@ -235,20 +225,20 @@ msgstr "<font class=\"text-o-color-1\">26 Septembrie 2022 - 13:30</font>"
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_mail_block_discount1
 msgid ""
-"<font class=\"text-o-color-2\"><span style=\"font-"
-"weight:bolder;\">-20%</span></font>"
+"<font class=\"text-o-color-2\"><span style=\"font-weight:bolder;\">-20%</"
+"span></font>"
 msgstr ""
-"<font class=\"text-o-color-2\"><span style=\"font-"
-"weight:bolder;\">-20%</span></font>"
+"<font class=\"text-o-color-2\"><span style=\"font-weight:bolder;\">-20%</"
+"span></font>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_alert
 msgid ""
-"<font style=\"color: rgb(12 84 96);\">Don't write about products or services"
-" here, write about solutions.</font>"
+"<font style=\"color: rgb(12 84 96);\">Don't write about products or services "
+"here, write about solutions.</font>"
 msgstr ""
-"<font style=\"color: rgb(12 84 96);\">Nu scrieți despre produse sau servicii"
-" aici, scrieți despre soluții.</font>"
+"<font style=\"color: rgb(12 84 96);\">Nu scrieți despre produse sau servicii "
+"aici, scrieți despre soluții.</font>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_picture
@@ -276,20 +266,10 @@ msgstr "<font style=\"font-size: 48px;\">Un titlu puternic</font>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_cover
-msgid "<font style=\"font-size: 62px; font-weight: bold;\">Catchy Headline</font>"
+msgid ""
+"<font style=\"font-size: 62px; font-weight: bold;\">Catchy Headline</font>"
 msgstr ""
 "<font style=\"font-size: 62px; font-weight: bold;\">Titlu captivant</font>"
-
-#. module: mass_mailing
-#: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_subscription_view_form
-msgid ""
-"<i class=\"fa fa-ban text-danger\" role=\"img\" title=\"This email is "
-"blacklisted for mass mailings\" aria-label=\"Blacklisted\" invisible=\"not "
-"is_blacklisted\" groups=\"base.group_user\"/>"
-msgstr ""
-"<i class=\"fa fa-ban text-danger\" role=\"img\" title=\"Acest e-mail este pe"
-" lista neagră pentru corespondență în masă\" aria-label=\"Listă neagră\" "
-"invisible=\"not is_blacklisted\" groups=\"base.group_user\"/>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.view_mail_mass_mailing_form
@@ -298,8 +278,12 @@ msgstr "<i class=\"fa fa-bar-chart\"/> Compară versiunea"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.view_mail_mass_mailing_kanban
-msgid "<i class=\"fa fa-bullseye me-2\" role=\"img\" aria-label=\"Lead/Opportunity\"/>"
-msgstr "<i class=\"fa fa-bullseye me-2\" role=\"img\" aria-label=\"Lead/Oportunitate\"/>"
+msgid ""
+"<i class=\"fa fa-bullseye me-2\" role=\"img\" aria-label=\"Lead/"
+"Opportunity\"/>"
+msgstr ""
+"<i class=\"fa fa-bullseye me-2\" role=\"img\" aria-label=\"Lead/"
+"Oportunitate\"/>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.view_mail_mass_mailing_form
@@ -319,17 +303,20 @@ msgid ""
 "                                                </span>"
 msgstr ""
 "<i class=\"fa fa-envelope\"/><span name=\"ab_test_auto\">\n"
-"                                                    Trimite câștigătorul acum\n"
+"                                                    Trimite câștigătorul "
+"acum\n"
 "                                                </span>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.ab_testing_description
 msgid ""
 "<i class=\"fa fa-exclamation-triangle text-danger\" aria-hidden=\"true\"/>\n"
-"                        The sum of all percentages for this A/B campaign totals"
+"                        The sum of all percentages for this A/B campaign "
+"totals"
 msgstr ""
 "<i class=\"fa fa-exclamation-triangle text-danger\" aria-hidden=\"true\"/>\n"
-"                        Suma tuturor procentelor pentru această campanie A/B totalizează"
+"                        Suma tuturor procentelor pentru această campanie A/B "
+"totalizează"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_contact_view_kanban
@@ -388,12 +375,18 @@ msgstr ""
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.view_mail_mass_mailing_form
 msgid ""
-"<small class=\"oe_edit_only text-muted mb-2\" style=\"font-size:74%\" invisible=\"reply_to_mode == 'update' or mailing_model_name in ['mailing.contact', 'res.partner', 'mailing.list']\">\n"
-"                                                    To track replies, this address must belong to this database.\n"
+"<small class=\"oe_edit_only text-muted mb-2\" style=\"font-size:74%\" "
+"invisible=\"reply_to_mode == 'update' or mailing_model_name in "
+"['mailing.contact', 'res.partner', 'mailing.list']\">\n"
+"                                                    To track replies, this "
+"address must belong to this database.\n"
 "                                                </small>"
 msgstr ""
-"<small class=\"oe_edit_only text-muted mb-2\" style=\"font-size:74%\" invisible=\"reply_to_mode == 'update' or mailing_model_name in ['mailing.contact', 'res.partner', 'mailing.list']\">\n"
-"                                                    Pentru a urmări răspunsurile, această adresă trebuie să aparțină acestei baze de date.\n"
+"<small class=\"oe_edit_only text-muted mb-2\" style=\"font-size:74%\" "
+"invisible=\"reply_to_mode == 'update' or mailing_model_name in "
+"['mailing.contact', 'res.partner', 'mailing.list']\">\n"
+"                                                    Pentru a urmări "
+"răspunsurile, această adresă trebuie să aparțină acestei baze de date.\n"
 "                                                </small>"
 
 #. module: mass_mailing
@@ -408,10 +401,12 @@ msgstr ""
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.view_mail_mass_mailing_kanban
 msgid ""
-"<span class=\"fa fa-hourglass-o me-2 small my-auto\" aria-label=\"Scheduled date\"/>\n"
+"<span class=\"fa fa-hourglass-o me-2 small my-auto\" aria-label=\"Scheduled "
+"date\"/>\n"
 "                                        <span>Next Batch</span>"
 msgstr ""
-"<span class=\"fa fa-hourglass-o me-2 small my-auto\" aria-label=\"Data programată\"/>\n"
+"<span class=\"fa fa-hourglass-o me-2 small my-auto\" aria-label=\"Data "
+"programată\"/>\n"
 "                                        <span>Următorul lot</span>"
 
 #. module: mass_mailing
@@ -467,8 +462,8 @@ msgstr ""
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.view_mail_mass_mailing_form
 msgid ""
-"<span name=\"canceled_text\">emails have been cancelled and will not be "
-"sent.</span>"
+"<span name=\"canceled_text\">emails have been cancelled and will not be sent."
+"</span>"
 msgstr ""
 "<span name=\"canceled_text\">e-mailurile au fost anulate și nu vor fi "
 "trimise.</span>"
@@ -489,7 +484,8 @@ msgstr ""
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.view_mail_mass_mailing_form
-msgid "<span name=\"next_departure_text\">This mailing is scheduled for </span>"
+msgid ""
+"<span name=\"next_departure_text\">This mailing is scheduled for </span>"
 msgstr ""
 "<span name=\"next_departure_text\">Această corespondență este programată "
 "pentru </span>"
@@ -497,13 +493,14 @@ msgstr ""
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.view_mail_mass_mailing_form
 msgid "<span name=\"process_text\">emails are being processed.</span>"
-msgstr "<span name=\"process_text\">e-mailurile sunt în curs de procesare.</span>"
+msgstr ""
+"<span name=\"process_text\">e-mailurile sunt în curs de procesare.</span>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.view_mail_mass_mailing_form
 msgid ""
-"<span name=\"refresh_text\">This mailing will be sent as soon as "
-"possible.</span>"
+"<span name=\"refresh_text\">This mailing will be sent as soon as possible.</"
+"span>"
 msgstr ""
 "<span name=\"refresh_text\">Această corespondență va fi trimisă cât mai "
 "curând posibil.</span>"
@@ -511,11 +508,11 @@ msgstr ""
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.view_mail_mass_mailing_form
 msgid ""
-"<span name=\"scheduled_text\">emails are in queue and will be sent "
-"soon.</span>"
+"<span name=\"scheduled_text\">emails are in queue and will be sent soon.</"
+"span>"
 msgstr ""
-"<span name=\"scheduled_text\">e-mailurile sunt în coadă și vor fi trimise în"
-" curând.</span>"
+"<span name=\"scheduled_text\">e-mailurile sunt în coadă și vor fi trimise în "
+"curând.</span>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.view_mail_mass_mailing_form
@@ -526,22 +523,23 @@ msgstr "<span name=\"sent\">e-mailurile au fost trimise.</span>"
 #: model_terms:ir.ui.view,arch_db:mass_mailing.digest_mail_main
 msgid "<span style=\"color: #878d97;\">Turn off Mailing Reports</span>"
 msgstr ""
-"<span style=\"color: #878d97;\">Dezactivează rapoartele de "
-"corespondență</span>"
+"<span style=\"color: #878d97;\">Dezactivează rapoartele de corespondență</"
+"span>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_alert
 msgid ""
-"<span style=\"color: rgb(12 84 96); font-size: 16px; font-weight: "
-"bolder;\">Explain the benefits you offer</span>"
+"<span style=\"color: rgb(12 84 96); font-size: 16px; font-weight: bolder;"
+"\">Explain the benefits you offer</span>"
 msgstr ""
-"<span style=\"color: rgb(12 84 96); font-size: 16px; font-weight: "
-"bolder;\">Explicați beneficiile pe care le oferiți</span>"
+"<span style=\"color: rgb(12 84 96); font-size: 16px; font-weight: bolder;"
+"\">Explicați beneficiile pe care le oferiți</span>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_comparisons
 msgid "<span style=\"font-size: 11px\">user / month (billed annually)</span>"
-msgstr "<span style=\"font-size: 11px\">utilizator / lună (facturat anual)</span>"
+msgstr ""
+"<span style=\"font-size: 11px\">utilizator / lună (facturat anual)</span>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_numbers
@@ -616,8 +614,8 @@ msgstr "<span>Contacte</span>"
 #: model_terms:ir.ui.view,arch_db:mass_mailing.ab_testing_description
 msgid "<span>There wasn't enough recipients left for this mailing</span>"
 msgstr ""
-"<span>Nu au mai rămas suficienți destinatari pentru această "
-"corespondență</span>"
+"<span>Nu au mai rămas suficienți destinatari pentru această corespondență</"
+"span>"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_list_view_kanban
@@ -632,12 +630,18 @@ msgstr "<span>​</span>"
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.view_mail_mass_mailing_form
 msgid ""
-"<strong class=\"d-block\" invisible=\"mailing_type == 'mail' or not ab_testing_enabled or state != 'done' or sent != 0 or failed != 0 or canceled != 0\">\n"
-"                                <span name=\"ab_test_text\">There wasn't enough recipients given to this mailing. </span>\n"
+"<strong class=\"d-block\" invisible=\"mailing_type == 'mail' or not "
+"ab_testing_enabled or state != 'done' or sent != 0 or failed != 0 or "
+"canceled != 0\">\n"
+"                                <span name=\"ab_test_text\">There wasn't "
+"enough recipients given to this mailing. </span>\n"
 "                            </strong>"
 msgstr ""
-"<strong class=\"d-block\" invisible=\"mailing_type == 'mail' or not ab_testing_enabled or state != 'done' or sent != 0 or failed != 0 or canceled != 0\">\n"
-"                                <span name=\"ab_test_text\">Nu au fost suficienți destinatari pentru această corespondență. </span>\n"
+"<strong class=\"d-block\" invisible=\"mailing_type == 'mail' or not "
+"ab_testing_enabled or state != 'done' or sent != 0 or failed != 0 or "
+"canceled != 0\">\n"
+"                                <span name=\"ab_test_text\">Nu au fost "
+"suficienți destinatari pentru această corespondență. </span>\n"
 "                            </strong>"
 
 #. module: mass_mailing
@@ -654,7 +658,7 @@ msgstr "O campanie trebuie să fie setată când testul A/B este activat"
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_color_blocks_2
 msgid "A color block"
-msgstr "Un bloc de culoare"
+msgstr "Un bloc de culori"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_masonry_block_alternation_image_text_template
@@ -801,8 +805,7 @@ msgstr "Pictogramă tip activitate"
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_three_columns
 msgid ""
 "Adapt these three columns to fit your design need. To duplicate, delete or "
-"move columns, select the column and use the top icons to perform your "
-"action."
+"move columns, select the column and use the top icons to perform your action."
 msgstr ""
 "Adaptați aceste trei coloane pentru a se potrivi nevoilor dvs. de design. "
 "Pentru a duplica, șterge sau muta coloane, selectați coloana și folosiți "
@@ -922,7 +925,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_mail_block_footer_social
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_mail_block_footer_social_left
 msgid "All Rights Reserved"
-msgstr "Toate drepturile rezervate"
+msgstr "Toate Drepturile Rezervate"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_features_grid
@@ -962,8 +965,8 @@ msgid ""
 "visible in any case to allow leads and partners to re-subscribe."
 msgstr ""
 "Permite destinatarului să își gestioneze singur starea pe lista neagră prin "
-"pagina de dezabonare. Dacă opțiunea este activă, butonul 'Adaugă-mă pe lista"
-" neagră' este ascuns pe pagina de dezabonare. Butonul 'Revino' va fi mereu "
+"pagina de dezabonare. Dacă opțiunea este activă, butonul 'Adaugă-mă pe lista "
+"neagră' este ascuns pe pagina de dezabonare. Butonul 'Revino' va fi mereu "
 "vizibil pentru a permite lead-urilor și partenerilor să se reaboneze."
 
 #. module: mass_mailing
@@ -1061,11 +1064,11 @@ msgstr "Sigur doriți să vă dezabonați de la lista noastră de corespondenț�
 #. odoo-python
 #: code:addons/mass_mailing/controllers/main.py:0
 msgid ""
-"Are you sure you want to unsubscribe from the mailing list "
-"\"%(unsubscribed_lists)s\"?"
+"Are you sure you want to unsubscribe from the mailing list \"%"
+"(unsubscribed_lists)s\"?"
 msgstr ""
-"Sigur doriți să vă dezabonați de la lista de corespondență "
-"\"%(unsubscribed_lists)s\"?"
+"Sigur doriți să vă dezabonați de la lista de corespondență \"%"
+"(unsubscribed_lists)s\"?"
 
 #. module: mass_mailing
 #: model:ir.model.fields,field_description:mass_mailing.field_mailing_subscription_optout__is_feedback
@@ -1087,6 +1090,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mass_mailing.view_mail_mass_mailing_form
 msgid "Attach a file"
 msgstr "Atașează un fișier"
+
+#. module: mass_mailing
+#: model:ir.model,name:mass_mailing.model_ir_attachment
+msgid "Attachment"
+msgstr "Atașament"
 
 #. module: mass_mailing
 #: model:ir.model.fields,field_description:mass_mailing.field_mailing_contact__message_attachment_count
@@ -1183,6 +1191,7 @@ msgstr "Opțiune listă neagră la dezabonare"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_contact_view_search
+#: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_subscription_view_form
 msgid "Blacklisted"
 msgstr "Pe lista neagră"
 
@@ -1206,11 +1215,11 @@ msgstr "Cerere de eliminare din lista de blocare din portal"
 #. odoo-python
 #: code:addons/mass_mailing/controllers/main.py:0
 msgid ""
-"Blocklist removal request from portal of mailing %(mailing_link)s (document "
-"%(record_link)s)"
+"Blocklist removal request from portal of mailing %(mailing_link)s (document %"
+"(record_link)s)"
 msgstr ""
-"Cerere de eliminare din lista de blocare din portal pentru corespondența "
-"%(mailing_link)s (document %(record_link)s)"
+"Cerere de eliminare din lista de blocare din portal pentru corespondența %"
+"(mailing_link)s (document %(record_link)s)"
 
 #. module: mass_mailing
 #. odoo-python
@@ -1222,11 +1231,11 @@ msgstr "Cerere de blocare din portal"
 #. odoo-python
 #: code:addons/mass_mailing/controllers/main.py:0
 msgid ""
-"Blocklist request from portal of mailing %(mailing_link)s (document "
-"%(record_link)s)"
+"Blocklist request from portal of mailing %(mailing_link)s (document %"
+"(record_link)s)"
 msgstr ""
-"Cerere de blocare din portal pentru corespondența %(mailing_link)s (document"
-" %(record_link)s)"
+"Cerere de blocare din portal pentru corespondența %(mailing_link)s (document "
+"%(record_link)s)"
 
 #. module: mass_mailing
 #. odoo-python
@@ -1235,8 +1244,8 @@ msgid ""
 "Blocklist request from unsubscribe link of mailing %(mailing_link)s (direct "
 "link usage)"
 msgstr ""
-"Cerere de blocare din linkul de dezabonare al corespondenței "
-"%(mailing_link)s (utilizare directă a linkului)"
+"Cerere de blocare din linkul de dezabonare al corespondenței %"
+"(mailing_link)s (utilizare directă a linkului)"
 
 #. module: mass_mailing
 #. odoo-python
@@ -1245,8 +1254,8 @@ msgid ""
 "Blocklist request from unsubscribe link of mailing %(mailing_link)s "
 "(document %(record_link)s)"
 msgstr ""
-"Cerere de blocare din linkul de dezabonare al corespondenței "
-"%(mailing_link)s (document %(record_link)s)"
+"Cerere de blocare din linkul de dezabonare al corespondenței %"
+"(mailing_link)s (document %(record_link)s)"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.email_designer_snippets
@@ -1423,11 +1432,14 @@ msgstr "Listă de adrese de e-mail separate prin enter."
 msgid ""
 "Catchy preview sentence that encourages recipients to open this email.\n"
 "In most inboxes, this is displayed next to the subject.\n"
-"Keep it empty if you prefer the first characters of your email content to appear instead."
+"Keep it empty if you prefer the first characters of your email content to "
+"appear instead."
 msgstr ""
-"Fraza de previzualizare atractivă care încurajează destinatarii să deschidă acest e-mail.\n"
+"Fraza de previzualizare atractivă care încurajează destinatarii să deschidă "
+"acest e-mail.\n"
 "În majoritatea inbox-urilor, este afișată lângă subiect.\n"
-"Lăsați gol dacă preferați să apară primele caractere din conținutul e-mailului."
+"Lăsați gol dacă preferați să apară primele caractere din conținutul e-"
+"mailului."
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_hr_options
@@ -1449,15 +1461,15 @@ msgstr "Schimbă iconițele"
 #: model_terms:ir.ui.view,arch_db:mass_mailing.res_config_settings_view_form
 msgid "Check how well your mailing is doing a day after it has been sent"
 msgstr ""
-"Verificați cât de bine performează corespondența dvs. la o zi după ce a fost"
-" trimisă"
+"Verificați cât de bine performează corespondența dvs. la o zi după ce a fost "
+"trimisă"
 
 #. module: mass_mailing
 #: model:ir.model.fields,help:mass_mailing.field_res_config_settings__mass_mailing_reports
 msgid "Check how well your mailing is doing a day after it has been sent."
 msgstr ""
-"Verificați cât de bine performează corespondența dvs. la o zi după ce a fost"
-" trimisă."
+"Verificați cât de bine performează corespondența dvs. la o zi după ce a fost "
+"trimisă."
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_product_list
@@ -1550,8 +1562,8 @@ msgstr "Index culoare"
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_color_blocks_2
 msgid ""
-"Color blocks are a simple and effective way to <b>present and highlight your"
-" content</b>. Choose an image or a color for the background. You can even "
+"Color blocks are a simple and effective way to <b>present and highlight your "
+"content</b>. Choose an image or a color for the background. You can even "
 "resize and duplicate the blocks to create your own layout. Add images or "
 "icons to customize the blocks."
 msgstr ""
@@ -1679,21 +1691,20 @@ msgstr "Contacte"
 #. odoo-python
 #: code:addons/mass_mailing/wizard/mailing_contact_import.py:0
 msgid ""
-"Contacts successfully imported. Number of contacts imported: "
-"%(imported_count)s"
+"Contacts successfully imported. Number of contacts imported: %"
+"(imported_count)s"
 msgstr ""
-"Contacte importate cu succes. Număr de contacte importate: "
-"%(imported_count)s"
+"Contacte importate cu succes. Număr de contacte importate: %(imported_count)s"
 
 #. module: mass_mailing
 #. odoo-python
 #: code:addons/mass_mailing/wizard/mailing_contact_import.py:0
 msgid ""
-"Contacts successfully imported. Number of contacts imported: "
-"%(imported_count)s. Number of duplicates ignored: %(duplicate_count)s"
+"Contacts successfully imported. Number of contacts imported: %"
+"(imported_count)s. Number of duplicates ignored: %(duplicate_count)s"
 msgstr ""
-"Contacte importate cu succes. Număr de contacte importate: "
-"%(imported_count)s. Număr de duplicate ignorate: %(duplicate_count)s"
+"Contacte importate cu succes. Număr de contacte importate: %"
+"(imported_count)s. Număr de duplicate ignorate: %(duplicate_count)s"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.snippet_options
@@ -1702,7 +1713,8 @@ msgstr "Fundal conținut"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_media_list
-msgid "Continue reading <i class=\"fa fa-long-arrow-right align-middle ms-1\"/>"
+msgid ""
+"Continue reading <i class=\"fa fa-long-arrow-right align-middle ms-1\"/>"
 msgstr ""
 "Continuă să citești <i class=\"fa fa-long-arrow-right align-middle ms-1\"/>"
 
@@ -1874,9 +1886,9 @@ msgid ""
 "Delete the above image or replace it with a picture that illustrates your "
 "message. Click on the picture to change its <em>rounded corner</em> style."
 msgstr ""
-"Ștergeți imaginea de mai sus sau înlocuiți-o cu o fotografie care ilustrează"
-" mesajul dvs. Faceți clic pe imagine pentru a-i schimba stilul de "
-"<em>colțuri rotunjite</em>."
+"Ștergeți imaginea de mai sus sau înlocuiți-o cu o fotografie care ilustrează "
+"mesajul dvs. Faceți clic pe imagine pentru a-i schimba stilul de <em>colțuri "
+"rotunjite</em>."
 
 #. module: mass_mailing
 #: model:ir.model.fields,field_description:mass_mailing.field_mailing_mailing__delivered
@@ -2087,8 +2099,8 @@ msgstr "Marketing prin e-mail"
 msgid ""
 "Email Marketing uses it as its default mail server to send mass mailings"
 msgstr ""
-"Marketingul prin e-mail îl folosește ca server implicit pentru trimiterea "
-"e-mailurilor în masă"
+"Marketingul prin e-mail îl folosește ca server implicit pentru trimiterea e-"
+"mailurilor în masă"
 
 #. module: mass_mailing
 #: model:ir.model,name:mass_mailing.model_mail_thread
@@ -2495,11 +2507,11 @@ msgstr "ID"
 #: model:ir.model.fields,help:mass_mailing.field_mailing_trace__mail_mail_id_int
 msgid ""
 "ID of the related mail_mail. This field is an integer field because the "
-"related mail_mail can be deleted separately from its statistics. However the"
-" ID is needed for several action and controllers."
+"related mail_mail can be deleted separately from its statistics. However the "
+"ID is needed for several action and controllers."
 msgstr ""
-"ID-ul mail_mail aferent. Acest câmp este de tip întreg deoarece mail_mail-ul"
-" aferent poate fi șters separat de statisticile sale. Totuși, ID-ul este "
+"ID-ul mail_mail aferent. Acest câmp este de tip întreg deoarece mail_mail-ul "
+"aferent poate fi șters separat de statisticile sale. Totuși, ID-ul este "
 "necesar pentru mai multe acțiuni și controale."
 
 #. module: mass_mailing
@@ -2522,12 +2534,12 @@ msgstr "Dacă este bifat, mesajele noi necesită atenția dumneavoastră."
 #. module: mass_mailing
 #: model:ir.model.fields,help:mass_mailing.field_mailing_mailing__ab_testing_enabled
 msgid ""
-"If checked, recipients will be mailed only once for the whole campaign. This"
-" lets you send different mailings to randomly selected recipients and test "
+"If checked, recipients will be mailed only once for the whole campaign. This "
+"lets you send different mailings to randomly selected recipients and test "
 "the effectiveness of the mailings, without causing duplicate messages."
 msgstr ""
-"Dacă este bifat, destinatarii vor primi email o singură dată pentru întreaga"
-" campanie. Acest lucru vă permite să trimiteți mailuri diferite către "
+"Dacă este bifat, destinatarii vor primi email o singură dată pentru întreaga "
+"campanie. Acest lucru vă permite să trimiteți mailuri diferite către "
 "destinatari selectați aleator și să testați eficiența mailurilor, fără a "
 "genera mesaje duplicate."
 
@@ -2657,8 +2669,8 @@ msgid ""
 "numbers and improves them. She is determined to drive success and delivers "
 "her professional acumen to bring the company to the next level."
 msgstr ""
-"Iris, cu experiența ei internațională, ne ajută să înțelegem ușor cifrele și"
-" să le îmbunătățim. Este determinată să aducă succes și folosește expertiza "
+"Iris, cu experiența ei internațională, ne ajută să înțelegem ușor cifrele și "
+"să le îmbunătățim. Este determinată să aducă succes și folosește expertiza "
 "profesională pentru a duce compania la nivelul următor."
 
 #. module: mass_mailing
@@ -2700,7 +2712,7 @@ msgstr "Elemente"
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_call_to_action
 msgid "Join us and make your company a better place."
-msgstr "Alătură-te nouă și fă compania ta un loc mai bun."
+msgstr "Alătură-te nouă și fă compania ta un loc mai bun"
 
 #. module: mass_mailing
 #: model:ir.model.fields,field_description:mass_mailing.field_mailing_mailing__kpi_mail_required
@@ -3049,9 +3061,11 @@ msgstr "Rapoarte corespondență dezactivate"
 #: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_report_deactivated
 msgid ""
 "Mailing Reports have been turned off for all users. <br/>\n"
-"                                If needed, they can be turned back on from the"
+"                                If needed, they can be turned back on from "
+"the"
 msgstr ""
-"Rapoartele de corespondență au fost dezactivate pentru toți utilizatorii. <br/>\n"
+"Rapoartele de corespondență au fost dezactivate pentru toți utilizatorii. "
+"<br/>\n"
 "                                Dacă este necesar, pot fi reactivate din"
 
 #. module: mass_mailing
@@ -3304,21 +3318,23 @@ msgstr "Mich Stark, COO"
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_company_team
 msgid ""
 "Mich loves taking on challenges. With his multi-year experience as "
-"Commercial Director in the software industry, Mich has helped the company to"
-" get where it is today. Mich is among the best minds."
+"Commercial Director in the software industry, Mich has helped the company to "
+"get where it is today. Mich is among the best minds."
 msgstr ""
-"Lui Mich îi place să accepte provocări. Cu experiența sa de mai mulți ani ca"
-" Director Comercial în industria software, Mich a ajutat compania să ajungă "
+"Lui Mich îi place să accepte provocări. Cu experiența sa de mai mulți ani ca "
+"Director Comercial în industria software, Mich a ajutat compania să ajungă "
 "unde este astăzi. Mich este printre cele mai bune minți."
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.theme_default_template
 msgid ""
 "Michael Fletcher<br/>\n"
-"                   <span style=\"font-size: 12px; font-weight: bolder;\">Customer Service</span>"
+"                   <span style=\"font-size: 12px; font-weight: bolder;"
+"\">Customer Service</span>"
 msgstr ""
 "Michael Fletcher<br/>\n"
-"                   <span style=\"font-size: 12px; font-weight: bolder;\">Serviciu Clienți</span>"
+"                   <span style=\"font-size: 12px; font-weight: bolder;"
+"\">Serviciu Clienți</span>"
 
 #. module: mass_mailing
 #: model:ir.model.fields.selection,name:mass_mailing.selection__mailing_trace__failure_type__mail_email_missing
@@ -3495,7 +3511,7 @@ msgstr ""
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_comparisons
 msgid "No customization"
-msgstr "Fără personalizare"
+msgstr "Fără particualizare"
 
 #. module: mass_mailing
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mail_mail_statistics_mailing
@@ -3521,8 +3537,8 @@ msgid ""
 "No mailing for this A/B testing campaign has been sent yet! Send one first "
 "and try again later."
 msgstr ""
-"Nicio corespondență pentru această campanie de testare A/B nu a fost trimisă"
-" încă! Trimiteți una mai întâi și încercați din nou mai târziu."
+"Nicio corespondență pentru această campanie de testare A/B nu a fost trimisă "
+"încă! Trimiteți una mai întâi și încercați din nou mai târziu."
 
 #. module: mass_mailing
 #: model_terms:ir.actions.act_window,help:mass_mailing.action_view_mass_mailing_lists
@@ -3553,7 +3569,7 @@ msgstr "Nu a fost găsită nicio adresă de email validă."
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_rating_options
 #: model_terms:ir.ui.view,arch_db:mass_mailing.snippet_options
 msgid "None"
-msgstr "Niciuna"
+msgstr "Fără"
 
 #. module: mass_mailing
 #: model:ir.model.fields,field_description:mass_mailing.field_mailing_contact__email_normalized
@@ -3731,12 +3747,12 @@ msgstr "Renunțare"
 #. module: mass_mailing
 #: model:ir.model.fields,help:mass_mailing.field_mailing_contact__opt_out
 msgid ""
-"Opt out flag for a specific mailing list. This field should not be used in a"
-" view without a unique and active mailing list context."
+"Opt out flag for a specific mailing list. This field should not be used in a "
+"view without a unique and active mailing list context."
 msgstr ""
-"Indicator de renunțare pentru o listă de corespondență specifică. Acest câmp"
-" nu trebuie folosit într-o vizualizare fără un context unic și activ de "
-"listă de corespondență."
+"Indicator de renunțare pentru o listă de corespondență specifică. Acest câmp "
+"nu trebuie folosit într-o vizualizare fără un context unic și activ de listă "
+"de corespondență."
 
 #. module: mass_mailing
 #: model:ir.actions.act_window,name:mass_mailing.mailing_subscription_action_report_optout
@@ -3769,13 +3785,13 @@ msgstr "Renunțat"
 msgid ""
 "Optional translation language (ISO code) to select when sending out an "
 "email. If not set, the english version will be used. This should usually be "
-"a placeholder expression that provides the appropriate language, e.g. {{ "
-"object.partner_id.lang }}."
+"a placeholder expression that provides the appropriate language, e.g. "
+"{{ object.partner_id.lang }}."
 msgstr ""
-"Limbă de traducere opțională (cod ISO) de selectat la trimiterea unui "
-"e-mail. Dacă nu este setată, se va folosi versiunea în engleză. De obicei, "
-"ar trebui să fie o expresie de tip placeholder care furnizează limba "
-"potrivită, ex: {{ object.partner_id.lang }}."
+"Limbă de traducere opțională (cod ISO) de selectat la trimiterea unui e-"
+"mail. Dacă nu este setată, se va folosi versiunea în engleză. De obicei, ar "
+"trebui să fie o expresie de tip placeholder care furnizează limba potrivită, "
+"ex: {{ object.partner_id.lang }}."
 
 #. module: mass_mailing
 #: model:ir.actions.act_window,name:mass_mailing.mailing_subscription_optout_action
@@ -3869,8 +3885,7 @@ msgstr "Text simplu"
 #: code:addons/mass_mailing/static/src/js/mailing_portal_subscription_feedback.js:0
 #: model_terms:ir.ui.view,arch_db:mass_mailing.unsubscribe_form
 msgid "Please let us know why you updated your subscription."
-msgstr ""
-"Vă rugăm să ne spuneți motivul pentru care ați actualizat abonamentul."
+msgstr "Vă rugăm să ne spuneți motivul pentru care ați actualizat abonamentul."
 
 #. module: mass_mailing
 #. odoo-javascript
@@ -3965,13 +3980,18 @@ msgstr "Evaluări"
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_image_text
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_text_image
 msgid "Read More"
-msgstr "Citește mai mult"
+msgstr "Mai mult"
 
 #. module: mass_mailing
 #. odoo-javascript
 #: code:addons/mass_mailing/static/src/js/tours/mass_mailing_tour.js:0
 msgid "Ready for take-off!"
 msgstr "Gata de lansare!"
+
+#. module: mass_mailing
+#: model_terms:ir.ui.view,arch_db:mass_mailing.view_mail_mass_mailing_form
+msgid "Ready to unleash emails?"
+msgstr "Pregătit să trimiți e-mailuri?"
 
 #. module: mass_mailing
 #: model:ir.model.fields,field_description:mass_mailing.field_mailing_subscription__opt_out_reason_id
@@ -4244,8 +4264,8 @@ msgstr "Scor"
 #. odoo-python
 #: code:addons/mass_mailing/models/ir_model.py:0
 msgid ""
-"Searching Mailing Enabled models supports only direct search using '='' or "
-"'!='."
+"Searching Mailing Enabled models supports only direct search using '='' or '!"
+"='."
 msgstr ""
 "Căutarea modelelor cu corespondență activată suportă doar căutarea directă "
 "folosind '=' sau '!='."
@@ -4345,7 +4365,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mass_mailing.view_mail_mass_mailing_test_form
 msgid "Send a sample mailing for testing purpose to the address below."
 msgstr ""
-"Trimiteți o corespondență de probă pentru testare la adresa de mai jos."
+"Trimiteți un e-mail de probă pentru a testa scopul la adresa de mai jos."
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_view_generic
@@ -4666,7 +4686,7 @@ msgstr "Test"
 #. odoo-python
 #: code:addons/mass_mailing/models/mailing.py:0
 msgid "Test Mailing"
-msgstr "Test corespondență"
+msgstr "Test mail"
 
 #. module: mass_mailing
 #. odoo-python
@@ -4756,11 +4776,14 @@ msgstr ""
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_text_block
 msgid ""
-"The open source model of Odoo has allowed us to leverage thousands of developers and\n"
-"                    business experts to build hundreds of apps in just a few years."
+"The open source model of Odoo has allowed us to leverage thousands of "
+"developers and\n"
+"                    business experts to build hundreds of apps in just a few "
+"years."
 msgstr ""
 "Modelul open source Odoo ne-a permis să valorificăm mii de dezvoltatori și\n"
-"                    experți în afaceri pentru a construi sute de aplicații în doar câțiva ani."
+"                    experți în afaceri pentru a construi sute de aplicații "
+"în doar câțiva ani."
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_text_image
@@ -4833,28 +4856,33 @@ msgstr ""
 "multor respingeri."
 
 #. module: mass_mailing
+#: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_subscription_view_form
+msgid "This email is blacklisted for mass mailings"
+msgstr "Acest e-mail este pe lista neagră pentru trimiterile în masă"
+
+#. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_contact_view_form
 msgid "This email is blacklisted for mass mailings. Click to unblacklist."
 msgstr ""
-"Acest e-mail este pe lista neagră pentru corespondență în masă. Click pentru"
-" a elimina din listă."
+"Acest e-mail este pe lista neagră pentru corespondență în masă. Click pentru "
+"a elimina din listă."
 
 #. module: mass_mailing
 #: model:ir.model.fields,help:mass_mailing.field_mailing_contact__email_normalized
 msgid ""
-"This field is used to search on email address as the primary email field can"
-" contain more than strictly an email address."
+"This field is used to search on email address as the primary email field can "
+"contain more than strictly an email address."
 msgstr ""
-"Acest câmp este folosit pentru a căuta după adresa de e-mail deoarece câmpul"
-" principal de e-mail poate conține mai mult decât strict o adresă de e-mail."
+"Acest câmp este folosit pentru a căuta după adresa de e-mail deoarece câmpul "
+"principal de e-mail poate conține mai mult decât strict o adresă de e-mail."
 
 #. module: mass_mailing
 #: model:ir.model.fields,help:mass_mailing.field_res_config_settings__group_mass_mailing_campaign
 msgid ""
 "This is useful if your marketing campaigns are composed of several emails"
 msgstr ""
-"Este util dacă campaniile dvs. de marketing sunt compuse din mai multe "
-"e-mailuri"
+"Este util dacă campaniile dvs. de marketing sunt compuse din mai multe e-"
+"mailuri"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.view_mail_mass_mailing_form
@@ -4893,24 +4921,23 @@ msgstr "Titlu"
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_rating_options
 msgid "Title Position"
-msgstr "Poziție titlu"
+msgstr "Poziție Titlu"
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_three_columns
 msgid ""
 "To add a fourth column, reduce the size of these three columns using the "
-"right icon of each block. Then, duplicate one of the columns to create a new"
-" one as a copy."
+"right icon of each block. Then, duplicate one of the columns to create a new "
+"one as a copy."
 msgstr ""
-"Pentru a adăuga o a patra coloană, reduceți dimensiunea acestor trei coloane"
-" folosind pictograma din dreapta a fiecărui bloc. Apoi, duplicați una dintre"
-" coloane pentru a crea una nouă ca și copie."
+"Pentru a adăuga o a patra coloană, reduceți dimensiunea acestor trei coloane "
+"folosind pictograma din dreapta a fiecărui bloc. Apoi, duplicați una dintre "
+"coloane pentru a crea una nouă ca și copie."
 
 #. module: mass_mailing
 #. odoo-python
 #: code:addons/mass_mailing/models/mailing.py:0
-msgid ""
-"To send the winner mailing the campaign should not have been completed."
+msgid "To send the winner mailing the campaign should not have been completed."
 msgstr ""
 "Pentru a trimite corespondența câștigătoare, campania nu trebuie să fie "
 "finalizată."
@@ -4931,8 +4958,8 @@ msgid ""
 "To track how many replies this mailing gets, make sure its reply-to address "
 "belongs to this database."
 msgstr ""
-"Pentru a urmări câte răspunsuri primește această corespondență, asigurați-vă"
-" că adresa de răspuns aparține acestei baze de date."
+"Pentru a urmări câte răspunsuri primește această corespondență, asigurați-vă "
+"că adresa de răspuns aparține acestei baze de date."
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_company_team
@@ -5090,10 +5117,12 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:mass_mailing.mailing_trace_report_action_mail
 msgid ""
 "Use this menu to keep track of the results of your mailings.<br>\n"
-"                    From here, you'll be able to overview the rate of replies, clicks, bounces..."
+"                    From here, you'll be able to overview the rate of "
+"replies, clicks, bounces..."
 msgstr ""
 "Folosiți acest meniu pentru a urmări rezultatele corespondențelor dvs.<br>\n"
-"                    De aici, puteți vedea rata de răspunsuri, clicuri, respingeri..."
+"                    De aici, puteți vedea rata de răspunsuri, clicuri, "
+"respingeri..."
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_media_list
@@ -5102,9 +5131,10 @@ msgid ""
 "or right-aligned image alongside textual content. Duplicate the element to "
 "create a list that fits your needs."
 msgstr ""
-"Folosiți acest fragment pentru a construi diverse tipuri de componente care "
+"Utilizați acest fragment pentru a crea diferite tipuri de componente care "
 "prezintă o imagine aliniată la stânga sau la dreapta alături de conținut "
-"text. Duplicați elementul pentru a crea o listă potrivită nevoilor dvs."
+"textual. Duplicați elementul pentru a crea o listă care să se potrivească "
+"nevoilor dvs."
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_numbers
@@ -5145,8 +5175,8 @@ msgid ""
 "Wait until your mailing has been sent to check how many recipients you "
 "managed to reach."
 msgstr ""
-"Așteptați până când corespondența dvs. a fost trimisă pentru a verifica câți"
-" destinatari ați reușit să atingeți."
+"Așteptați până când corespondența dvs. a fost trimisă pentru a verifica câți "
+"destinatari ați reușit să atingeți."
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.mailing_contact_import_view_form
@@ -5168,13 +5198,13 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_mail_block_discount1
 msgid ""
 "We are continuing to grow and we miss seeing you be a part of it! We've "
-"increased store hours and have lot's of new brands available. To welcome you"
-" back please accept this 20% discount on you next purchase by clicking the "
+"increased store hours and have lot's of new brands available. To welcome you "
+"back please accept this 20% discount on you next purchase by clicking the "
 "button."
 msgstr ""
 "Continuăm să creștem și ne este dor să vă vedem parte din comunitate! Am "
-"mărit programul magazinului și avem multe branduri noi disponibile. Pentru a"
-" vă întâmpina din nou, vă oferim o reducere de 20% la următoarea achiziție "
+"mărit programul magazinului și avem multe branduri noi disponibile. Pentru a "
+"vă întâmpina din nou, vă oferim o reducere de 20% la următoarea achiziție "
 "dacă apăsați pe buton."
 
 #. module: mass_mailing
@@ -5215,19 +5245,24 @@ msgid ""
 "Whether this model supports marketing mailing capabilities (notably email "
 "and SMS)."
 msgstr ""
-"Dacă acest model suportă funcționalități de marketing prin corespondență (în"
-" special email și SMS)."
+"Dacă acest model suportă funcționalități de marketing prin corespondență (în "
+"special email și SMS)."
 
 #. module: mass_mailing
 #: model_terms:ir.actions.act_window,help:mass_mailing.mailing_filter_action
 msgid ""
 "While designing the mailing, you can define the rules to filter recipients.\n"
-"                To save the same criteria for future use, you can add it to the favorite list\n"
-"                by clicking on <i class=\"fa fa-floppy-o text-warning\"></i> icon next to \"Recipients\"."
+"                To save the same criteria for future use, you can add it to "
+"the favorite list\n"
+"                by clicking on <i class=\"fa fa-floppy-o text-warning\"></i> "
+"icon next to \"Recipients\"."
 msgstr ""
-"În timp ce creați corespondența, puteți defini regulile pentru filtrarea destinatarilor.\n"
-"                Pentru a salva aceleași criterii pentru utilizări viitoare, le puteți adăuga la lista de favorite\n"
-"                făcând clic pe pictograma <i class=\"fa fa-floppy-o text-warning\"></i> de lângă \"Destinatari\"."
+"În timp ce creați corespondența, puteți defini regulile pentru filtrarea "
+"destinatarilor.\n"
+"                Pentru a salva aceleași criterii pentru utilizări viitoare, "
+"le puteți adăuga la lista de favorite\n"
+"                făcând clic pe pictograma <i class=\"fa fa-floppy-o text-"
+"warning\"></i> de lângă \"Destinatari\"."
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_hr_options
@@ -5245,10 +5280,12 @@ msgstr "Selectare câștigător"
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_text_block
 msgid ""
 "With strong technical foundations, Odoo's framework is unique.\n"
-"                    It provides top notch usability that scales across all apps."
+"                    It provides top notch usability that scales across all "
+"apps."
 msgstr ""
 "Cu baze tehnice solide, framework-ul Odoo este unic.\n"
-"                    Oferă o utilizare excelentă care se extinde la toate aplicațiile."
+"                    Oferă o utilizare excelentă care se extinde la toate "
+"aplicațiile."
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_picture
@@ -5279,12 +5316,18 @@ msgid ""
 "                    Each line will be imported as a mailing list contact."
 msgstr ""
 "Scrieți sau lipiți adresele de e-mail în câmpul de mai jos.\n"
-"                    Fiecare linie va fi importată ca un contact din lista de corespondență."
+"                    Fiecare linie va fi importată ca un contact din lista de "
+"corespondență."
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_features
 msgid "Write what the customer would like to know, not what you want to show."
 msgstr "Scrieți ce ar dori să știe clientul, nu ce doriți să arătați."
+
+#. module: mass_mailing
+#: model_terms:ir.ui.view,arch_db:mass_mailing.social_links
+msgid "X"
+msgstr "X"
 
 #. module: mass_mailing
 #. odoo-python
@@ -5295,8 +5338,7 @@ msgstr "Nu mai faceți parte din lista/le noastre de corespondență."
 #. module: mass_mailing
 #. odoo-python
 #: code:addons/mass_mailing/controllers/main.py:0
-msgid ""
-"You are no longer part of our services and will not be contacted again."
+msgid "You are no longer part of our services and will not be contacted again."
 msgstr ""
 "Nu mai faceți parte din serviciile noastre și nu veți mai fi contactat."
 
@@ -5333,20 +5375,24 @@ msgstr "Puteți aplica această acțiune doar din listele de corespondență."
 #. odoo-python
 #: code:addons/mass_mailing/models/utm_medium.py:0
 msgid ""
-"You cannot delete these UTM Mediums as they are linked to the following mailings in Mass Mailing:\n"
+"You cannot delete these UTM Mediums as they are linked to the following "
+"mailings in Mass Mailing:\n"
 "%(mailing_names)s"
 msgstr ""
-"Nu puteți șterge aceste medii UTM deoarece sunt legate de următoarele corespondențe în Mass Mailing:\n"
+"Nu puteți șterge aceste medii UTM deoarece sunt legate de următoarele "
+"corespondențe în Mass Mailing:\n"
 "%(mailing_names)s"
 
 #. module: mass_mailing
 #. odoo-python
 #: code:addons/mass_mailing/models/utm_source.py:0
 msgid ""
-"You cannot delete these UTM Sources as they are linked to the following mailings in Mass Mailing:\n"
+"You cannot delete these UTM Sources as they are linked to the following "
+"mailings in Mass Mailing:\n"
 "%(mailing_names)s"
 msgstr ""
-"Nu puteți șterge aceste surse UTM deoarece sunt legate de următoarele corespondențe în Mass Mailing:\n"
+"Nu puteți șterge aceste surse UTM deoarece sunt legate de următoarele "
+"corespondențe în Mass Mailing:\n"
 "%(mailing_names)s"
 
 #. module: mass_mailing
@@ -5356,8 +5402,10 @@ msgid ""
 "You don't need to import your mailing lists, you can easily\n"
 "                send emails<br> to any contact saved in other Odoo apps."
 msgstr ""
-"Nu este nevoie să importați listele de corespondență, puteți trimite cu ușurință\n"
-"                e-mailuri<br> către orice contact salvat în alte aplicații Odoo."
+"Nu este nevoie să importați listele de corespondență, puteți trimite cu "
+"ușurință\n"
+"                e-mailuri<br> către orice contact salvat în alte aplicații "
+"Odoo."
 
 #. module: mass_mailing
 #. odoo-python
@@ -5497,8 +5545,8 @@ msgstr "pe lista noastră de blocare"
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.ab_testing_description
 msgid ""
-"is the winner of the A/B testing campaign and has been sent to all remaining"
-" recipients."
+"is the winner of the A/B testing campaign and has been sent to all remaining "
+"recipients."
 msgstr ""
 "este câștigătorul campaniei de testare A/B și a fost trimis tuturor "
 "destinatarilor rămași."
@@ -5507,10 +5555,14 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mass_mailing.ab_testing_description
 msgid ""
 "of all potential recipients.<br/>\n"
-"                        <b class=\"text-danger\">Some of the mailings will not be sent</b>, as only 1 email will be sent for each unique recipient in this campaign."
+"                        <b class=\"text-danger\">Some of the mailings will "
+"not be sent</b>, as only 1 email will be sent for each unique recipient in "
+"this campaign."
 msgstr ""
 "din toți destinatarii potențiali.<br/>\n"
-"                        <b class=\"text-danger\">Unele corespondențe nu vor fi trimise</b>, deoarece doar un e-mail va fi trimis fiecărui destinatar unic în această campanie."
+"                        <b class=\"text-danger\">Unele corespondențe nu vor "
+"fi trimise</b>, deoarece doar un e-mail va fi trimis fiecărui destinatar "
+"unic în această campanie."
 
 #. module: mass_mailing
 #: model_terms:ir.ui.view,arch_db:mass_mailing.view_mail_mass_mailing_form
@@ -5556,3 +5608,27 @@ msgstr "⌙ Activ"
 #: model_terms:ir.ui.view,arch_db:mass_mailing.s_rating_options
 msgid "⌙ Inactive"
 msgstr "⌙ Inactiv"
+
+#~ msgid "$18"
+#~ msgstr "$18"
+
+#~ msgid "100%"
+#~ msgstr "100%"
+
+#~ msgid "25%"
+#~ msgstr "25%"
+
+#~ msgid "50%"
+#~ msgstr "50%"
+
+#~ msgid "75%"
+#~ msgstr "75%"
+
+#~ msgid ""
+#~ "<i class=\"fa fa-ban text-danger\" role=\"img\" title=\"This email is "
+#~ "blacklisted for mass mailings\" aria-label=\"Blacklisted\" "
+#~ "invisible=\"not is_blacklisted\" groups=\"base.group_user\"/>"
+#~ msgstr ""
+#~ "<i class=\"fa fa-ban text-danger\" role=\"img\" title=\"Acest e-mail este "
+#~ "pe lista neagră pentru corespondență în masă\" aria-label=\"Listă "
+#~ "neagră\" invisible=\"not is_blacklisted\" groups=\"base.group_user\"/>"

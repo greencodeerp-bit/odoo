@@ -66,7 +66,16 @@ class AccountPaymentTerm(models.Model):
                 discount_amount_currency = (total_amount - untaxed_amount) * percentage
             else:
                 discount_amount_currency = total_amount * percentage
-            return self.currency_id.round(total_amount - discount_amount_currency)
+            amount_due = self.currency_id.round(total_amount - discount_amount_currency)
+            if self.env.context.get('active_model') == 'account.move' and (active_id := self.env.context.get('active_id')):
+                move = self.env['account.move'].browse(active_id)
+                cash_rounding = move.invoice_cash_rounding_id
+                currency = move.currency_id
+                if cash_rounding:
+                    cash_rounding_difference = cash_rounding.compute_difference(currency, amount_due)
+                    if not currency.is_zero(cash_rounding_difference):
+                        amount_due = self.currency_id.round(amount_due + cash_rounding_difference)
+            return amount_due
         return total_amount
 
     @api.depends('company_id')
@@ -313,7 +322,7 @@ class AccountPaymentTermLine(models.Model):
             except ValueError:
                 days_next_month = 1
 
-            if not days_next_month:
+            if days_next_month <= 0:
                 return date_utils.end_of(due_date + relativedelta(days=self.nb_days), 'month')
 
             return due_date + relativedelta(days=self.nb_days) + relativedelta(months=1, day=days_next_month)
@@ -322,7 +331,7 @@ class AccountPaymentTermLine(models.Model):
     @api.constrains('days_next_month')
     def _check_valid_char_value(self):
         for record in self:
-            if record.days_next_month and record.days_next_month.isnumeric():
+            if record.days_next_month and record.days_next_month.removeprefix('-').isnumeric():
                 if not (0 <= int(record.days_next_month) <= 31):
                     raise ValidationError(_('The days added must be between 0 and 31.'))
             else:

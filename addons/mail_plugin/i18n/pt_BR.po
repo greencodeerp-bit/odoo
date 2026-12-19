@@ -1,23 +1,26 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
 # 	* mail_plugin
-# 
+#
 # Translators:
 # Wil Odoo, 2024
-# 
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-09-25 08:39+0000\n"
-"PO-Revision-Date: 2024-09-25 09:41+0000\n"
-"Last-Translator: Wil Odoo, 2024\n"
-"Language-Team: Portuguese (Brazil) (https://app.transifex.com/odoo/teams/41243/pt_BR/)\n"
+"POT-Creation-Date: 2026-12-18 17:55+0000\n"
+"PO-Revision-Date: 2026-10-20 10:46+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
+"Language-Team: Portuguese (Brazil) <https://translate.odoo.com/projects/"
+"odoo-18/mail_plugin/pt_BR/>\n"
+"Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Language: pt_BR\n"
-"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % "
+"1000000 == 0) ? 1 : 2);\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: mail_plugin
 #. odoo-javascript
@@ -71,8 +74,8 @@ msgid ""
 "Attachments could not be logged in Odoo because their total size exceeded "
 "the allowed maximum."
 msgstr ""
-"Os anexos não puderam ser registrados no Odoo porque o tamanho total excedeu"
-" o máximo permitido."
+"Os anexos não puderam ser registrados no Odoo porque o tamanho total excedeu "
+"o máximo permitido."
 
 #. module: mail_plugin
 #. odoo-python
@@ -192,8 +195,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mail_plugin/static/src/to_translate/translations_outlook.xml:0
 msgid "Could not connect to your database. Please try again."
-msgstr ""
-"Não foi possível conectar à base de dados. Tente novamente mais tarde."
+msgstr "Não foi possível conectar à base de dados. Tente novamente mais tarde."
 
 #. module: mail_plugin
 #. odoo-javascript
@@ -357,6 +359,15 @@ msgid "ID"
 msgstr "ID"
 
 #. module: mail_plugin
+#. odoo-python
+#: code:addons/mail_plugin/controllers/authenticate.py:0
+msgid ""
+"If you host this plugin yourself, an administrator can allow it by adding "
+"this URL, on its own line, to the system parameter (Settings > Technical > "
+"System Parameters, in developer mode):"
+msgstr ""
+
+#. module: mail_plugin
 #. odoo-javascript
 #: code:addons/mail_plugin/static/src/to_translate/translations_gmail.xml:0
 #: code:addons/mail_plugin/static/src/to_translate/translations_outlook.xml:0
@@ -368,6 +379,13 @@ msgstr "Indústria"
 #: code:addons/mail_plugin/static/src/to_translate/translations_gmail.xml:0
 msgid "Invalid URL"
 msgstr "URL inválido"
+
+#. module: mail_plugin
+#. odoo-python
+#: code:addons/mail_plugin/controllers/authenticate.py:0
+msgid ""
+"It wants to receive the access code on a page that Odoo doesn't publish:"
+msgstr ""
 
 #. module: mail_plugin
 #. odoo-javascript
@@ -515,6 +533,14 @@ msgstr "Token de acesso do Odoo"
 #: code:addons/mail_plugin/static/src/to_translate/translations_gmail.xml:0
 msgid "Odoo Server URL"
 msgstr "URL do servidor Odoo"
+
+#. module: mail_plugin
+#. odoo-python
+#: code:addons/mail_plugin/controllers/authenticate.py:0
+msgid ""
+"Only add a URL you trust: that plugin can then access the database as any "
+"user who allows it."
+msgstr ""
 
 #. module: mail_plugin
 #: model:ir.model.constraint,message:mail_plugin.constraint_res_partner_iap_unique_partner_id
@@ -687,6 +713,12 @@ msgid ""
 msgstr ""
 "Esse é seu endereço de notificação. Pesquise o Contato manualmente para "
 "vincular esse e-mail a um registro."
+
+#. module: mail_plugin
+#. odoo-python
+#: code:addons/mail_plugin/controllers/authenticate.py:0
+msgid "This mail plugin isn't allowed to connect to this database."
+msgstr ""
 
 #. module: mail_plugin
 #. odoo-python

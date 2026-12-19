@@ -1,26 +1,28 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
 # 	* mrp_subcontracting_dropshipping
-# 
+#
 # Translators:
 # Rune Restad, 2024
 # Lars Aam <lars.aam@vikenfiber.no>, 2024
 # Martin Trigaux, 2024
 # Marius Stedjan <marius@stedjan.com>, 2025
-# 
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-09-26 08:55+0000\n"
-"PO-Revision-Date: 2024-09-25 09:41+0000\n"
-"Last-Translator: Marius Stedjan <marius@stedjan.com>, 2025\n"
-"Language-Team: Norwegian Bokmål (https://app.transifex.com/odoo/teams/41243/nb/)\n"
+"POT-Creation-Date: 2025-12-29 18:37+0000\n"
+"PO-Revision-Date: 2026-10-20 15:51+0000\n"
+"Last-Translator: Anonymous <noreply@weblate.org>\n"
+"Language-Team: Norwegian Bokmål <https://translate.odoo.com/projects/odoo-18/"
+"mrp_subcontracting_dropshipping/nb_NO/>\n"
+"Language: nb\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Language: nb\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: mrp_subcontracting_dropshipping
 #: model:ir.model.fields,help:mrp_subcontracting_dropshipping.field_purchase_order__default_location_dest_id_is_subcontracting_loc
@@ -30,8 +32,8 @@ msgid ""
 "take these into account automatically."
 msgstr ""
 "Merk av denne boksen for å opprette en ny dedikert underleveringslokasjon "
-"for dette firmaet. Vær oppmerksom på at standard underleveringsruter vil bli"
-" tilpasset for automatisk å ta hensyn til dette."
+"for dette firmaet. Vær oppmerksom på at standard underleveringsruter vil bli "
+"tilpasset for automatisk å ta hensyn til dette."
 
 #. module: mrp_subcontracting_dropshipping
 #: model:ir.model,name:mrp_subcontracting_dropshipping.model_res_company

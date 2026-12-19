@@ -152,7 +152,7 @@ from hashlib import sha512
 from io import BytesIO
 from os.path import join as opj
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlsplit
 from zlib import adler32
 
 import babel.core
@@ -550,7 +550,7 @@ class Stream:
         self,
         as_attachment=None,
         immutable=None,
-        content_security_policy="default-src 'none'",
+        content_security_policy="default-src 'none'; form-action 'none'",
         **send_file_kwargs
     ):
         """
@@ -745,7 +745,7 @@ def route(route=None, **routing):
             routing['methods'] = wrong
 
         @functools.wraps(endpoint)
-        def route_wrapper(self, *args, **params):
+        def route_wrapper(self, /, *args, **params):
             params_ok = filter_kwargs(endpoint, params)
             params_ko = set(params) - set(params_ok)
             if params_ko:
@@ -977,6 +977,28 @@ class FilesystemSessionStore(sessions.FilesystemSessionStore):
 
     def is_valid_key(self, key):
         return _base64_urlsafe_re.match(key) is not None
+
+    def get_missing_session_identifiers(self, identifiers):
+        """
+            :param identifiers: session identifiers whose file existence must be checked
+                                identifiers are a part session sid (first 42 chars)
+            :type identifiers: iterable
+            :return: the identifiers which are not present on the filesystem
+            :rtype: set
+        """
+        # There are a lot of session files.
+        # Use the param ``identifiers`` to select the necessary directories.
+        # In the worst case, we have 4096 directories (64^2).
+        identifiers = set(identifiers)
+        directories = {
+            os.path.normpath(os.path.join(self.path, identifier[:2]))
+            for identifier in identifiers
+        }
+        # Remove the identifiers for which a file is present on the filesystem.
+        for directory in directories:
+            with contextlib.suppress(OSError), os.scandir(directory) as session_files:
+                identifiers.difference_update(sf.name[:42] for sf in session_files)
+        return identifiers
 
     def delete_from_identifiers(self, identifiers):
         files_to_unlink = []
@@ -1300,6 +1322,70 @@ def make_request_wrap_methods(attr):
     return getter, setter
 
 
+class Authorization(Proxy):
+    _wrapped__ = werkzeug.datastructures.Authorization
+
+    if hasattr(_wrapped__, 'to_header'):
+        to_header = ProxyFunc(str)
+    password = ProxyAttr(str)
+    token = ProxyAttr(str)
+    type = ProxyAttr(str)
+    username = ProxyAttr(str)
+    algorithm = ProxyAttr(str)
+    cnonce = ProxyAttr(str)
+    nc = ProxyAttr(str)
+    nonce = ProxyAttr(str)
+    opaque = ProxyAttr(str)
+    qop = ProxyAttr(str)
+    realm = ProxyAttr(str)
+    response = ProxyAttr(str)
+    uri = ProxyAttr(str)
+    userhash = ProxyAttr(str)
+
+    __contains__ = ProxyFunc(bool)
+    __getitem__ = ProxyFunc()
+    get = ProxyFunc()
+
+    @property
+    def parameters(self):
+        authorization = self._wrapped__
+        parameters = (
+            authorization
+            if isinstance(authorization, dict)
+            else authorization.parameters
+        )
+        return dict(parameters)
+
+    def __bool__(self):
+        return bool(self._wrapped__)
+
+    def __eq__(self, other):
+        if isinstance(other, Authorization):
+            other = other._wrapped__
+        return self._wrapped__ == other
+
+    def __hash__(self):
+        return hash(self._wrapped__)
+
+    def __iter__(self):
+        return iter(self.parameters)
+
+    def __len__(self):
+        return len(self.parameters)
+
+    def copy(self):
+        return self.parameters
+
+    def items(self):
+        return self.parameters.items()
+
+    def keys(self):
+        return self.parameters.keys()
+
+    def values(self):
+        return self.parameters.values()
+
+
 class HTTPRequest:
     def __init__(self, environ):
         httprequest = werkzeug.wrappers.Request(environ)
@@ -1320,10 +1406,23 @@ class HTTPRequest:
     def __enter__(self):
         return self
 
+    @property
+    def authorization(self):
+        authorization = self.__wrapped.authorization
+        if authorization is None:
+            return None
+        return Authorization(authorization)
+
+    @authorization.setter
+    def authorization(self, value):
+        if isinstance(value, Authorization):
+            value = value._wrapped__
+        self.__wrapped.authorization = value
+
 
 HTTPREQUEST_ATTRIBUTES = [
     '__str__', '__repr__', '__exit__',
-    'accept_charsets', 'accept_languages', 'accept_mimetypes', 'access_route', 'args', 'authorization', 'base_url',
+    'accept_charsets', 'accept_languages', 'accept_mimetypes', 'access_route', 'args', 'base_url',
     'charset', 'content_encoding', 'content_length', 'content_md5', 'content_type', 'cookies', 'data', 'date',
     'encoding_errors', 'files', 'form', 'full_path', 'get_data', 'get_json', 'headers', 'host', 'host_url', 'if_match',
     'if_modified_since', 'if_none_match', 'if_range', 'if_unmodified_since', 'is_json', 'is_secure', 'json',
@@ -1922,7 +2021,8 @@ class Request:
         if isinstance(location, URL):
             location = location.to_url()
         if local:
-            location = '/' + url_parse(location).replace(scheme='', netloc='').to_url().lstrip('/\\')
+            location = url_parse(location).replace(scheme='', netloc='').to_url().lstrip('/\\')
+            location = '/' + urlsplit(location).geturl().lstrip('/\\')
         if self.db:
             return self.env['ir.http']._redirect(location, code)
         return werkzeug.utils.redirect(location, code, Response=Response)
@@ -2202,7 +2302,7 @@ class Dispatcher(ABC):
         if cors and self.request.httprequest.method == 'OPTIONS':
             set_header('Access-Control-Max-Age', CORS_MAX_AGE)
             set_header('Access-Control-Allow-Headers',
-                       'Origin, X-Requested-With, Content-Type, Accept, Authorization')
+                       'Origin, X-Requested-With, Content-Type, Accept, Authorization, Range')
             werkzeug.exceptions.abort(Response(status=204))
 
         if 'max_content_length' in routing:
@@ -2291,7 +2391,7 @@ class HttpDispatcher(Dispatcher):
             response = self.request.redirect_query('/web/login', {'redirect': self.request.httprequest.full_path})
             if was_connected:
                 root.session_store.rotate(session, self.request.env)
-                response.set_cookie('session_id', session.sid, max_age=get_session_max_inactivity(self.env), httponly=True)
+                response.set_cookie('session_id', session.sid, max_age=get_session_max_inactivity(self.request.env), httponly=True)
             return response
 
         return (exc if isinstance(exc, HTTPException)
@@ -2437,15 +2537,16 @@ class Application:
         """
 
         netloc, path = urlparse(url)[1:3]
+        path = os.path.normpath(os.path.normcase(path))
         try:
-            path_netloc, module, static, resource = path.split('/', 3)
+            path_netloc, module, static, resource = path.split(os.sep, 3)
         except ValueError:
             return None
 
         if ((netloc and netloc != host) or (path_netloc and path_netloc != host)):
             return None
 
-        if (module not in self.statics or static != 'static' or not resource):
+        if (static != 'static' or not resource or module not in self.statics):
             return None
 
         try:
@@ -2506,7 +2607,7 @@ class Application:
         if not headers.get('Content-Type', '').startswith('image/'):
             return
 
-        headers['Content-Security-Policy'] = "default-src 'none'"
+        headers['Content-Security-Policy'] = "default-src 'none'; form-action 'none'"
 
     def __call__(self, environ, start_response):
         """

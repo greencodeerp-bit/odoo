@@ -6,6 +6,7 @@ from lxml import etree
 from xml.sax.saxutils import escape, quoteattr
 
 from odoo import _, api, fields, models, tools, SUPERUSER_ID
+from odoo.addons.account.models.ir_attachment import SUPPORTED_FILE_TYPES
 from odoo.tools import cleanup_xml_node
 from odoo.tools.pdf import OdooPdfFileReader, OdooPdfFileWriter
 
@@ -45,22 +46,72 @@ class AccountMoveSend(models.AbstractModel):
                     'action_text': _("View Partner(s)"),
                     'action': not_configured_partners._get_records_action(name=_("Check Partner(s)"))
                 }
+
+            if any(
+                    self.env['account.edi.xml.ubl_bis3']._is_customer_behind_chorus_pro(partner)
+                    for partner in peppol_format_moves.partner_id.commercial_partner_id
+                ):
+                chorus_pro = self.env['ir.module.module'].sudo().search([('name', '=', 'l10n_fr_facturx_chorus_pro')], limit=1)
+                if chorus_pro and chorus_pro.state != 'installed':
+                    alerts['account_edi_ubl_cii_chorus_pro_install'] = {
+                        'message': _("Please install the french Chorus pro module to have all the specific rules."),
+                        'level': 'info',
+                        'action': chorus_pro._get_records_action(),
+                        'action_text': _("Install Chorus Pro"),
+                    }
         return alerts
 
     # -------------------------------------------------------------------------
     # ATTACHMENTS
     # -------------------------------------------------------------------------
 
+    @api.model
+    def _is_xml_embedded_in_pdf(self, move):
+        """ Check if the invoice PDF really contains the Factur-X/ZUGFeRD XML.
+        The PDF isn't regenerated when it already exists so
+        it can be a plain one made before the XML embedding
+        (check _hook_invoice_document_after_pdf_report_render)
+        """
+        pdf = move.invoice_pdf_report_id
+        if not pdf or not pdf.raw:
+            return False
+        try:
+            reader = OdooPdfFileReader(io.BytesIO(pdf.raw), strict=False)
+            return 'factur-x.xml' in (name.lower() for name, _data in reader.getAttachments())
+        except Exception:  # noqa: BLE001
+            return False
+
     def _get_invoice_extra_attachments(self, move):
+        """ The XML is already embedded in the PDF for those hybrid formats
+        (see _hook_invoice_document_after_pdf_report_render), attaching it a second time as a
+        standalone file makes some recipient systems detect two separate invoices. But if the PDF
+        doesn't contain the XML, the standalone file is the only copy, so we keep it. """
         # EXTENDS 'account'
-        return super()._get_invoice_extra_attachments(move) + move.ubl_cii_xml_id
+        extra_attachments = super()._get_invoice_extra_attachments(move)
+        if (
+            not move.ubl_cii_xml_id
+            or (
+                (comm_partner := move.commercial_partner_id.with_company(move.company_id))
+                and comm_partner.invoice_edi_format in ('facturx', 'zugferd')
+                and self._is_xml_embedded_in_pdf(move)
+            )
+        ):
+            return extra_attachments
+        return extra_attachments + move.ubl_cii_xml_id
 
     def _get_placeholder_mail_attachments_data(self, move, invoice_edi_format=None, extra_edis=None):
         if extra_edis is None:
             extra_edis = {}
         # EXTENDS 'account'
         results = super()._get_placeholder_mail_attachments_data(move, invoice_edi_format=invoice_edi_format, extra_edis=extra_edis)
-        if move._need_ubl_cii_xml(invoice_edi_format):
+        if invoice_edi_format in ('facturx', 'zugferd') and (not move.invoice_pdf_report_id or self._is_xml_embedded_in_pdf(move)):
+            # The XML is embedded in the PDF itself and never added as a separate attachment
+            # (see _get_invoice_extra_attachments), so no placeholder for it. If the PDF is already
+            # there without the XML, the XML is sent separately, so the placeholder stays.
+            return results
+
+        sending_method = self.env.context.get('sending_method')
+        if move.with_context(sending_method=sending_method or {})._need_ubl_cii_xml(invoice_edi_format):
             builder = move.partner_id.commercial_partner_id._get_edi_builder(invoice_edi_format)
             filename = builder._export_invoice_filename(move)
             results.append({
@@ -71,6 +122,28 @@ class AccountMoveSend(models.AbstractModel):
             })
         return results
 
+    @api.model
+    def _display_attachments_widget(self, edi_format, sending_methods):
+        ubl_format_info = self.env['res.partner']._get_ubl_cii_formats_info()
+        return (
+            super()._display_attachments_widget(edi_format, sending_methods)
+            or ubl_format_info.get(edi_format, {}).get('embed_attachments')
+        )
+
+    @api.model
+    def _get_ubl_available_attachments(self, mail_attachments_widget, invoice_edi_format):
+        if not invoice_edi_format or not mail_attachments_widget:
+            return self.env['ir.attachment'], self.env['ir.attachment']
+        attachment_ids = [values['id'] for values in mail_attachments_widget if values.get('manual') or values.get('mail_template_id')]
+        attachments = self.env['ir.attachment'].browse(attachment_ids)
+
+        ubl_format_info = self.env['res.partner']._get_ubl_cii_formats_info().get(invoice_edi_format, {})
+        if not ubl_format_info.get('embed_attachments'):
+            return self.env['ir.attachment'], attachments
+
+        accepted_attachments = attachments.filtered(lambda attachment: attachment.mimetype in SUPPORTED_FILE_TYPES)
+        return accepted_attachments, attachments - accepted_attachments
+
     # -------------------------------------------------------------------------
     # BUSINESS ACTIONS
     # -------------------------------------------------------------------------
@@ -79,9 +152,13 @@ class AccountMoveSend(models.AbstractModel):
         # EXTENDS 'account'
         super()._hook_invoice_document_before_pdf_report_render(invoice, invoice_data)
 
-        if invoice._need_ubl_cii_xml(invoice_data['invoice_edi_format']):
+        if invoice.with_context(sending_method=invoice_data['sending_methods'])._need_ubl_cii_xml(invoice_data['invoice_edi_format']):
             builder = invoice.partner_id.commercial_partner_id._get_edi_builder(invoice_data['invoice_edi_format'])
-            xml_content, errors = builder._export_invoice(invoice)
+            xml_content, errors = (
+                builder
+                .with_context(from_peppol='peppol' in invoice_data['sending_methods'])
+                ._export_invoice(invoice)
+            )
             filename = builder._export_invoice_filename(invoice)
 
             # Failed.
@@ -110,11 +187,11 @@ class AccountMoveSend(models.AbstractModel):
         super()._hook_invoice_document_after_pdf_report_render(invoice, invoice_data)
 
         # Add PDF to XML
-        if 'ubl_cii_xml_options' in invoice_data and invoice_data['ubl_cii_xml_options']['ubl_cii_format'] != 'facturx':
+        if self._needs_ubl_postprocessing(invoice_data):
             self._postprocess_invoice_ubl_xml(invoice, invoice_data)
 
         # Always silently generate a Factur-X and embed it inside the PDF for inter-portability
-        if invoice_data.get('ubl_cii_xml_options', {}).get('ubl_cii_format') == 'facturx':
+        if invoice_data.get('ubl_cii_xml_options', {}).get('ubl_cii_format') in ('facturx', 'zugferd'):
             xml_facturx = invoice_data['ubl_cii_xml_attachment_values']['raw']
         else:
             xml_facturx = self.env['account.edi.xml.cii']._export_invoice(invoice)[0]
@@ -139,11 +216,18 @@ class AccountMoveSend(models.AbstractModel):
         writer = OdooPdfFileWriter()
         writer.cloneReaderDocumentRoot(reader)
 
-        writer.addAttachment('factur-x.xml', xml_facturx, subtype='text/xml')
+        writer.addAttachment('factur-x.xml', xml_facturx, subtype='text/xml', afrelationship='/Alternative')
 
         # PDF-A.
-        if invoice_data.get('ubl_cii_xml_options', {}).get('ubl_cii_format') == 'facturx' \
-                and not writer.is_pdfa:
+        # An explicit facturx/zugferd format must always be PDF/A-3, whatever the company country is
+        if ((invoice_data.get('ubl_cii_xml_options', {}).get('ubl_cii_format') in ('facturx', 'zugferd')
+                or (
+                    invoice.commercial_partner_id.country_code in ('FR', 'DE')
+                    and invoice.commercial_partner_id.peppol_eas != '0204'
+                    and invoice.country_code in ('FR', 'DE')
+                ))
+                and not writer.is_pdfa
+            ):
             try:
                 writer.convert_to_pdfa()
             except Exception:
@@ -157,6 +241,8 @@ class AccountMoveSend(models.AbstractModel):
                     'date': fields.Date.context_today(self),
                 },
             )
+            if "<pdfaid:conformance>B</pdfaid:conformance>" in content:
+                content.replace("<pdfaid:conformance>B</pdfaid:conformance>", "<pdfaid:conformance>A</pdfaid:conformance>")
             writer.add_file_metadata(content.encode())
 
         # Replace the current content.
@@ -167,17 +253,21 @@ class AccountMoveSend(models.AbstractModel):
         writer_buffer.close()
 
     @api.model
+    def _needs_ubl_postprocessing(self, invoice_data):
+        return 'ubl_cii_xml_options' in invoice_data and invoice_data['ubl_cii_xml_options']['ubl_cii_format'] not in ('facturx', 'zugferd')
+
+    @api.model
     def _postprocess_invoice_ubl_xml(self, invoice, invoice_data):
         # Adding the PDF to the XML
         tree = etree.fromstring(invoice_data['ubl_cii_xml_attachment_values']['raw'])
-        anchor_elements = tree.xpath("//*[local-name()='AccountingSupplierParty']")
+        project_refs = tree.xpath("//*[local-name()='ProjectReference']")
+        anchor_elements = project_refs if project_refs else tree.xpath("//*[local-name()='AccountingSupplierParty']")
         if not anchor_elements:
             return
 
         xmlns_move_type = 'Invoice' if invoice.move_type == 'out_invoice' else 'CreditNote'
+        anchor_index = tree.index(anchor_elements[0])
         pdf_values = invoice.invoice_pdf_report_id or invoice_data.get('pdf_attachment_values') or invoice_data['proforma_pdf_attachment_values']
-        filename = pdf_values['name']
-        content = pdf_values['raw']
 
         doc_type_node = ""
         edi_model = invoice_data["ubl_cii_xml_options"]["builder"]
@@ -185,25 +275,51 @@ class AccountMoveSend(models.AbstractModel):
         if doc_type_code_vals['value']:
             doc_type_code_attrs = " ".join(f'{name}="{value}"' for name, value in doc_type_code_vals['attrs'].items())
             doc_type_node = f"<cbc:DocumentTypeCode {doc_type_code_attrs}>{doc_type_code_vals['value']}</cbc:DocumentTypeCode>"
-        to_inject = f'''
-            <cac:AdditionalDocumentReference
-                xmlns="urn:oasis:names:specification:ubl:schema:xsd:{xmlns_move_type}-2"
-                xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
-                xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2">
-                <cbc:ID>{escape(filename)}</cbc:ID>
-                {doc_type_node}
-                <cac:Attachment>
-                    <cbc:EmbeddedDocumentBinaryObject
-                        mimeCode="application/pdf"
-                        filename={quoteattr(filename)}>
-                        {base64.b64encode(content).decode()}
-                    </cbc:EmbeddedDocumentBinaryObject>
-                </cac:Attachment>
-            </cac:AdditionalDocumentReference>
-        '''
 
-        anchor_index = tree.index(anchor_elements[0])
-        tree.insert(anchor_index, etree.fromstring(to_inject))
+        document_description_node = ""
+        if document_description := edi_model._get_document_description():
+            document_description_node = f"<cbc:DocumentDescription>{document_description}</cbc:DocumentDescription>"
+
+        attachments_to_embed = [
+            {
+                'filename': attachment.name,
+                'raw': attachment.raw,
+                'mimetype': attachment.mimetype,
+            }
+            for attachment in self._get_ubl_available_attachments(
+                invoice_data['mail_attachments_widget'],
+                invoice_data['invoice_edi_format']
+            )[0]
+        ] if invoice_data.get('mail_attachments_widget') else []
+        attachments_to_embed.append({
+            'filename': pdf_values['name'],
+            'raw': pdf_values['raw'],
+            'mimetype': pdf_values['mimetype'],
+            'xmlns': f'xmlns="urn:oasis:names:specification:ubl:schema:xsd:{xmlns_move_type}-2"',
+            'document_type_node': doc_type_node,
+            'document_description_node': document_description_node,
+        })
+
+        for attachment_values in attachments_to_embed:
+            # Some XML validator need a strict embed content without ligne break and whitespace
+            embed_content = base64.b64encode(attachment_values['raw']).decode()
+            to_inject = f'''
+                <cac:AdditionalDocumentReference
+                    {attachment_values.get("xmlns", "")}
+                    xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+                    xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2">
+                    <cbc:ID>{escape(attachment_values["filename"])}</cbc:ID>
+                    {attachment_values.get("document_type_node", "")}
+                    {attachment_values.get("document_description_node", "")}
+                    <cac:Attachment>
+                        <cbc:EmbeddedDocumentBinaryObject
+                            mimeCode={quoteattr(attachment_values["mimetype"])}
+                            filename={quoteattr(attachment_values['filename'])}>{embed_content}</cbc:EmbeddedDocumentBinaryObject>
+                    </cac:Attachment>
+                </cac:AdditionalDocumentReference>
+            '''
+            tree.insert(anchor_index, etree.fromstring(to_inject))
+
         invoice_data['ubl_cii_xml_attachment_values']['raw'] = etree.tostring(
             cleanup_xml_node(tree), xml_declaration=True, encoding='UTF-8'
         )

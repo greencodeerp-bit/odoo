@@ -66,9 +66,7 @@ export class AttachmentUploadService {
                     return;
                 }
                 const { thread, composer } = this.targetsByTmpId.get(tmpId);
-                // FIXME: this should be only response. HOOT tests returns wrong data {result, error}
-                const attachmentData = response?.result ?? response;
-                this._processLoaded(thread, composer, attachmentData, tmpId, def);
+                this._processLoaded(thread, composer, response, tmpId, def);
             }
         );
         this.fileUploadService.bus.addEventListener(
@@ -152,13 +150,16 @@ export class AttachmentUploadService {
     /**
      * @param {import("models").Thread} thread
      * @param {() => void} onFileUploaded
+     * @returns {() => void} function to remove the listener
      */
     onFileUploaded(thread, onFileUploaded) {
-        this._fileUploadBus.addEventListener("UPLOAD", ({ detail }) => {
+        const listener = ({ detail }) => {
             if (thread.eq(detail)) {
                 onFileUploaded();
             }
-        });
+        };
+        this._fileUploadBus.addEventListener("UPLOAD", listener);
+        return () => this._fileUploadBus.removeEventListener("UPLOAD", listener);
     }
 
     _buildFormData(formData, tmpURL, thread, composer, tmpId, options) {
@@ -179,6 +180,7 @@ export class AttachmentUploadService {
             id: tmpId,
             mimetype: upload.type,
             name: upload.title,
+            resModel: upload.res_model,
             thread,
             extension: upload.title.split(".").pop(),
             uploading: true,

@@ -1,26 +1,30 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* html_editor
-# 
+# * html_editor
+#
 # Translators:
 # Maria Muntean, 2024
 # Wil Odoo, 2025
 # Corina Calin, 2025
 # Larisa_nexterp, 2025
-# 
+#
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-05-14 20:47+0000\n"
-"PO-Revision-Date: 2024-09-29 00:00+0000\n"
-"Last-Translator: Larisa_nexterp, 2025\n"
-"Language-Team: Romanian (https://app.transifex.com/odoo/teams/41243/ro/)\n"
+"POT-Creation-Date: 2026-12-18 17:55+0000\n"
+"PO-Revision-Date: 2026-12-19 11:34+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18/"
+"html_editor/ro/>\n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Language: ro\n"
-"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
+"20)) ? 1 : 2;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: html_editor
 #. odoo-javascript
@@ -117,15 +121,15 @@ msgstr "Acceptă"
 #: code:addons/html_editor/controllers/main.py:0
 msgid "Action %s is not a window action, link preview is not available"
 msgstr ""
-"Acțiunea %s nu este o acțiune de fereastră, previzualizarea linkului nu este"
-" disponibilă"
+"Acțiunea %s nu este o acțiune de fereastră, previzualizarea linkului nu este "
+"disponibilă"
 
 #. module: html_editor
 #. odoo-python
 #: code:addons/html_editor/controllers/main.py:0
 msgid ""
-"Action %s not found, link preview is not available, please check your url is"
-" correct"
+"Action %s not found, link preview is not available, please check your url is "
+"correct"
 msgstr ""
 "Acțiunea %s nu a fost găsită, previzualizarea linkului nu este disponibilă, "
 "vă rugăm să verificați dacă url-ul este corect"
@@ -262,12 +266,6 @@ msgstr "URL atașament"
 #: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.js:0
 msgid "Autoplay"
 msgstr "Redare automată"
-
-#. module: html_editor
-#. odoo-javascript
-#: code:addons/html_editor/static/src/main/column_plugin.js:0
-msgid "Back to one column"
-msgstr "Înapoi la o coloană"
 
 #. module: html_editor
 #. odoo-javascript
@@ -424,6 +422,12 @@ msgstr "Conținut generat"
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/column_plugin.js:0
+msgid "Convert columns to regular content"
+msgstr "Convertește coloanele în conținut obișnuit"
+
+#. module: html_editor
+#. odoo-javascript
+#: code:addons/html_editor/static/src/main/column_plugin.js:0
 msgid "Convert into 2 columns"
 msgstr "Transformă în 2 coloane"
 
@@ -567,8 +571,7 @@ msgstr "Substituent dinamic"
 #: code:addons/html_editor/controllers/main.py:0
 msgid "ERROR: couldn't get download urls from media library."
 msgstr ""
-"EROARE: nu s-au putut obține adresele URL de descărcare din biblioteca "
-"media."
+"EROARE: nu s-au putut obține adresele URL de descărcare din biblioteca media."
 
 #. module: html_editor
 #. odoo-javascript
@@ -850,12 +853,6 @@ msgstr "Titlu 6"
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.js:0
-msgid "Hide Dailymotion logo"
-msgstr "Ascunde logo-ul Dailymotion"
-
-#. module: html_editor
-#. odoo-javascript
-#: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.js:0
 msgid "Hide fullscreen button"
 msgstr "Ascunde butonul de ecran complet"
 
@@ -864,12 +861,6 @@ msgstr "Ascunde butonul de ecran complet"
 #: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.js:0
 msgid "Hide player controls"
 msgstr "Ascunde controalele playerului"
-
-#. module: html_editor
-#. odoo-javascript
-#: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.js:0
-msgid "Hide sharing button"
-msgstr "Ascunde butonul de partajare"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1088,6 +1079,12 @@ msgstr "Inserează semnătura ta"
 
 #. module: html_editor
 #. odoo-javascript
+#: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.xml:0
+msgid "Instagram"
+msgstr "Instagram"
+
+#. module: html_editor
+#. odoo-javascript
 #: code:addons/html_editor/static/src/main/link/link_popover.xml:0
 msgid "Label"
 msgstr "Etichetă"
@@ -1127,8 +1124,7 @@ msgstr "Linkul a fost copiat în clipboard!"
 #. odoo-python
 #: code:addons/html_editor/controllers/main.py:0
 msgid ""
-"Link preview is not available because %s, please check if your url is "
-"correct"
+"Link preview is not available because %s, please check if your url is correct"
 msgstr ""
 "Previzualizarea linkului nu este disponibilă deoarece %s, vă rugăm să "
 "verificați dacă url-ul este corect"
@@ -1192,7 +1188,7 @@ msgstr "Fișier lipsă"
 
 #. module: html_editor
 #. odoo-javascript
-#: code:addons/html_editor/static/src/main/powerbox/powerbox_plugin.js:0
+#: code:addons/html_editor/static/src/main/powerbox/search_powerbox_plugin.js:0
 msgid "More options"
 msgstr "Mai multe opțiuni"
 
@@ -1273,6 +1269,18 @@ msgstr "Normal"
 #: code:addons/html_editor/static/src/main/list/list_plugin.js:0
 msgid "Numbered list"
 msgstr "Listă numerotată"
+
+#. module: html_editor
+#. odoo-python
+#: code:addons/html_editor/controllers/main.py:0
+msgid "Only internal users can save media to the library."
+msgstr ""
+
+#. module: html_editor
+#. odoo-python
+#: code:addons/html_editor/controllers/main.py:0
+msgid "Only internal users can use AI text generation."
+msgstr "Doar utilizatorii interni pot folosi generarea de text cu AI."
 
 #. module: html_editor
 #. odoo-python
@@ -1414,8 +1422,8 @@ msgstr "Elimină linkul"
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/column_plugin.js:0
-msgid "Remove columns"
-msgstr "Elimină coloanele"
+msgid "Remove column layout"
+msgstr "Elimină aranjarea coloanelor"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1969,14 +1977,7 @@ msgstr ""
 #: code:addons/html_editor/controllers/main.py:0
 msgid "You need to specify either data or url to create an attachment."
 msgstr ""
-"Trebuie să specificați fie datele, fie adresa URL pentru a crea un "
-"atașament."
-
-#. module: html_editor
-#. odoo-javascript
-#: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.xml:0
-msgid "Youku"
-msgstr "Youku"
+"Trebuie să specificați fie datele, fie adresa URL pentru a crea un atașament."
 
 #. module: html_editor
 #. odoo-javascript
@@ -2049,3 +2050,24 @@ msgstr "sau"
 #: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.xml:0
 msgid "videos"
 msgstr "videouri"
+
+#. module: html_editor
+#. odoo-javascript
+#: code:addons/html_editor/static/src/main/table/table_picker.xml:0
+msgid "x"
+msgstr "x"
+
+#~ msgid "Back to one column"
+#~ msgstr "Înapoi la o coloană"
+
+#~ msgid "Remove columns"
+#~ msgstr "Elimină coloanele"
+
+#~ msgid "Hide Dailymotion logo"
+#~ msgstr "Ascunde logo-ul Dailymotion"
+
+#~ msgid "Hide sharing button"
+#~ msgstr "Ascunde butonul de partajare"
+
+#~ msgid "Youku"
+#~ msgstr "Youku"

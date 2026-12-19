@@ -1,7 +1,7 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* web
-# 
+# * web
+#
 # Translators:
 # Betty Keresztesi, 2024
 # Corina Calin, 2024
@@ -10,20 +10,27 @@
 # Lyall Kindmurr, 2024
 # Wil Odoo, 2025
 # Larisa_nexterp, 2025
-# 
+#
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
+# Odoo Translation Bot <c3p@odoo.com>, 2026.
+# Alexandru Vajda <vajdasanyi2002@gmail.com>, 2026.
+# Dorin Hongu <dhongu@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-05-23 18:39+0000\n"
-"PO-Revision-Date: 2024-09-25 09:42+0000\n"
-"Last-Translator: Larisa_nexterp, 2025\n"
-"Language-Team: Romanian (https://app.transifex.com/odoo/teams/41243/ro/)\n"
+"POT-Creation-Date: 2026-12-18 17:56+0000\n"
+"PO-Revision-Date: 2026-11-19 19:36+0000\n"
+"Last-Translator: Dorin Hongu <dhongu@gmail.com>\n"
+"Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18/web/ro/"
+">\n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Language: ro\n"
-"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
+"20)) ? 1 : 2;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: web
 #. odoo-javascript
@@ -102,13 +109,13 @@ msgstr "(%(mbLoaded)s/%(mbTotal)sMB)"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_edition.xml:0
 msgid "(Community Edition)"
-msgstr "(Ediția Comunitate)"
+msgstr "(Ediție comunitate)"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
 msgid "(change)"
-msgstr "(modificare)"
+msgstr "(schimbare)"
 
 #. module: web
 #. odoo-javascript
@@ -138,7 +145,7 @@ msgstr "(niciun rezultat)"
 #. odoo-javascript
 #: code:addons/web/static/src/views/view_button/view_button.xml:0
 msgid "(no string)"
-msgstr "(fără text)"
+msgstr "(fără clauză)"
 
 #. module: web
 #. odoo-javascript
@@ -168,133 +175,9 @@ msgstr "+ CHEIE"
 
 #. module: web
 #. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "00"
-msgstr "00"
-
-#. module: web
-#: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
-msgid "07/08/2020"
-msgstr "07/08/2020"
-
-#. module: web
-#: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
-msgid "08/07/2020"
-msgstr "08/07/2020"
-
-#. module: web
-#. odoo-javascript
 #: code:addons/web/static/src/views/fields/formatters.js:0
 msgid "1 record"
 msgstr "o înregistrare"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "1.30"
-msgstr "1.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "10"
-msgstr "10"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "10.30"
-msgstr "10.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "100"
-msgstr "100"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "10:00"
-msgstr "10:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "10:30"
-msgstr "10:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "11"
-msgstr "11"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "11.30"
-msgstr "11.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "11:00"
-msgstr "11:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "11:30"
-msgstr "11:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "12"
-msgstr "12"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "12.30"
-msgstr "12.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "1234"
-msgstr "1234"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "12:00"
-msgstr "12:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "12:30"
-msgstr "12:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "18"
-msgstr "18"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "1:00"
-msgstr "1:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "1:30"
-msgstr "1:30"
 
 #. module: web
 #. odoo-javascript
@@ -305,68 +188,14 @@ msgstr "Medalie locul 1"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "2.30"
-msgstr "2.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "2:00"
-msgstr "2:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "2:30"
-msgstr "2:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "2nd place medal"
 msgstr "Medalie locul 2"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "3.30"
-msgstr "3.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "3:00"
-msgstr "3:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "3:30"
-msgstr "3:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "3rd place medal"
 msgstr "Medalie locul 3"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "4.30"
-msgstr "4.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "4:00"
-msgstr "4:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "4:30"
-msgstr "4:30"
 
 #. module: web
 #. odoo-javascript
@@ -381,96 +210,6 @@ msgid "4x4"
 msgstr "4x4"
 
 #. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "5.30"
-msgstr "5.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "5:00"
-msgstr "5:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "5:30"
-msgstr "5:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "6.30"
-msgstr "6.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "6:00"
-msgstr "6:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "6:30"
-msgstr "6:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "7.30"
-msgstr "7.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "7:00"
-msgstr "7:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "7:30"
-msgstr "7:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "8.30"
-msgstr "8.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "8:00"
-msgstr "8:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "8:30"
-msgstr "8:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "9.30"
-msgstr "9.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "9:00"
-msgstr "9:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "9:30"
-msgstr "9:30"
-
-#. module: web
 #: model_terms:ir.ui.view,arch_db:web.view_base_document_layout
 msgid "<i class=\"fa fa-repeat\"/> Reset"
 msgstr "<i class=\"fa fa-repeat\"/> Resetare"
@@ -483,20 +222,20 @@ msgstr "<span class=\"text-nowrap\">$ 2,887.50</span>"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
-"<span class=\"text-nowrap\">$ <span "
-"class=\"oe_currency_value\">11,750.00</span></span>"
+"<span class=\"text-nowrap\">$ <span class=\"oe_currency_value\">11,750.00</"
+"span></span>"
 msgstr ""
-"<span class=\"text-nowrap\">$ <span "
-"class=\"oe_currency_value\">11,750.00</span></span>"
+"<span class=\"text-nowrap\">$ <span class=\"oe_currency_value\">11,750.00</"
+"span></span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
-"<span class=\"text-nowrap\">$ <span "
-"class=\"oe_currency_value\">7,500.00</span></span>"
+"<span class=\"text-nowrap\">$ <span class=\"oe_currency_value\">7,500.00</"
+"span></span>"
 msgstr ""
-"<span class=\"text-nowrap\">$ <span "
-"class=\"oe_currency_value\">7,500.00</span></span>"
+"<span class=\"text-nowrap\">$ <span class=\"oe_currency_value\">7,500.00</"
+"span></span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
@@ -516,11 +255,15 @@ msgstr "<span class=\"text-nowrap\">Taxă 15%</span>"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
-"<span class=\"w-100 o_force_ltr\" itemprop=\"streetAddress\">77 Santa Barbara\n"
-"                                       Rd<br/>Pleasant Hill CA 94523<br/>United States</span>"
+"<span class=\"w-100 o_force_ltr\" itemprop=\"streetAddress\">77 Santa "
+"Barbara\n"
+"                                       Rd<br/>Pleasant Hill CA 94523<br/"
+">United States</span>"
 msgstr ""
-"<span class=\"w-100 o_force_ltr\" itemprop=\"streetAddress\">77 Santa Barbara\n"
-"                                       Rd<br/>Pleasant Hill CA 94523<br/>Statele Unite</span>"
+"<span class=\"w-100 o_force_ltr\" itemprop=\"streetAddress\">77 Santa "
+"Barbara\n"
+"                                       Rd<br/>Pleasant Hill CA 94523<br/"
+">Statele Unite</span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
@@ -529,8 +272,8 @@ msgstr "<span id=\"line_tax_ids\">15%</span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
-msgid "<span itemprop=\"name\">Deco Addict</span>"
-msgstr "<span itemprop=\"name\">Deco Addict</span>"
+msgid "<span itemprop=\"name\">Acme Corporation</span>"
+msgstr ""
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
@@ -585,28 +328,34 @@ msgstr "<span>Preț unitar</span>"
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
 "<span>[FURN_8220] Four Person Desk<br/>\n"
-"                                       Four person modern office workstation</span>"
+"                                       Four person modern office "
+"workstation</span>"
 msgstr ""
 "<span>[FURN_8220] Birou pentru patru persoane<br/>\n"
-"                                       Stație de lucru modernă pentru patru persoane</span>"
+"                                       Stație de lucru modernă pentru patru "
+"persoane</span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
 "<span>[FURN_8999] Three-Seat Sofa<br/>\n"
-"                                       Three Seater Sofa with Lounger in Steel Grey Colour</span>"
+"                                       Three Seater Sofa with Lounger in "
+"Steel Grey Colour</span>"
 msgstr ""
 "<span>[FURN_8999] Canapea cu trei locuri<br/>\n"
-"                                       Canapea cu trei locuri cu șezlong în culoarea gri oțel</span>"
+"                                       Canapea cu trei locuri cu șezlong în "
+"culoarea gri oțel</span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
 "<strong class=\"text-nowrap\">$ <span class=\"oe_currency_value\">\n"
-"                                                       22,137.50</span></strong>"
+"                                                       22,137.50</span></"
+"strong>"
 msgstr ""
 "<strong class=\"text-nowrap\">$ <span class=\"oe_currency_value\">\n"
-"                                                       22,137.50</span></strong>"
+"                                                       22,137.50</span></"
+"strong>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.address_layout
@@ -683,6 +432,12 @@ msgstr ""
 "@font-face {\n"
 "                        font-family: \"font\";\n"
 "                        src: url(data:font/ttf;base64,"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "A"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -784,7 +539,7 @@ msgstr "Drepturi de acces"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/fields/upgrade_dialog.xml:0
 msgid "Access to all Enterprise Apps"
-msgstr "Acces la toate aplicațiile Enterprise"
+msgstr "Accesează toate aplicațiile Enterprise"
 
 #. module: web
 #. odoo-javascript
@@ -1068,7 +823,7 @@ msgstr "A apărut o eroare la încărcare."
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/fields/upgrade_dialog.xml:0
 msgid "And more"
-msgstr "Și altele"
+msgstr "Și încă"
 
 #. module: web
 #. odoo-javascript
@@ -1111,8 +866,7 @@ msgstr "Arhivează tot"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/views/kanban/kanban_header.js:0
-msgid ""
-"Are you sure that you want to archive all the records from this column?"
+msgid "Are you sure that you want to archive all the records from this column?"
 msgstr "Sigur doriți să arhivați toate înregistrările din această coloană?"
 
 #. module: web
@@ -1167,6 +921,12 @@ msgstr ""
 #: code:addons/web/static/src/views/list/list_confirmation_dialog.xml:0
 msgid "Are you sure you want to perform the following update on those"
 msgstr "Sigur doriți să efectuați următoarea actualizare asupra acestor"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Are you sure you want to run"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -1264,6 +1024,12 @@ msgstr "Câmpuri disponibile"
 #: code:addons/web/static/src/views/kanban/kanban_renderer.xml:0
 msgid "Avatar"
 msgstr "Avatar"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "B"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -1368,11 +1134,11 @@ msgstr "Devino Superuser"
 #. odoo-python
 #: code:addons/web/controllers/export.py:0
 msgid ""
-"Binary fields can not be exported to Excel unless their content is "
-"base64-encoded. That does not seem to be the case for %s."
+"Binary fields can not be exported to Excel unless their content is base64-"
+"encoded. That does not seem to be the case for %s."
 msgstr ""
-"Câmpurile binare nu pot fi exportate în Excel decât dacă conținutul lor este"
-" codificat base64. Acesta nu pare a fi cazul pentru %s."
+"Câmpurile binare nu pot fi exportate în Excel decât dacă conținutul lor este "
+"codificat base64. Acesta nu pare a fi cazul pentru %s."
 
 #. module: web
 #. odoo-javascript
@@ -1429,7 +1195,7 @@ msgstr "Buddhist"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/fields/upgrade_dialog.xml:0
 msgid "Bugfixes guarantee"
-msgstr "Garanție remedieri erori"
+msgstr "Garanție remediere erori"
 
 #. module: web
 #. odoo-javascript
@@ -1447,13 +1213,13 @@ msgstr "Tip buton:"
 #. odoo-javascript
 #: code:addons/web/static/src/core/signature/signature_dialog.xml:0
 msgid ""
-"By clicking Adopt & Sign, I agree that the chosen signature/initials will be"
-" a valid electronic representation of my hand-written signature/initials for"
-" all purposes when it is used on documents, including legally binding "
+"By clicking Adopt & Sign, I agree that the chosen signature/initials will be "
+"a valid electronic representation of my hand-written signature/initials for "
+"all purposes when it is used on documents, including legally binding "
 "contracts."
 msgstr ""
-"Prin apăsarea Adoptă & Semnează, sunt de acord că semnătura/inițialele alese"
-" vor fi o reprezentare electronică validă a semnăturii/inițialelor mele "
+"Prin apăsarea Adoptă & Semnează, sunt de acord că semnătura/inițialele alese "
+"vor fi o reprezentare electronică validă a semnăturii/inițialelor mele "
 "scrise de mână pentru toate scopurile atunci când sunt folosite pe "
 "documente, inclusiv contracte cu valoare legală."
 
@@ -1477,6 +1243,12 @@ msgstr "Octeți"
 #: code:addons/web/static/src/core/utils/binary.js:0
 msgid "Bytes|Kb|Mb|Gb|Tb|Pb|Eb|Zb|Yb"
 msgstr "Bytes|Kb|Mb|Gb|Tb|Pb|Eb|Zb|Yb"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "C"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -1881,6 +1653,7 @@ msgstr "Configurează aspectul documentului"
 #: code:addons/web/static/src/core/domain_selector_dialog/domain_selector_dialog.js:0
 #: code:addons/web/static/src/core/expression_editor_dialog/expression_editor_dialog.xml:0
 #: code:addons/web/static/src/views/list/list_confirmation_dialog.xml:0
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
 #: code:addons/web/static/src/webclient/switch_company_menu/switch_company_menu.xml:0
 msgid "Confirm"
 msgstr "Confirmă"
@@ -1957,8 +1730,8 @@ msgid ""
 "Control the number of minutes in the time selection. E.g. set it to 15 to "
 "work in quarters."
 msgstr ""
-"Controlează numărul de minute în selecția de timp. De exemplu, setează la 15"
-" pentru a lucra pe sferturi."
+"Controlează numărul de minute în selecția de timp. De exemplu, setează la 15 "
+"pentru a lucra pe sferturi."
 
 #. module: web
 #. odoo-javascript
@@ -2435,6 +2208,7 @@ msgstr "Dezactivează doar citire"
 #: code:addons/web/static/src/views/form/form_controller.xml:0
 #: code:addons/web/static/src/views/kanban/kanban_cover_image_dialog.xml:0
 #: code:addons/web/static/src/views/list/list_controller.xml:0
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
 #: code:addons/web/static/src/webclient/settings_form_view/settings_confirmation_dialog.xml:0
 #: model_terms:ir.ui.view,arch_db:web.view_base_document_layout
 msgid "Discard"
@@ -2469,7 +2243,7 @@ msgstr "Afișează orizontal"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/properties/property_definition.xml:0
 msgid "Display in Cards"
-msgstr "Afișează în carduri"
+msgstr "Afișează în Carduri"
 
 #. module: web
 #. odoo-javascript
@@ -2565,6 +2339,12 @@ msgstr "Domeniu:"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Don't ask me again for this action"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/core/ui/block_ui.js:0
 msgid "Don't leave yet,"
 msgstr "Nu plecați încă,"
@@ -2604,7 +2384,7 @@ msgstr "Trageți fișierele aici"
 #. odoo-javascript
 #: code:addons/web/static/src/core/signature/name_and_signature.xml:0
 msgid "Draw"
-msgstr "Desenează"
+msgstr "Desenați"
 
 #. module: web
 #. odoo-javascript
@@ -2932,7 +2712,7 @@ msgstr "Ferris"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/properties/property_definition.xml:0
 msgid "Field Type"
-msgstr "Tip câmp"
+msgstr "Tip Câmp"
 
 #. module: web
 #. odoo-javascript
@@ -3049,13 +2829,16 @@ msgstr "Textul subsolului afișat în partea de jos a tuturor rapoartelor."
 #. odoo-javascript
 #: code:addons/web/static/src/views/pivot/pivot_renderer.js:0
 msgid ""
-"For Excel compatibility, data cannot be exported if there are more than 16384 columns.\n"
+"For Excel compatibility, data cannot be exported if there are more than "
+"16384 columns.\n"
 "\n"
 "Tip: try to flip axis, filter further or reduce the number of measures."
 msgstr ""
-"Pentru compatibilitate cu Excel, datele nu pot fi exportate dacă există mai mult de 16384 de coloane.\n"
+"Pentru compatibilitate cu Excel, datele nu pot fi exportate dacă există mai "
+"mult de 16384 de coloane.\n"
 "\n"
-"Sfat: încercați să inversați axa, să filtrați suplimentar sau să reduceți numărul de indicatori."
+"Sfat: încercați să inversați axa, să filtrați suplimentar sau să reduceți "
+"numărul de indicatori."
 
 #. module: web
 #. odoo-javascript
@@ -3154,7 +2937,7 @@ msgstr "Obține vizualizarea"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/fields/upgrade_dialog.xml:0
 msgid "Get this feature and much more with Odoo Enterprise!"
-msgstr "Obțineți această funcționalitate și multe altele cu Odoo Enterprise!"
+msgstr "Această opțiune este disponibilă în varianta Enterprise!"
 
 #. module: web
 #. odoo-javascript
@@ -3217,8 +3000,8 @@ msgid ""
 "click the <i class=\"fa fa-cloud-upload fa-fw\"></i> button now to ensure "
 "your work is saved before you exit this tab."
 msgstr ""
-"Atenție! Modificările recente sunt prea mari pentru a fi salvate automat. Vă"
-" rugăm să apăsați butonul <i class=\"fa fa-cloud-upload fa-fw\"></i> acum "
+"Atenție! Modificările recente sunt prea mari pentru a fi salvate automat. Vă "
+"rugăm să apăsați butonul <i class=\"fa fa-cloud-upload fa-fw\"></i> acum "
 "pentru a vă asigura că munca dvs. este salvată înainte de a închide acest "
 "tab."
 
@@ -3328,8 +3111,7 @@ msgstr "Pictogramă"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/url/url_field.js:0
-msgid ""
-"If True, the url will be used as it is, without any prefix added to it."
+msgid "If True, the url will be used as it is, without any prefix added to it."
 msgstr ""
 "Dacă este adevărat, URL-ul va fi folosit așa cum este, fără niciun prefix "
 "adăugat."
@@ -3343,8 +3125,8 @@ msgid ""
 "prevail. So, the color picker will not be displayed on click on the tag."
 msgstr ""
 "Dacă este bifat, la clic pe etichetă se va deschide formularul care permite "
-"editarea directă a acesteia. Atenție: dacă este setat și un câmp de culoare,"
-" editarea etichetei va avea prioritate. Astfel, selectorul de culoare nu va "
+"editarea directă a acesteia. Atenție: dacă este setat și un câmp de culoare, "
+"editarea etichetei va avea prioritate. Astfel, selectorul de culoare nu va "
 "fi afișat la clic pe etichetă."
 
 #. module: web
@@ -3527,7 +3309,7 @@ msgstr "E-mail invalid: %(address)s"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_invite_users.js:0
 msgid "Invalid email addresses: %(2 addresses)s"
-msgstr "Adrese de e-mail invalide:  %(2 addresses)s"
+msgstr "Adrese de e-mail invalide: %(2 addresses)s"
 
 #. module: web
 #. odoo-javascript
@@ -3620,17 +3402,22 @@ msgstr "Islam"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/debug/profiling/profiling_qweb.xml:0
 msgid ""
-"It is possible that the \"t-call\" time does not correspond to the overall time of the\n"
-"            template. Because the global time (in the drop down) does not take into account the\n"
-"            duration which is not in the rendering (look for the template, read, inheritance,\n"
-"            compilation...). During rendering, the global time also takes part of the time to make\n"
-"            the profile as well as some part not logged in the function generated by the qweb."
+"It is possible that the \"t-call\" time does not correspond to the overall "
+"time of the\n"
+"            template. Because the global time (in the drop down) does not "
+"take into account the\n"
+"            duration which is not in the rendering (look for the template, "
+"read, inheritance,\n"
+"            compilation...). During rendering, the global time also takes "
+"part of the time to make\n"
+"            the profile as well as some part not logged in the function "
+"generated by the qweb."
 msgstr ""
 "Este posibil ca timpul „t-call” să nu corespundă timpului total al "
-"șablonului. Deoarece timpul global (în meniul derulant) nu ia în considerare"
-" durata care nu este în randare (căutarea șablonului, citirea, moștenirea, "
+"șablonului. Deoarece timpul global (în meniul derulant) nu ia în considerare "
+"durata care nu este în randare (căutarea șablonului, citirea, moștenirea, "
 "compilarea...). În timpul randării, timpul global ia parte și din timpul "
-"necesar pentru a face profilul, precum și o parte care nu este înregistrată "
+"necesar pentru a face profilul,  precum și o parte care nu este înregistrată "
 "în funcția generată de qweb."
 
 #. module: web
@@ -4047,6 +3834,12 @@ msgstr "Culoare secundară siglă"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "M"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "Mahjong"
 msgstr "Mahjong"
 
@@ -4223,6 +4016,12 @@ msgstr "Precizie minimă"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/views/fields/float/float_field.js:0
+msgid "Minimum Digits"
+msgstr "Număr minim de cifre"
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/views/fields/timezone_mismatch/timezone_mismatch_field.js:0
 msgid "Mismatch title"
 msgstr "Titlu nepotrivire"
@@ -4249,7 +4048,7 @@ msgstr "ID înregistrare lipsă"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/fields/upgrade_dialog.xml:0
 msgid "Mobile support"
-msgstr "Suport mobil"
+msgstr "Suport pentru dispozitive mobile"
 
 #. module: web
 #. odoo-javascript
@@ -4505,7 +4304,7 @@ msgstr "Regulă nouă"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/fields/upgrade_dialog.xml:0
 msgid "New design"
-msgstr "Design nou"
+msgstr "Nou design"
 
 #. module: web
 #. odoo-javascript
@@ -4576,6 +4375,7 @@ msgstr "Nu"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/model/relational_model/record.js:0
+#: code:addons/web/static/src/views/fields/domain/domain_field.xml:0
 #: code:addons/web/static/src/views/fields/properties/property_value.js:0
 #: code:addons/web/static/src/views/fields/properties/property_value.xml:0
 msgid "No Access"
@@ -4622,6 +4422,12 @@ msgstr "Nu există date"
 #: code:addons/web/static/src/views/no_content_helpers.xml:0
 msgid "No data to display"
 msgstr "Nu sunt date de afișat"
+
+#. module: web
+#. odoo-python
+#: code:addons/web/controllers/pivot.py:0
+msgid "No data to export"
+msgstr "Nu există date de exportat"
 
 #. module: web
 #. odoo-javascript
@@ -4753,6 +4559,12 @@ msgstr "Număr de fișiere"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "O"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "O button (blood type)"
 msgstr "Buton O (tip de sânge)"
 
@@ -4849,8 +4661,8 @@ msgid ""
 "Odoo Push notifications have been blocked. Go to your browser settings to "
 "allow them."
 msgstr ""
-"Notificările push Odoo au fost blocate. Accesați setările browserului pentru"
-" a le permite."
+"Notificările push Odoo au fost blocate. Accesați setările browserului pentru "
+"a le permite."
 
 #. module: web
 #. odoo-javascript
@@ -4896,8 +4708,8 @@ msgid ""
 "Of the %(selectedRecord)s selected records, only the first %(firstRecords)s "
 "have been archived/unarchived."
 msgstr ""
-"Dintre cele %(selectedRecord)s înregistrări selectate, doar primele "
-"%(firstRecords)s au fost arhivate/dezarhivate."
+"Dintre cele %(selectedRecord)s înregistrări selectate, doar primele %"
+"(firstRecords)s au fost arhivate/dezarhivate."
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
@@ -4908,7 +4720,7 @@ msgstr "Offline"
 #. odoo-javascript
 #: code:addons/web/static/src/views/form/form_error_dialog/form_error_dialog.xml:0
 msgid "Oh snap!"
-msgstr "Vai!"
+msgstr "O, nu!"
 
 #. module: web
 #. odoo-javascript
@@ -4960,27 +4772,27 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/models/models.py:0
 msgid ""
-"Only types %(supported_types)s are supported for category (found type "
-"%(field_type)s)"
+"Only types %(supported_types)s are supported for category (found type %"
+"(field_type)s)"
 msgstr ""
-"Doar tipurile %(supported_types)s sunt acceptate pentru categorie (tip găsit"
-" %(field_type)s)"
+"Doar tipurile %(supported_types)s sunt acceptate pentru categorie (tip găsit "
+"%(field_type)s)"
 
 #. module: web
 #. odoo-python
 #: code:addons/web/models/models.py:0
 msgid ""
-"Only types %(supported_types)s are supported for filter (found type "
-"%(field_type)s)"
+"Only types %(supported_types)s are supported for filter (found type %"
+"(field_type)s)"
 msgstr ""
-"Doar tipurile %(supported_types)s sunt acceptate pentru filtru (tip găsit "
-"%(field_type)s)"
+"Doar tipurile %(supported_types)s sunt acceptate pentru filtru (tip găsit %"
+"(field_type)s)"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
 msgid "Only you"
-msgstr "Doar tu"
+msgstr "Numai tu"
 
 #. module: web
 #. odoo-javascript
@@ -4992,7 +4804,7 @@ msgstr "Ups!"
 #. odoo-javascript
 #: code:addons/web/static/src/core/pwa/install_prompt.xml:0
 msgid "Open \"File\" menu from your browser"
-msgstr "Deschideți meniul „Fișier” din browser"
+msgstr "Deschideți meniul „Fișier” din browserul dvs."
 
 #. module: web
 #. odoo-javascript
@@ -5066,6 +4878,12 @@ msgstr "Altele"
 #: code:addons/web/static/src/views/fields/progress_bar/progress_bar_field.js:0
 msgid "Overflow style"
 msgstr "Stil depășire"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "P"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -5173,8 +4991,8 @@ msgid ""
 "Pie chart cannot mix positive and negative numbers. Try to change your "
 "domain to only display positive results"
 msgstr ""
-"Graficul tip plăcintă nu poate combina valori pozitive și negative. "
-"Încercați să modificați domeniul pentru a afișa doar rezultate pozitive."
+"Graficul pie nu poate mixa valori pozitive și negative. Încearcă să afișezi "
+"doar rezultate pozitive."
 
 #. module: web
 #. odoo-javascript
@@ -5465,6 +5283,12 @@ msgstr "Căutare rapidă: %s"
 #: model:ir.model,name:web.model_ir_qweb_field_image_url
 msgid "Qweb Field Image"
 msgstr "Câmp imagine Qweb"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "R"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -5860,6 +5684,12 @@ msgstr "Salvează manual"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/views/fields/translation_button.js:0
+msgid "Save this record and its parent to translate"
+msgstr "Salvați această înregistrare și părintele ei pentru a traduce"
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/views/fields/many2one/many2one_field.xml:0
 msgid "Scan barcode"
 msgstr "Scanează cod de bare"
@@ -5891,6 +5721,12 @@ msgstr "Căutare"
 #: code:addons/web/static/src/views/fields/relational_utils.js:0
 msgid "Search More..."
 msgstr "Caută mai mult..."
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/reference/reference_field.js:0
+msgid "Search a record..."
+msgstr "Căutați o înregistrare..."
 
 #. module: web
 #. odoo-javascript
@@ -5982,13 +5818,13 @@ msgstr "Selectează"
 #. odoo-javascript
 #: code:addons/web/static/src/core/pwa/install_prompt.xml:0
 msgid "Select \"Add to dock\""
-msgstr "Selectează „Adaugă la dock”"
+msgstr "Selectați „Adăugați la dock”"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/pwa/install_prompt.xml:0
 msgid "Select \"Add to home screen\""
-msgstr "Selectează „Adaugă la ecranul de start”"
+msgstr "Selectați „Adăugați la ecranul de start”"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.login
@@ -6105,6 +5941,12 @@ msgstr "Separator"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Server action execution"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
 #: code:addons/web/static/src/views/debug_items.js:0
 msgid "Set Default Values"
@@ -6144,8 +5986,7 @@ msgstr "Setează prioritatea..."
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/datetime/datetime_field.js:0
 msgid ""
-"Set to true the full range input has to be display by default, even if "
-"empty."
+"Set to true the full range input has to be display by default, even if empty."
 msgstr ""
 "Setează pe adevărat pentru ca intervalul complet să fie afișat implicit, "
 "chiar dacă este gol."
@@ -6155,8 +5996,8 @@ msgstr ""
 #: code:addons/web/static/src/views/fields/datetime/datetime_field.js:0
 msgid "Set to true to display days, months (and hours) with unpadded numbers"
 msgstr ""
-"Setează pe adevărat pentru a afișa zilele, lunile (și orele) fără zerouri la"
-" început"
+"Setează pe adevărat pentru a afișa zilele, lunile (și orele) fără zerouri la "
+"început"
 
 #. module: web
 #. odoo-javascript
@@ -6200,7 +6041,7 @@ msgstr "Shinto"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/user_menu/user_menu_items.js:0
 msgid "Shortcuts"
-msgstr "Scurtături"
+msgstr "Comenzi rapide"
 
 #. module: web
 #. odoo-javascript
@@ -6236,7 +6077,7 @@ msgstr "Afișează ora"
 #. odoo-javascript
 #: code:addons/web/static/src/views/view_components/view_scale_selector.xml:0
 msgid "Show weekends"
-msgstr "Afișează weekendurile"
+msgstr "Afișare weekenduri"
 
 #. module: web
 #. odoo-javascript
@@ -6354,7 +6195,7 @@ msgstr "Bară de stare"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/settings_confirmation_dialog.xml:0
 msgid "Stay Here"
-msgstr "Rămâi aici"
+msgstr "Stai aici"
 
 #. module: web
 #. odoo-javascript
@@ -6617,14 +6458,32 @@ msgstr "Domeniul nu ar trebui să implice valori non-literal"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/core/utils/files.js:0
+msgid "The file is not an image, resizing is not possible"
+msgstr "Fișierul nu este o imagine, redimensionarea nu este posibilă"
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
 msgid ""
-"The operation was interrupted. This usually means that the current operation"
-" is taking too much time."
+"The operation was interrupted. This usually means that the current operation "
+"is taking too much time."
 msgstr ""
 "Operațiunea a fost întreruptă. De obicei, asta înseamnă că operațiunea "
 "curentă durează prea mult."
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/errors/error_dialogs.js:0
+msgid "The request sent to the server was too large"
+msgstr "Cererea trimisă către server a fost prea mare"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/utils/files.js:0
+msgid "The resizing of the image failed"
+msgstr "Redimensionarea imaginii a eșuat"
 
 #. module: web
 #. odoo-javascript
@@ -6636,11 +6495,11 @@ msgstr "Câmpul selectat va fi folosit pentru a precompleta semnătura"
 #. odoo-javascript
 #: code:addons/web/static/src/core/utils/files.js:0
 msgid ""
-"The selected file (%(size)sB) is larger than the maximum allowed file size "
-"(%(maxSize)sB)."
+"The selected file (%(size)sB) is larger than the maximum allowed file size (%"
+"(maxSize)sB)."
 msgstr ""
-"Fișierul selectat (%(size)sB) este mai mare decât dimensiunea maximă permisă"
-" (%(maxSize)sB)."
+"Fișierul selectat (%(size)sB) este mai mare decât dimensiunea maximă permisă "
+"(%(maxSize)sB)."
 
 #. module: web
 #. odoo-javascript
@@ -6651,8 +6510,8 @@ msgid ""
 "browser console or server logs for details."
 msgstr ""
 "Compilarea stilului a eșuat. Aceasta este o eroare de administrator sau "
-"dezvoltator care trebuie remediată pentru întreaga bază de date înainte de a"
-" continua lucrul. Consultați consola browserului sau jurnalele serverului "
+"dezvoltator care trebuie remediată pentru întreaga bază de date înainte de a "
+"continua lucrul. Consultați consola browserului sau jurnalele serverului "
 "pentru detalii."
 
 #. module: web
@@ -6691,8 +6550,7 @@ msgstr "A apărut o problemă la încărcarea fișierului."
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.address_layout
 msgid "This block is not always present depending on the printed document."
-msgstr ""
-"Acest bloc nu este întotdeauna prezent, depinde de documentul tipărit."
+msgstr "Acest bloc nu este întotdeauna prezent, depinde de documentul tipărit."
 
 #. module: web
 #. odoo-javascript
@@ -6704,7 +6562,7 @@ msgstr "Această dată este în viitor. Asigurați-vă că este ceea ce doriți.
 #. odoo-javascript
 #: code:addons/web/static/src/core/domain_selector/domain_selector.xml:0
 msgid "This domain is not supported."
-msgstr "Acest domeniu nu este suportat."
+msgstr "Acest domeniu nu este acceptat."
 
 #. module: web
 #. odoo-javascript
@@ -6718,7 +6576,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/core/expression_editor/expression_editor.xml:0
 msgid "This expression is not supported."
-msgstr "Această expresie nu este suportată."
+msgstr "Această expresie nu este acceptată."
 
 #. module: web
 #. odoo-javascript
@@ -6792,6 +6650,12 @@ msgstr "Timp"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/webclient/debug/profiling/profiling_item.xml:0
+msgid "Time Limit (seconds)"
+msgstr "Limită de timp (secunde)"
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/views/fields/datetime/datetime_field.js:0
 msgid "Time interval"
 msgstr "Interval de timp"
@@ -6801,10 +6665,13 @@ msgstr "Interval de timp"
 #: code:addons/web/static/src/views/fields/timezone_mismatch/timezone_mismatch_field.js:0
 msgid ""
 "Timezone Mismatch : This timezone is different from that of your browser.\n"
-"Please, set the same timezone as your browser's to avoid time discrepancies in your system."
+"Please, set the same timezone as your browser's to avoid time discrepancies "
+"in your system."
 msgstr ""
-"Nepotrivire fus orar: acest fus orar este diferit de cel al browserului dvs.\n"
-"Vă rugăm să setați același fus orar ca și browserul pentru a evita discrepanțele de timp în sistem."
+"Nepotrivire fus orar: acest fus orar este diferit de cel al browserului "
+"dvs.\n"
+"Vă rugăm să setați același fus orar ca și browserul pentru a evita "
+"discrepanțele de timp în sistem."
 
 #. module: web
 #. odoo-javascript
@@ -7041,11 +6908,11 @@ msgstr "Nu se poate accesa camera"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/actions/reports/utils.js:0
 msgid ""
-"Unable to find Wkhtmltopdf on this system. The report will be shown in "
-"html.%(link)s"
+"Unable to find Wkhtmltopdf on this system. The report will be shown in html.%"
+"(link)s"
 msgstr ""
-"Nu s-a găsit Wkhtmltopdf pe acest sistem. Raportul va fi afișat în "
-"html.%(link)s"
+"Nu s-a găsit Wkhtmltopdf pe acest sistem. Raportul va fi afișat în html.%"
+"(link)s"
 
 #. module: web
 #. odoo-javascript
@@ -7139,7 +7006,7 @@ msgstr "Actualizează la Enterprise"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/fields/upgrade_dialog.xml:0
 msgid "Upgrade to future versions"
-msgstr "Actualizează la versiunile viitoare"
+msgstr "Treceți la versiunile viitoare"
 
 #. module: web
 #. odoo-javascript
@@ -7153,7 +7020,7 @@ msgstr "Încarcă și setează"
 #: code:addons/web/static/src/views/fields/pdf_viewer/pdf_viewer_field.xml:0
 #: model_terms:ir.ui.view,arch_db:web.view_base_document_layout
 msgid "Upload your file"
-msgstr "Încarcă fișierul tău"
+msgstr "Încarcă fișier"
 
 #. module: web
 #. odoo-javascript
@@ -7481,8 +7348,8 @@ msgid ""
 "Whether or not this Property Field is displayed in the Calendar, Cards & "
 "Kanban views"
 msgstr ""
-"Dacă acest câmp de proprietate este afișat sau nu în vizualizările Calendar,"
-" Carduri și Kanban"
+"Dacă acest câmp de proprietate este afișat sau nu în vizualizările Calendar, "
+"Carduri și Kanban"
 
 #. module: web
 #. odoo-javascript
@@ -7621,8 +7488,7 @@ msgstr "Aveți nevoie de permisiuni de export pentru a folosi ruta /json"
 #: code:addons/web/static/src/views/fields/properties/property_tags.js:0
 msgid "You need to be able to edit parent first to add property tags"
 msgstr ""
-"Trebuie să puteți edita părintele înainte de a adăuga etichete de "
-"proprietate"
+"Trebuie să puteți edita părintele înainte de a adăuga etichete de proprietate"
 
 #. module: web
 #. odoo-javascript
@@ -7648,8 +7514,8 @@ msgstr ""
 #: code:addons/web/static/src/webclient/actions/reports/utils.js:0
 msgid ""
 "You should upgrade your version of Wkhtmltopdf to at least 0.12.0 in order "
-"to get a correct display of headers and footers as well as support for "
-"table-breaking between pages.%(link)s"
+"to get a correct display of headers and footers as well as support for table-"
+"breaking between pages.%(link)s"
 msgstr ""
 "Ar trebui să actualizați versiunea Wkhtmltopdf la cel puțin 0.12.0 pentru a "
 "afișa corect anteturile și subsolurile, precum și pentru a suporta "
@@ -7669,8 +7535,8 @@ msgid ""
 "Your installation of Wkhtmltopdf seems to be broken. The report will be "
 "shown in html.%(link)s"
 msgstr ""
-"Instalarea Wkhtmltopdf pare să fie defectă. Raportul va fi afișat în "
-"html.%(link)s"
+"Instalarea Wkhtmltopdf pare să fie defectă. Raportul va fi afișat în html.%"
+"(link)s"
 
 #. module: web
 #. odoo-javascript
@@ -8512,13 +8378,13 @@ msgstr "balet"
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "ballet flat"
-msgstr ""
+msgstr "balerină"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "ballet shoes"
-msgstr ""
+msgstr "pantofi de balet"
 
 #. module: web
 #. odoo-javascript
@@ -15314,6 +15180,12 @@ msgstr "plic roșu (hóngbāo)"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "i"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "ice"
 msgstr "gheață"
 
@@ -15657,7 +15529,7 @@ msgstr "este între"
 #. odoo-javascript
 #: code:addons/web/static/src/core/tree_editor/tree_editor_operator_editor.js:0
 msgid "is in"
-msgstr ""
+msgstr "este în"
 
 #. module: web
 #. odoo-javascript
@@ -15669,7 +15541,7 @@ msgstr "nu este"
 #. odoo-javascript
 #: code:addons/web/static/src/core/tree_editor/tree_editor_operator_editor.js:0
 msgid "is not in"
-msgstr ""
+msgstr "nu este în"
 
 #. module: web
 #. odoo-javascript
@@ -15693,13 +15565,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "islam"
-msgstr ""
+msgstr "islam"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "island"
-msgstr ""
+msgstr "insulă"
 
 #. module: web
 #. odoo-javascript
@@ -15711,31 +15583,31 @@ msgstr "încă se încarcă..."
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "jack"
-msgstr ""
+msgstr "cric"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "jack-o-lantern"
-msgstr ""
+msgstr "lanternă de Halloween"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "jack-o’-lantern"
-msgstr ""
+msgstr "jack-o'-lantern"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "jacket"
-msgstr ""
+msgstr "jachetă"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "jar"
-msgstr ""
+msgstr "borcan"
 
 #. module: web
 #. odoo-javascript
@@ -18651,6 +18523,12 @@ msgstr "nuci"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "o"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "ocean"
 msgstr "ocean"
 
@@ -19086,31 +18964,31 @@ msgstr "pachet"
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "packing"
-msgstr ""
+msgstr "ambalare"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "pad"
-msgstr ""
+msgstr "pad"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "paddle"
-msgstr ""
+msgstr "vâslă"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "padlock"
-msgstr ""
+msgstr "lacăt"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "paella"
-msgstr ""
+msgstr "paella"
 
 #. module: web
 #. odoo-javascript
@@ -19122,13 +19000,13 @@ msgstr "pagină"
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "page facing up"
-msgstr ""
+msgstr "pagină cu fața în sus"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "page with curl"
-msgstr ""
+msgstr "pagină cu buclă"
 
 #. module: web
 #. odoo-javascript
@@ -20723,6 +20601,12 @@ msgstr "liniște"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "r"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "rabbit"
 msgstr "iepure"
 
@@ -21085,7 +20969,7 @@ msgstr "reîncarcă"
 #. odoo-javascript
 #: code:addons/web/static/src/views/kanban/kanban_renderer.xml:0
 msgid "remaining)"
-msgstr "rămas/rămase)"
+msgstr "ceea ce a rămas)"
 
 #. module: web
 #. odoo-javascript
@@ -24933,6 +24817,12 @@ msgstr "urnă"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "v"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "vague"
 msgstr "vag"
 
@@ -26313,6 +26203,12 @@ msgstr "ironic"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "x"
+msgstr "x"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "yacht"
 msgstr "iaht"
 
@@ -26597,3 +26493,237 @@ msgstr "„loc disponibil”"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "ココ"
 msgstr "aici"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "サ"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "割"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "可"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "合"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "営"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "得"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "指"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "月"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "有"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "満"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "無"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "申"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "祝"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "禁"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "秘"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "空"
+msgstr ""
+
+#~ msgid "00"
+#~ msgstr "00"
+
+#~ msgid "07/08/2020"
+#~ msgstr "07/08/2020"
+
+#~ msgid "08/07/2020"
+#~ msgstr "08/07/2020"
+
+#~ msgid "1.30"
+#~ msgstr "1.30"
+
+#~ msgid "10"
+#~ msgstr "10"
+
+#~ msgid "10.30"
+#~ msgstr "10.30"
+
+#~ msgid "100"
+#~ msgstr "100"
+
+#~ msgid "10:00"
+#~ msgstr "10:00"
+
+#~ msgid "10:30"
+#~ msgstr "10:30"
+
+#~ msgid "11"
+#~ msgstr "11"
+
+#~ msgid "11.30"
+#~ msgstr "11.30"
+
+#~ msgid "11:00"
+#~ msgstr "11:00"
+
+#~ msgid "11:30"
+#~ msgstr "11:30"
+
+#~ msgid "12"
+#~ msgstr "12"
+
+#~ msgid "12.30"
+#~ msgstr "12.30"
+
+#~ msgid "1234"
+#~ msgstr "1234"
+
+#~ msgid "12:00"
+#~ msgstr "12:00"
+
+#~ msgid "12:30"
+#~ msgstr "12:30"
+
+#~ msgid "18"
+#~ msgstr "18"
+
+#~ msgid "1:00"
+#~ msgstr "1:00"
+
+#~ msgid "1:30"
+#~ msgstr "1:30"
+
+#~ msgid "2.30"
+#~ msgstr "2.30"
+
+#~ msgid "2:00"
+#~ msgstr "2:00"
+
+#~ msgid "2:30"
+#~ msgstr "2:30"
+
+#~ msgid "3.30"
+#~ msgstr "3.30"
+
+#~ msgid "3:00"
+#~ msgstr "3:00"
+
+#~ msgid "3:30"
+#~ msgstr "3:30"
+
+#~ msgid "4.30"
+#~ msgstr "4.30"
+
+#~ msgid "4:00"
+#~ msgstr "4:00"
+
+#~ msgid "4:30"
+#~ msgstr "4:30"
+
+#~ msgid "5.30"
+#~ msgstr "5.30"
+
+#~ msgid "5:00"
+#~ msgstr "5:00"
+
+#~ msgid "5:30"
+#~ msgstr "5:30"
+
+#~ msgid "6.30"
+#~ msgstr "6.30"
+
+#~ msgid "6:00"
+#~ msgstr "6:00"
+
+#~ msgid "6:30"
+#~ msgstr "6:30"
+
+#~ msgid "7.30"
+#~ msgstr "7.30"
+
+#~ msgid "7:00"
+#~ msgstr "7:00"
+
+#~ msgid "7:30"
+#~ msgstr "7:30"
+
+#~ msgid "8.30"
+#~ msgstr "8.30"
+
+#~ msgid "8:00"
+#~ msgstr "8:00"
+
+#~ msgid "8:30"
+#~ msgstr "8:30"
+
+#~ msgid "9.30"
+#~ msgstr "9.30"
+
+#~ msgid "9:00"
+#~ msgstr "9:00"
+
+#~ msgid "9:30"
+#~ msgstr "9:30"
+
+#~ msgid "<span itemprop=\"name\">Deco Addict</span>"
+#~ msgstr "<span itemprop=\"name\">Deco Addict</span>"

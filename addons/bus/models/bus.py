@@ -9,8 +9,10 @@ import selectors
 import threading
 import time
 from psycopg2 import InterfaceError
+from psycopg2.pool import PoolError
 
 import odoo
+from ..tools import orjson
 from odoo import api, fields, models
 from odoo.service.server import CommonServer
 from odoo.tools import json_default, SQL
@@ -178,7 +180,7 @@ class ImBus(models.Model):
         for notif in notifications:
             result.append({
                 'id': notif['id'],
-                'message': json.loads(notif['message']),
+                'message': orjson.loads(notif['message']),
             })
         return result
 
@@ -240,14 +242,16 @@ class ImDispatch(threading.Thread):
             while not stop_event.is_set():
                 if sel.select(TIMEOUT):
                     conn.poll()
-                    channels = []
-                    while conn.notifies:
-                        channels.extend(json.loads(conn.notifies.pop().payload))
                     # relay notifications to websockets that have
                     # subscribed to the corresponding channels.
                     websockets = set()
-                    for channel in channels:
-                        websockets.update(self._channels_to_ws.get(hashable(channel), []))
+                    while conn.notifies:
+                        payload = conn.notifies.pop().payload
+                        try:
+                            for channel in orjson.loads(payload):
+                                websockets.update(self._channels_to_ws.get(hashable(channel), []))
+                        except (ValueError, TypeError):
+                            _logger.warning("Bus.loop ignored malformed imbus payload: %r", payload)
                     for websocket in websockets:
                         websocket.trigger_notification_dispatching()
 
@@ -256,7 +260,7 @@ class ImDispatch(threading.Thread):
             try:
                 self.loop()
             except Exception as exc:
-                if isinstance(exc, InterfaceError) and stop_event.is_set():
+                if isinstance(exc, (InterfaceError, PoolError)) and stop_event.is_set():
                     continue
                 _logger.exception("Bus.loop error, sleep and retry")
                 time.sleep(TIMEOUT)

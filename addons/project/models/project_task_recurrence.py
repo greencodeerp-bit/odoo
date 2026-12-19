@@ -4,7 +4,9 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
+from datetime import datetime, timezone
 from dateutil.relativedelta import relativedelta
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 class ProjectTaskRecurrence(models.Model):
     _name = 'project.task.recurrence'
@@ -63,6 +65,25 @@ class ProjectTaskRecurrence(models.Model):
             f"{self.repeat_unit}s": self.repeat_interval
         })
 
+    def _get_tz(self, task):
+        return (
+            self.env.user.tz
+            or self.env.context.get('tz')
+            or (task.company_id or self.env.company).resource_calendar_id.tz
+            or 'UTC'
+        )
+
+    def _postpone_value(self, value, task):
+        delta = self._get_recurrence_delta()
+        if not isinstance(value, datetime):
+            return value + delta
+        try:
+            tz = ZoneInfo(self._get_tz(task))
+        except ZoneInfoNotFoundError:
+            tz = timezone.utc
+        local_value = value.replace(tzinfo=timezone.utc).astimezone(tz).replace(tzinfo=None)
+        return (local_value + delta).replace(tzinfo=tz).astimezone(timezone.utc).replace(tzinfo=None)
+
     def _create_next_occurrence(self, occurrence_from):
         self.ensure_one()
         # Prevent double mail_followers creation
@@ -70,8 +91,11 @@ class ProjectTaskRecurrence(models.Model):
             self.repeat_type != 'until' or not occurrence_from.date_deadline or
             self.repeat_until and (occurrence_from.date_deadline + self._get_recurrence_delta()).date() <= self.repeat_until
         ):
-            occurrence_from.with_context(copy_project=True).sudo().copy(
+            new_task = occurrence_from.with_context(copy_project=True).sudo().copy(
                 self._create_next_occurrence_values(occurrence_from)
+            )
+            new_task.with_context(mail_auto_subscribe_no_notify=False)._task_message_auto_subscribe_notify(
+                {new_task: new_task.user_ids - self.env.user}
             )
 
     def _create_next_occurrence_values(self, occurrence_from):
@@ -85,7 +109,7 @@ class ProjectTaskRecurrence(models.Model):
         fields_to_postpone = occurrence_from.read(self._get_recurring_fields_to_postpone()).pop()
         fields_to_postpone.pop('id', None)
         create_values.update({
-            field: value and value + self._get_recurrence_delta()
+            field: value and self._postpone_value(value, occurrence_from)
             for field, value in fields_to_postpone.items()
         })
 

@@ -132,6 +132,10 @@ Party = {
         'cbc:RegistrationName': {},
         'cbc:CompanyID': {},
         'cac:RegistrationAddress': Address,
+        'cac:CorporateRegistrationScheme': {
+            'cbc:ID': {},
+            'cbc:Name': {},
+        },
     },
     'cac:Contact': Contact,
     'cac:Person': {
@@ -146,6 +150,7 @@ SupplierParty = {
     'cbc:AdditionalAccountID': {},
     'cac:Party': Party,
     'cac:AccountingContact': Contact,
+    'cac:SellerContact': Contact,
 }
 
 CustomerParty = {
@@ -158,9 +163,13 @@ Delivery = {
     'cbc:ID': {},
     'cbc:ActualDeliveryDate': {},
     'cac:DeliveryLocation': {
+        'cbc:ID': {},
         'cac:Address': Address,
     },
     'cac:DeliveryParty': Party,
+    'cac:DeliveryTerms': {
+        'cbc:ID': {},
+    },
 }
 
 FinancialAccount = {
@@ -175,6 +184,12 @@ FinancialAccount = {
     }
 }
 
+CardAccount = {
+    'cbc:PrimaryAccountNumberID': {},
+    'cbc:NetworkID': {},
+    'cbc:HolderName': {},
+}
+
 PaymentMeans = {
     'cbc:ID': {},
     'cbc:PaymentMeansCode': {},
@@ -182,6 +197,7 @@ PaymentMeans = {
     'cbc:InstructionID': {},
     'cbc:InstructionNote': {},
     'cbc:PaymentID': {},
+    'cac:CardAccount': CardAccount,
     'cac:PayeeFinancialAccount': FinancialAccount,
 }
 
@@ -225,6 +241,7 @@ TaxCategory = {
 }
 
 AllowanceCharge = {
+    'cbc:ID': {},
     'cbc:ChargeIndicator': {},
     'cbc:AllowanceChargeReasonCode': {},
     'cbc:AllowanceChargeReason': {},
@@ -282,7 +299,10 @@ Item = {
     'cac:BuyersItemIdentification': ItemIdentification,
     'cac:SellersItemIdentification': ItemIdentification,
     'cac:StandardItemIdentification': ItemIdentification,
+    'cac:AdditionalItemIdentification': ItemIdentification,
     'cac:CommodityClassification': {
+        'cbc:NatureCode': {},
+        'cbc:CommodityCode': {},
         'cbc:ItemClassificationCode': {},
     },
     'cac:ClassifiedTaxCategory': TaxCategory,
@@ -301,4 +321,17 @@ Price = {
 
 ItemPriceExtension = {
     'cbc:Amount': {},
+    'cac:TaxTotal': TaxTotal,
+}
+
+ContractDocumentReference = {
+    'cbc:ID': {},
+}
+
+DespatchDocumentReference = {
+    'cbc:ID': {},
+}
+
+ProjectReference = {
+    'cbc:ID': {},
 }

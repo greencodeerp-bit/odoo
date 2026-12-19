@@ -6,6 +6,8 @@ from odoo.tests import tagged
 
 from odoo.addons.account_edi_ubl_cii.tests.test_ubl_cii import TestAccountEdiUblCii
 
+from unittest.mock import patch
+
 
 @tagged('post_install', '-at_install')
 class TestOrderEdiUbl(TestAccountEdiUblCii):
@@ -43,7 +45,8 @@ class TestOrderEdiUbl(TestAccountEdiUblCii):
         """ Test default current partner set on product if no matching partner found. """
         xml_attachment = self.get_xml_attachment_of_po([])
         self.purchase_company.sudo().name = "New company"
-        so = self.env['sale.order']._create_order_from_attachment(xml_attachment.ids)
+        with patch.object(self.env.registry['sale.edi.common'], '_import_partner', return_value=(False, [])):
+            so = self.env['sale.order']._create_order_from_attachment(xml_attachment.ids)
         # Should set current user partner if no matching company found
         self.assertEqual(so.partner_id, self.env.user.partner_id)
         # Should create an activity if some details are missing on SO
@@ -58,12 +61,14 @@ class TestOrderEdiUbl(TestAccountEdiUblCii):
                 'product_uom': self.uom_units.id,
                 'product_qty': 10.0,
                 'taxes_id': self.purchase_tax.ids,
+                'discount': 10.0,
             }, {
                 'product_id': self.displace_prdct.id,
                 'price_unit': 30.0,
                 'product_uom': self.uom_units.id,
                 'product_qty': 50.0,
                 'taxes_id': self.purchase_tax.ids,
+                'discount': 0.0,
             },
         ]
         xml_attachment = self.get_xml_attachment_of_po(line_vals)
@@ -83,6 +88,7 @@ class TestOrderEdiUbl(TestAccountEdiUblCii):
         for line in line_vals:
             line_product = self.env['product.product'].browse(line['product_id'])
             line['product_uom_qty'] = line['product_qty']
+            line['discount'] = 0.0
             # Set sales tax related to similer to purchase tax
             line['tax_id'] = related_sales_tax.ids
             line['price_unit'] = line_product.list_price

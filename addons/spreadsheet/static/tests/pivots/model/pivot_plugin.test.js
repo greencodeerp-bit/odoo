@@ -6,6 +6,7 @@ import {
     getBasicServerData,
 } from "@spreadsheet/../tests/helpers/data";
 import {
+    fields,
     makeServerError,
     onRpc,
     patchTranslations,
@@ -27,6 +28,7 @@ import {
     getCellValue,
     getEvaluatedCell,
     getFormattedValueGrid,
+    getEvaluatedGrid,
 } from "@spreadsheet/../tests/helpers/getters";
 import { createModelWithDataSource } from "@spreadsheet/../tests/helpers/model";
 import { createSpreadsheetWithPivot } from "@spreadsheet/../tests/helpers/pivot";
@@ -41,6 +43,7 @@ import * as spreadsheet from "@odoo/o-spreadsheet";
 import { waitForDataLoaded } from "@spreadsheet/helpers/model";
 import { Partner, Product } from "../../helpers/data";
 const { toZone } = spreadsheet.helpers;
+const { pivotRegistry, pivotNormalizationValueRegistry } = spreadsheet.registries;
 
 describe.current.tags("headless");
 defineSpreadsheetModels();
@@ -422,6 +425,56 @@ test("Context is purged from PivotView related keys", async function (assert) {
     expect.verifySteps(["pop", "pop", "pop", "pop"]);
 });
 
+test("Context stays purged from PivotView related keys after an invalidating command", async function () {
+    const spreadsheetData = {
+        sheets: [{ id: "sheet1", cells: { A1: '=ODOO.PIVOT(1, "probability")' } }],
+        pivots: {
+            1: {
+                type: "ODOO",
+                columns: [{ fieldName: "foo" }],
+                rows: [{ fieldName: "bar" }],
+                domain: [],
+                measures: [{ fieldName: "probability" }],
+                model: "partner",
+                context: {
+                    pivot_measures: ["__count"],
+                    pivot_row_groupby: ["test"],
+                    pivot_column_groupby: ["check"],
+                },
+            },
+        },
+    };
+    const model = await createModelWithDataSource({
+        spreadsheetData,
+        mockRPC: function (route, { model, method, kwargs }) {
+            if (model === "partner" && method === "read_group") {
+                const hasBadKeys = [
+                    "pivot_measures",
+                    "pivot_row_groupby",
+                    "pivot_column_groupby",
+                ].some((val) => val in (kwargs.context || {}));
+                if (hasBadKeys) {
+                    throw new Error("context contains bad keys");
+                }
+            }
+        },
+    });
+    await waitForDataLoaded(model);
+
+    // invalidating command: the pivot is set up again with the same definition
+    model.dispatch("ADD_COLUMNS_ROWS", {
+        sheetId: "sheet1",
+        dimension: "ROW",
+        position: "before",
+        base: 0,
+        quantity: 1,
+        sheetName: model.getters.getSheetName("sheet1"),
+    });
+    model.dispatch("REFRESH_PIVOT", { id: "1" });
+    await waitForDataLoaded(model);
+    expect(1).toBe(1);
+});
+
 test("fetch metadata only once per model", async function () {
     const spreadsheetData = {
         sheets: [
@@ -540,6 +593,28 @@ test("An error is displayed if the pivot has invalid field", async function () {
     await animationFrame();
     expect(getCellValue(model, "A1")).toBe("#ERROR");
     expect(getEvaluatedCell(model, "A1").message).toBe(`Field unknown does not exist`);
+});
+
+test("I be an error", async function () {
+    const { model, pivotId } = await createSpreadsheetWithPivot({
+        mockRPC: async function (route, { model, method, kwargs }) {
+            if (model === "unknown" && method === "fields_get") {
+                throw makeServerError({ code: 404 });
+            }
+        },
+    });
+    const pivot = model.getters.getPivotCoreDefinition(pivotId);
+    model.dispatch("UPDATE_PIVOT", {
+        pivotId,
+        pivot: {
+            ...pivot,
+            model: "unknown",
+        },
+    });
+    setCellContent(model, "A1", `=PIVOT.VALUE("1", "probability:avg")`);
+    await animationFrame();
+    expect(getCellValue(model, "A1")).toBe("#ERROR");
+    expect(getEvaluatedCell(model, "A1").message).toBe(`The model "unknown" does not exist.`);
 });
 
 test("evaluates only once when two pivots are loading", async function () {
@@ -1023,6 +1098,152 @@ test("Can group by many2many field ", async () => {
     expect(getCellValue(model, "C3")).toBe(15);
     expect(getCellValue(model, "C4")).toBe("");
     expect(getCellValue(model, "C5")).toBe("");
+});
+
+test("Can group by many2one_reference field ", async () => {
+    onRpc("partner", "read_group", ({ kwargs }) => {
+        // The mock server doesn't support well many2one_reference.
+        // It is fixed in master/saas-19.1, but for now we have to mock the correct output ourselves.
+        if (kwargs.groupby?.includes("res_id")) {
+            return [
+                {
+                    res_id: 2,
+                    __domain: [["res_id", "=", 2]],
+                    __count: 1,
+                    probability_avg_id: 11,
+                },
+                {
+                    res_id: 3,
+                    __domain: [["res_id", "=", 3]],
+                    __count: 1,
+                    probability_avg_id: 12,
+                },
+                {
+                    res_id: false,
+                    __domain: [["res_id", "=", false]],
+                    __count: 1,
+                    probability_avg_id: 13,
+                },
+            ];
+        }
+    });
+    Partner._fields = {
+        ...Partner._fields,
+        res_id: fields.Many2oneReference({
+            model_field: "res_model",
+            relation: "",
+        }),
+        res_model: fields.Char(),
+    };
+    Partner._records = [
+        {
+            id: 1,
+            res_id: 2,
+            res_model: "partner",
+            probability: 11,
+        },
+        {
+            id: 2,
+            res_id: 3,
+            res_model: "partner",
+            probability: 12,
+        },
+        {
+            id: 3,
+            probability: 13,
+        },
+    ];
+    const { model } = await createSpreadsheetWithPivot({
+        arch: /* xml */ `
+            <pivot>
+                <field name="res_id" type="row"/>
+                <field name="probability" type="measure"/>
+            </pivot>`,
+    });
+    expect(getCellFormula(model, "A3")).toBe('=PIVOT.HEADER(1,"res_id",2)');
+    expect(getCellFormula(model, "A4")).toBe('=PIVOT.HEADER(1,"res_id",3)');
+    expect(getCellFormula(model, "A5")).toBe('=PIVOT.HEADER(1,"res_id",FALSE)');
+    expect(getCellFormula(model, "B3")).toBe('=PIVOT.VALUE(1,"probability:avg","res_id",2)');
+    expect(getCellFormula(model, "B4")).toBe('=PIVOT.VALUE(1,"probability:avg","res_id",3)');
+    expect(getCellFormula(model, "B5")).toBe('=PIVOT.VALUE(1,"probability:avg","res_id",FALSE)');
+
+    expect(getCellValue(model, "A3")).toBe(2);
+    expect(getCellValue(model, "A4")).toBe(3);
+    expect(getCellValue(model, "A5")).toBe("None");
+    expect(getCellValue(model, "B3")).toBe(11);
+    expect(getCellValue(model, "B4")).toBe(12);
+    expect(getCellValue(model, "B5")).toBe(13);
+});
+
+test("Can group by reference field ", async () => {
+    onRpc("partner", "read_group", ({ kwargs }) => {
+        // The mock server doesn't support well reference.
+        // It is fixed in master/saas-19.1, but for now we have to mock the correct output ourselves.
+        if (kwargs.groupby?.includes("ref")) {
+            return [
+                {
+                    ref: "partner,2",
+                    __domain: [["ref", "=", "partner,2"]],
+                    __count: 1,
+                    probability_avg_id: 11,
+                },
+                {
+                    ref: "partner,3",
+                    __domain: [["ref", "=", "partner,3"]],
+                    __count: 1,
+                    probability_avg_id: 12,
+                },
+                {
+                    ref: false,
+                    __domain: [["ref", "=", false]],
+                    __count: 1,
+                    probability_avg_id: 13,
+                },
+            ];
+        }
+    });
+    Partner._fields = {
+        ...Partner._fields,
+        ref: fields.Reference({
+            selection: [["partner", "Partner"]],
+        }),
+    };
+    Partner._records = [
+        {
+            id: 1,
+            ref: "partner,2",
+            probability: 11,
+        },
+        {
+            id: 2,
+            ref: "partner,3",
+            probability: 12,
+        },
+        {
+            id: 3,
+            probability: 13,
+        },
+    ];
+    const { model } = await createSpreadsheetWithPivot({
+        arch: /* xml */ `
+            <pivot>
+                <field name="ref" type="row"/>
+                <field name="probability" type="measure"/>
+            </pivot>`,
+    });
+    expect(getCellFormula(model, "A3")).toBe('=PIVOT.HEADER(1,"ref","partner,2")');
+    expect(getCellFormula(model, "A4")).toBe('=PIVOT.HEADER(1,"ref","partner,3")');
+    expect(getCellFormula(model, "A5")).toBe('=PIVOT.HEADER(1,"ref",FALSE)');
+    expect(getCellFormula(model, "B3")).toBe('=PIVOT.VALUE(1,"probability:avg","ref","partner,2")');
+    expect(getCellFormula(model, "B4")).toBe('=PIVOT.VALUE(1,"probability:avg","ref","partner,3")');
+    expect(getCellFormula(model, "B5")).toBe('=PIVOT.VALUE(1,"probability:avg","ref",FALSE)');
+
+    expect(getCellValue(model, "A3")).toBe("partner,2");
+    expect(getCellValue(model, "A4")).toBe("partner,3");
+    expect(getCellValue(model, "A5")).toBe("None");
+    expect(getCellValue(model, "B3")).toBe(11);
+    expect(getCellValue(model, "B4")).toBe(12);
+    expect(getCellValue(model, "B5")).toBe(13);
 });
 
 test("PIVOT.HEADER grouped by date field without value", async function () {
@@ -2254,4 +2475,85 @@ test("date are between two years are correctly grouped by weeks and days", async
             B4: "Foo",          C4: "Foo",          D4: "Foo",         E4: "Foo",
             B5: "11",           C5: "12",           D5: "13",          E5: "14",
         })
+});
+
+test("Pivot headers day of week are still correct after updating the locale's week start day", async function () {
+    const { model } = await createSpreadsheetWithPivot({
+        arch: /* xml */ `
+            <pivot>
+                <field name="date" interval="day_of_week" type="row"/>
+                <field name="probability" type="measure"/>
+            </pivot>`,
+    });
+    patchWithCleanup(localization, { weekStart: 1 /* Monday */ });
+    model.dispatch("UPDATE_LOCALE", {
+        locale: { ...model.getters.getLocale(), weekStart: 1 /* Monday */ },
+    });
+    await waitForDataLoaded(model);
+
+    setCellContent(model, "A20", "=PIVOT(1)");
+    expect(getEvaluatedGrid(model, "A22:A24")).toEqual([["Monday"], ["Thursday"], ["Friday"]]);
+
+    model.dispatch("UPDATE_LOCALE", {
+        locale: { ...model.getters.getLocale(), weekStart: 7 /* Sunday */ },
+    });
+    await waitForDataLoaded(model);
+    expect(getEvaluatedGrid(model, "A22:A24")).toEqual([["Monday"], ["Thursday"], ["Friday"]]);
+});
+
+test("Pivot normalization of many2one is a string in case of account.root", () => {
+    const normalizer = pivotNormalizationValueRegistry.get("many2one");
+    expect(normalizer({ value: 1 }, { relation: "account.root" })).toBe("1");
+    expect(normalizer({ value: "01" }, { relation: "account.root" })).toBe("01");
+    expect(normalizer({ value: "coucou" }, { relation: "account.root" })).toBe("coucou");
+});
+
+test("Groupable fields in pivot", async function () {
+    const groupableFieldTypes = [
+        "boolean",
+        "integer",
+        "float",
+        "monetary",
+        "char",
+        "text",
+        "date",
+        "datetime",
+        "selection",
+        "reference",
+        "many2one",
+        "many2many",
+        "many2one_reference",
+    ];
+    const { model, pivotId } = await createSpreadsheetWithPivot({});
+    expect(pivotId).toBe(model.getters.getPivotId("1"));
+    const pivot = model.getters.getPivot(pivotId);
+    let mockField = Object.values(pivot.getFields())[0];
+
+    for (const fieldType of groupableFieldTypes) {
+        mockField = { ...mockField, type: fieldType, groupable: true };
+        expect(pivotRegistry.get(pivot.type).isGroupable(mockField)).toBe(true, {
+            message: `Field ${fieldType} should be groupable`,
+        });
+        expect(pivotNormalizationValueRegistry.contains(fieldType)).toBe(true, {
+            message: `Field ${fieldType} should be normalizable`,
+        });
+    }
+
+    const nonGroupableFieldTypes = [
+        "html",
+        "binary",
+        "json",
+        "properties",
+        "properties_definition",
+        "one2many",
+    ];
+    for (const fieldType of nonGroupableFieldTypes) {
+        mockField = { ...mockField, type: fieldType, groupable: true };
+        expect(pivotRegistry.get(pivot.type).isGroupable(mockField)).toBe(false, {
+            message: `Field ${fieldType} should not be groupable`,
+        });
+        expect(pivotNormalizationValueRegistry.contains(fieldType)).toBe(false, {
+            message: `Field ${fieldType} should not be normalizable`,
+        });
+    }
 });

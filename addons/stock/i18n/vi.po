@@ -6,14 +6,15 @@
 # Duy BQ <duybq86@gmail.com>, 2025
 # Wil Odoo, 2025
 # Thi Huong Nguyen, 2025
-# "Thi Huong Nguyen (thng)" <thng@odoo.com>, 2025.
+# "Thi Huong Nguyen (thng)" <thng@odoo.com>, 2025, 2026.
+# Deleted User <noreply+31@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-08-29 18:37+0000\n"
-"PO-Revision-Date: 2025-08-08 10:53+0000\n"
-"Last-Translator: \"Thi Huong Nguyen (thng)\" <thng@odoo.com>\n"
+"POT-Creation-Date: 2026-04-10 18:37+0000\n"
+"PO-Revision-Date: 2026-10-20 14:27+0000\n"
+"Last-Translator: Deleted User <noreply+31@weblate.org>\n"
 "Language-Team: Vietnamese <https://translate.odoo.com/projects/odoo-18/stock/"
 "vi/>\n"
 "Language: vi\n"
@@ -21,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: stock
 #. odoo-python
@@ -46,6 +47,14 @@ msgid ""
 msgstr ""
 "\n"
 "(%(serial_number)s) tồn tại trong vị trí %(location)s"
+
+#. module: stock
+#. odoo-python
+#: code:addons/stock/models/stock_move.py:0
+msgid ""
+"\n"
+"Package: %s"
+msgstr ""
 
 #. module: stock
 #. odoo-python
@@ -82,20 +91,20 @@ msgid ""
 " * Done: The transfer has been processed.\n"
 " * Cancelled: The transfer has been cancelled."
 msgstr ""
-" * Nháp: Lệnh chuyển hàng chưa được xác nhận. Không áp dụng dự trữ.\n"
+" * Nháp: Lệnh chuyển hàng chưa được xác nhận. Không áp dụng đặt trước.\n"
 " * Đợi hoạt động khác: Lệnh chuyển hàng này đang đợi hoạt động khác hoàn "
 "thành mới có thể thực hiện được.\n"
 " * Đang đợi: Lệnh chuyển hàng này đang chờ đủ tình trạng còn hàng của một số "
 "sản phẩm.\n"
 "(a) Chính sách vận chuyển là \"Càng nhanh càng tốt\": không sản phẩm nào có "
-"thể dự trữ.\n"
+"thể đặt trước.\n"
 "(b) Chính sách vận chuyển là \"Khi tất cả sản phẩm đều sẵn sàng\": không "
-"phải tất cả sản phẩm đều có thể dự trữ.\n"
+"phải tất cả sản phẩm đều có thể đặt trước.\n"
 " * Sẵn sàng: Lệnh chuyển hàng đã sẵn sàng để xử lý.\n"
 "(a) Chính sách vận chuyển là \"Càng nhanh càng tốt\": ít nhất một sản phẩm "
-"đã được dự trữ.\n"
+"đã được đặt trước.\n"
 "(b) Chính sách vận chuyển là \"Khi tất cả sản phẩm đều sẵn sàng\": tất cả "
-"sản phẩm đã được dự trữ.\n"
+"sản phẩm đã được đặt trước.\n"
 " * Hoàn tất: Lệnh chuyển hàng đã được xử lý xong.\n"
 " * Đã hủy: Lệnh chuyển hàng đã bị hủy."
 
@@ -181,8 +190,8 @@ msgid ""
 "%(operations)s have default source or destination locations within warehouse "
 "%(warehouse)s, therefore you cannot archive it."
 msgstr ""
-"%(operations)s có vị trí nguồn hoặc đích mặc định trong nhà kho %"
-"(warehouse)s, do đó bạn không thể lưu trữ nó."
+"%(operations)s có vị trí nguồn hoặc đích mặc định trong nhà kho %(warehouse)"
+"s, do đó bạn không thể lưu trữ nó."
 
 #. module: stock
 #. odoo-python
@@ -351,9 +360,9 @@ msgstr ""
 "* Mới: Điều chuyển tồn kho đã được tạo nhưng chưa được xác nhận.\n"
 "* Chờ điều chuyển khác: Điều chuyển tồn kho liên kết cần được hoàn tất trước "
 "điều chuyển này.\n"
-"* Chờ hàng: Điều chuyển tồn kho đã được xác nhận nhưng không thể dự trữ sản "
-"phẩm.\n"
-"* Có hàng: Sản phẩm của điều chuyển chuyển tồn kho đã được dự trữ.\n"
+"* Chờ hàng: Điều chuyển tồn kho đã được xác nhận nhưng không thể đặt trước "
+"sản phẩm.\n"
+"* Có hàng: Sản phẩm của điều chuyển chuyển tồn kho đã được đặt trước.\n"
 "* Hoàn tất: Sản phẩm đã được chuyển đi và lệnh chuyển hàng này đã được xác "
 "nhận."
 
@@ -434,46 +443,9 @@ msgid "1 Week"
 msgstr "1 Tuần"
 
 #. module: stock
-#: model_terms:ir.ui.view,arch_db:stock.report_package_barcode
-msgid "12.0"
-msgstr "12.0"
-
-#. module: stock
-#: model_terms:ir.ui.view,arch_db:stock.report_generic_barcode
-msgid "1234567890"
-msgstr "1234567890"
-
-#. module: stock
-#: model_terms:ir.ui.view,arch_db:stock.report_lot_label
-msgid "12345678901"
-msgstr "12345678901"
-
-#. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_picking_type__product_label_format__2x7xprice
 msgid "2 x 7 with price"
 msgstr "2 x 7 kèm giá"
-
-#. module: stock
-#: model_terms:ir.ui.view,arch_db:stock.report_package_barcode
-msgid "2021-9-01"
-msgstr "2021-9-01"
-
-#. module: stock
-#: model_terms:ir.ui.view,arch_db:stock.report_package_barcode_small
-msgid "2023-01-01"
-msgstr "2023-01-01"
-
-#. module: stock
-#: model_terms:ir.ui.view,arch_db:stock.report_picking
-msgid "2023-09-24"
-msgstr "2023-09-24"
-
-#. module: stock
-#: model_terms:ir.ui.view,arch_db:stock.report_delivery_document
-#: model_terms:ir.ui.view,arch_db:stock.report_package_barcode
-#: model_terms:ir.ui.view,arch_db:stock.report_picking
-msgid "3.00"
-msgstr "3.00"
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__lot_label_layout__print_format__4x12
@@ -500,11 +472,6 @@ msgstr "4 x 12 kèm giá"
 #: model:ir.model.fields.selection,name:stock.selection__stock_picking_type__product_label_format__4x7xprice
 msgid "4 x 7 with price"
 msgstr "4 x 7 kèm giá"
-
-#. module: stock
-#: model_terms:ir.ui.view,arch_db:stock.report_package_barcode
-msgid "54326786758"
-msgstr "54326786758"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.stock_warn_insufficient_qty_form_view
@@ -613,8 +580,8 @@ msgstr ""
 "                <t t-set=\"multiple_carrier_tracking\" t-"
 "value=\"object.get_multiple_carrier_tracking()\"/>\n"
 "                <t t-if=\"multiple_carrier_tracking\">\n"
-"                    <t t-foreach=\"multiple_carrier_tracking\" t-"
-"as=\"line\">\n"
+"                    <t t-foreach=\"multiple_carrier_tracking\" t-as=\"line\">"
+"\n"
 "                        <br/><a t-att-href=\"line[1]\" target=\"_blank\" t-"
 "out=\"line[0] or ''\"/>\n"
 "                    </t>\n"
@@ -657,8 +624,8 @@ msgid ""
 "the \"Check Availability\" button to try to reserve products."
 msgstr ""
 "<i class=\"fa fa-exclamation-triangle\"/>\n"
-"                                Không thể dự trữ tất cả sản phẩm. Hãy bấm "
-"nút \"Kiểm tra tình trạng còn hàng\" để dự trữ các sản phẩm."
+"                                Không thể đặt trước tất cả sản phẩm. Hãy bấm "
+"nút \"Kiểm tra tình trạng còn hàng\" để đặt trước các sản phẩm."
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.stock_picking_type_kanban
@@ -2090,7 +2057,7 @@ msgstr "Tính toán phí giao hàng và giao bằng bpost"
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_move__reservation_date
 msgid "Computes when a move should be reserved"
-msgstr "Tính toán thời điểm nên dự trữ cho một điều chuyển"
+msgstr "Tính toán thời điểm nên đặt trước cho một điều chuyển"
 
 #. module: stock
 #: model:ir.model,name:stock.model_res_config_settings
@@ -3495,7 +3462,7 @@ msgstr "Ngày hết hạn"
 #. odoo-python
 #: code:addons/stock/models/stock_picking.py:0
 msgid "Exp %s"
-msgstr "Ngày hết hạn %s"
+msgstr "Ngày dự kiến %s"
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_picking__products_availability_state__expected
@@ -3677,7 +3644,7 @@ msgid ""
 "Otherwise, this includes goods stored in any Stock Location with 'internal' "
 "type."
 msgstr ""
-"Số lượng dự kiến (được tính bằng Số lượng hiện có - Số lượng dự trữ)\n"
+"Số lượng dự kiến (được tính bằng Số lượng hiện có - Số lượng đặt trước)\n"
 "Đối với một Vị trí tồn kho, số lượng này bao gồm số lượng được lưu trữ trong "
 "vị trí này, hoặc các vị trí phụ của nó.\n"
 "Đối với một Kho hàng, số lượng này bao gồm số lượng được lưu trữ trong Vị "
@@ -4025,14 +3992,14 @@ msgstr "Lịch sử"
 #. odoo-javascript
 #: code:addons/stock/static/src/views/search/stock_orderpoint_search_panel.xml:0
 msgid "Horizon"
-msgstr "Thời gian dự báo"
+msgstr "Thời gian dự trù"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__reservation_method
 msgid "How products in transfers of this operation type should be reserved."
 msgstr ""
-"Các sản phẩm đang lệnh chuyển hàng của loại hoạt động này nên được dự trữ "
-"như thế nào."
+"Các sản phẩm đang điều chuyển của loại hoạt động này nên được dự trữ như thế "
+"nào."
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_lot_label_layout__id
@@ -5474,14 +5441,14 @@ msgid ""
 "Maximum number of days before scheduled date that priority picking products "
 "should be reserved."
 msgstr ""
-"Số ngày tối đa trước ngày đã lên lịch mà sản phẩm ưu tiên cần được dự trữ."
+"Số ngày tối đa trước ngày đã lên lịch mà sản phẩm ưu tiên cần được đặt trước."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__reservation_days_before
 msgid ""
 "Maximum number of days before scheduled date that products should be "
 "reserved."
-msgstr "Số ngày tối đa trước ngày đã lên lịch mà sản phẩm cần được dự trữ."
+msgstr "Số ngày tối đa trước ngày đã lên lịch mà sản phẩm cần được đặt trước."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_package_type__max_weight
@@ -5901,8 +5868,8 @@ msgid ""
 "No rule has been found to replenish \"%(product)s\" in \"%(location)s\".\n"
 "Verify the routes configuration on the product."
 msgstr ""
-"Không tìm thấy quy tắc nào để bổ sung \"%(product)s\" trong \"%"
-"(location)s\".\n"
+"Không tìm thấy quy tắc nào để bổ sung \"%(product)s\" trong \"%(location)"
+"s\".\n"
 "Hãy xác định cấu hình tuyến cung ứng của sản phẩm."
 
 #. module: stock
@@ -6085,8 +6052,8 @@ msgid ""
 "On hand quantity which hasn't been reserved on a transfer, in the default "
 "unit of measure of the product"
 msgstr ""
-"Số lượng hiện có chưa được dự trữ trong một lệnh chuyển hàng, theo đơn vị đo "
-"lường mặc định của sản phẩm"
+"Số lượng hiện có chưa được đặt trước trong một lệnh chuyển hàng, theo đơn vị "
+"đo lường mặc định của sản phẩm"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.product_template_kanban_stock_view
@@ -7181,8 +7148,8 @@ msgid ""
 "Products will be reserved first for the transfers with the highest "
 "priorities."
 msgstr ""
-"Sản phẩm sẽ được dự trữ cho lệnh chuyển hàng có mức độ ưu tiên cao nhất đầu "
-"tiên."
+"Sản phẩm sẽ được đặt trước cho lệnh chuyển hàng có mức độ ưu tiên cao nhất "
+"đầu tiên."
 
 #. module: stock
 #. odoo-python
@@ -7423,7 +7390,7 @@ msgstr "Số lượng được chuyển vị trí"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_stock_quant_form_editable
 msgid "Quantity Reserved"
-msgstr "Số lượng được dự trữ"
+msgstr "Số lượng được đặt trước"
 
 #. module: stock
 #. odoo-python
@@ -7450,7 +7417,7 @@ msgstr "Số lượng theo ĐVT sản phẩm"
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_move__availability
 msgid "Quantity in stock that can still be reserved for this move"
-msgstr "Số lượng tồn kho vẫn có thể được dự trữ cho điều chuyển này"
+msgstr "Số lượng tồn kho vẫn có thể được đặt trước cho điều chuyển này"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_move__product_qty
@@ -7509,14 +7476,14 @@ msgid ""
 "Quantity of reserved products in this quant, in the default unit of measure "
 "of the product"
 msgstr ""
-"Số lượng sản phẩm dự trữ trong quant này, theo đơn vị đo lường mặc định của "
-"sản phẩm"
+"Số lượng sản phẩm đặt trước trong quant này, theo đơn vị đo lường mặc định "
+"của sản phẩm"
 
 #. module: stock
 #. odoo-python
 #: code:addons/stock/models/stock_quant.py:0
 msgid "Quantity or Reserved Quantity should be set."
-msgstr "Phải thiết lập số lượng hoặc số lượng dự trữ."
+msgstr "Phải thiết lập số lượng hoặc số lượng đặt trước."
 
 #. module: stock
 #. odoo-javascript
@@ -7953,12 +7920,12 @@ msgid ""
 "orders 2 pallets of 1000 units each and you only have 1600 in stock, then "
 "1600 will be reserved"
 msgstr ""
-"Chỉ dự trữ toàn bộ gói hàng: sẽ không dự trữ một phần gói hàng. Nếu khách "
+"Chỉ đặt trước toàn bộ gói hàng: sẽ không đặt trước một phần gói hàng. Nếu "
+"khách hàng đặt 2 pallet, mỗi pallet 1000 chiếc và bạn chỉ có 1600 chiếc "
+"trong kho, thì chỉ 1000 chiếc sẽ được đặt trước.\n"
+"Dự trữ một phần gói hàng: cho phép đặt trước một phần gói hàng. Nếu khách "
 "hàng đặt 2 pallet, mỗi pallet 1000 chiếc và bạn chỉ có 1600 chiếc trong kho, "
-"thì chỉ 1000 chiếc sẽ được dự trữ.\n"
-"Dự trữ một phần gói hàng: cho phép dự trữ một phần gói hàng. Nếu khách hàng "
-"đặt 2 pallet, mỗi pallet 1000 chiếc và bạn chỉ có 1600 chiếc trong kho, thì "
-"1600 chiếc sẽ được dự trữ."
+"thì 1600 chiếc sẽ được đặt trước."
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_product_category__packaging_reserve_method
@@ -7973,18 +7940,18 @@ msgstr "Dự trữ một phần gói hàng"
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_package_level__state__assigned
 msgid "Reserved"
-msgstr "Đã dự trữ"
+msgstr "Đặt trước"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_move__product_packaging_qty
 #: model:ir.model.fields,field_description:stock.field_stock_move_line__product_packaging_qty
 msgid "Reserved Packaging Quantity"
-msgstr "Số lượng gói hàng đã dự trữ"
+msgstr "Số lượng gói hàng đặt trước"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_quant__reserved_quantity
 msgid "Reserved Quantity"
-msgstr "Số lượng dự trữ"
+msgstr "Số lượng đặt trước"
 
 #. module: stock
 #. odoo-python
@@ -8496,8 +8463,8 @@ msgid ""
 "Serial number (%(serial_number)s) already exists in location(s): %"
 "(location_list)s. Please correct the serial number encoded."
 msgstr ""
-"Số sê-ri (%(serial_number)s) đã tồn tại trong (các) vị trí: %"
-"(location_list)s. Vui lòng sửa số sê-ri được nhập."
+"Số sê-ri (%(serial_number)s) đã tồn tại trong (các) vị trí: %(location_list)"
+"s. Vui lòng sửa số sê-ri được nhập."
 
 #. module: stock
 #. odoo-python
@@ -8638,7 +8605,7 @@ msgstr "Vận chuyển"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
 msgid "Shipping Connectors"
-msgstr "Liên kết hãng vận chuyển"
+msgstr "Đơn vị vận chuyển"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_picking__move_type
@@ -8658,7 +8625,7 @@ msgid ""
 "labels and request carrier picking at your warehouse to ship to the "
 "customer. Apply shipping connector from delivery methods."
 msgstr ""
-"Liên kết vận chuyển cho phép tính toán chi phí giao hàng, in phiếu giao hàng "
+"Đơn vị vận chuyển cho phép tính toán chi phí giao hàng, in phiếu giao hàng "
 "và yêu cầu đơn vị vận chuyển lấy hàng từ kho hàng của bạn để giao cho khách "
 "hàng. Chọn liên kết vận chuyển từ phương thức giao hàng."
 
@@ -9333,8 +9300,8 @@ msgid ""
 "Otherwise, the serial number should be corrected to prevent inconsistent "
 "data."
 msgstr ""
-"Số sê-ri (%(serial_number)s) đã được sử dụng ở (các) vị trí: %"
-"(location_list)s.\n"
+"Số sê-ri (%(serial_number)s) đã được sử dụng ở (các) vị trí: %(location_list)"
+"s.\n"
 "\n"
 "Đây có phải điều bạn muốn thực hiện không? Ví dụ, điều này có thể xảy ra nếu "
 "xác nhận một hoạt động xuất kho trước khi hoạt động nhập kho tương ứng của "
@@ -9609,8 +9576,7 @@ msgstr "Tên viết tắt của kho hàng trong mỗi công ty phải là duy nh
 #: model:ir.model.fields,help:stock.field_res_users__property_stock_customer
 msgid ""
 "The stock location used as destination when sending goods to this contact."
-msgstr ""
-"Vị trí tồn kho được dùng làm vị trí đích khi giao hàng tới liên hệ này."
+msgstr "Vị trí tồn kho được dùng làm vị trí đích khi giao hàng tới liên hệ này."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_res_partner__property_stock_supplier
@@ -9768,8 +9734,7 @@ msgstr ""
 #: code:addons/stock/models/stock_move_line.py:0
 msgid ""
 "This lot %(lot_name)s is incompatible with this product %(product_name)s"
-msgstr ""
-"Lô %(lot_name)s này không tương thích với sản phẩm %(product_name)s này"
+msgstr "Lô %(lot_name)s này không tương thích với sản phẩm %(product_name)s này"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_stock_quant_tree_inventory_editable
@@ -9943,7 +9908,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/stock/models/stock_rule.py:0
 msgid "Time Horizon"
-msgstr "Thời gian dự báo"
+msgstr "Thời gian dự trù"
 
 #. module: stock
 #: model:digest.tip,name:stock.digest_tip_stock_1
@@ -10121,7 +10086,7 @@ msgstr "Tổng số lượng"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_stock_quant_tree_editable
 msgid "Total Reserved"
-msgstr "Tổng đã dự trữ"
+msgstr "Tổng đặt trước"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_product_category__total_route_ids
@@ -11203,9 +11168,9 @@ msgid ""
 "(example: 0.00001)."
 msgstr ""
 "Bạn đang sử dụng đơn vị tính nhỏ hơn đơn vị bạn đang dùng để lưu kho sản "
-"phẩm. Điều này có thể dẫn đến việc làm tròn không đúng số lượng dự trữ. Bạn "
-"nên sử dụng đơn vị tính nhỏ hơn để định lượng tồn kho hoặc thay đổi độ chính "
-"xác làm tròn của nó thành giá trị nhỏ hơn (ví dụ: 0,00001)"
+"phẩm. Điều này có thể dẫn đến việc làm tròn không đúng số lượng đặt trước. "
+"Bạn nên sử dụng đơn vị tính nhỏ hơn để định lượng tồn kho hoặc thay đổi độ "
+"chính xác làm tròn của nó thành giá trị nhỏ hơn (ví dụ: 0,00001)"
 
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_routes_form
@@ -11237,9 +11202,9 @@ msgid ""
 "reserved on a stock move. If you need to change the inventory tracking, you "
 "should first unreserve the stock move."
 msgstr ""
-"Bạn không thể thay đổi theo dõi hàng tồn kho của sản phẩm hiện đang được dự "
-"trữ cho một điều chuyển tồn kho. Nếu bạn cần thay đổi theo dõi hàng tồn kho, "
-"trước tiên bạn nên hủy dự trữ điều chuyển tồn kho."
+"Bạn không thể thay đổi theo dõi hàng tồn kho của sản phẩm hiện đang được đặt "
+"trước cho một điều chuyển tồn kho. Nếu bạn cần thay đổi theo dõi hàng tồn "
+"kho, trước tiên bạn nên hủy đặt trước điều chuyển tồn kho."
 
 #. module: stock
 #. odoo-python
@@ -11398,7 +11363,7 @@ msgid ""
 "this UoM have already been moved or are currently reserved."
 msgstr ""
 "Bạn không thể thay đổi tỷ lệ của đơn vị tính này vì một số sản phẩm có đơn "
-"vị tính này đã được chuyển đi hoặc hiện đang được dự trữ."
+"vị tính này đã được chuyển đi hoặc hiện đang được đặt trước."
 
 #. module: stock
 #. odoo-python
@@ -11537,11 +11502,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/stock/models/stock_picking.py:0
 msgid ""
-"You cannot validate a transfer if no quantities are reserved. To force the "
-"transfer, encode quantities."
+"You cannot validate a transfer if no quantities are reserved, or if only non-"
+"reserved moves are picked.To force the transfer, encode quantities."
 msgstr ""
-"Bạn không thể xác nhận một lệnh chuyển hàng nếu không có số lượng được dự "
-"trữ. Để tiếp tục, hãy nhập số lượng."
 
 #. module: stock
 #. odoo-python
@@ -11905,7 +11868,7 @@ msgstr "report_stock_quantity_graph"
 #. odoo-javascript
 #: code:addons/stock/static/src/stock_forecasted/forecasted_details.xml:0
 msgid "reserved"
-msgstr "đã dự trữ"
+msgstr "đặt trước"
 
 #. module: stock
 #. odoo-javascript
@@ -11971,3 +11934,34 @@ msgid ""
 msgstr ""
 "{{ object.company_id.name }} Lệnh giao hàng (Mã {{ object.name or 'không "
 "có' }})"
+
+#~ msgid "12.0"
+#~ msgstr "12.0"
+
+#~ msgid "1234567890"
+#~ msgstr "1234567890"
+
+#~ msgid "12345678901"
+#~ msgstr "12345678901"
+
+#~ msgid "2021-9-01"
+#~ msgstr "2021-9-01"
+
+#~ msgid "2023-01-01"
+#~ msgstr "2023-01-01"
+
+#~ msgid "2023-09-24"
+#~ msgstr "2023-09-24"
+
+#~ msgid "3.00"
+#~ msgstr "3.00"
+
+#~ msgid "54326786758"
+#~ msgstr "54326786758"
+
+#~ msgid ""
+#~ "You cannot validate a transfer if no quantities are reserved. To force "
+#~ "the transfer, encode quantities."
+#~ msgstr ""
+#~ "Bạn không thể xác nhận một lệnh chuyển hàng nếu không có số lượng được "
+#~ "đặt trước. Để tiếp tục, hãy nhập số lượng."

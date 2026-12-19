@@ -89,9 +89,10 @@ class Users(models.Model):
         return users
 
     def write(self, vals):
-        log_portal_access = 'groups_id' in vals and not self._context.get('mail_create_nolog') and not self._context.get('mail_notrack')
+        log_portal_access = any(field in vals for field in ['active', 'groups_id']) \
+            and not self.env.context.get('mail_create_nolog') and not self.env.context.get('mail_notrack')
         user_portal_access_dict = {
-            user.id: user._is_portal()
+            user.id: user._is_portal() and user.active
             for user in self
         } if log_portal_access else {}
 
@@ -110,7 +111,7 @@ class Users(models.Model):
         # log a portal status change (manual tracking)
         if log_portal_access:
             for user in self:
-                user_has_group = user._is_portal()
+                user_has_group = user._is_portal() and user.active
                 portal_access_changed = user_has_group != user_portal_access_dict[user.id]
                 if portal_access_changed:
                     body = user._get_portal_access_update_body(user_has_group)
@@ -336,14 +337,16 @@ class Users(models.Model):
             res_ids = [r.id for r in activities_by_record]
             Model = self.env[model_name].with_context(**self.env.context)
             has_model_access_right = self.env[model_name].has_access('read')
+            # also filters out non existing records (db cascade)
+            existing = Model.browse(res_ids).exists()
             if has_model_access_right:
-                allowed_records = Model.browse(res_ids)._filtered_access('read')
+                allowed_records = existing._filtered_access('read')
             else:
                 allowed_records = self.env[model_name]
             unallowed_records = Model.browse(res_ids) - allowed_records
             # We remove from not allowed records, records that the user has access to through others of his companies
             if has_model_access_right and unallowed_records and not is_all_user_companies_allowed:
-                unallowed_records -= unallowed_records.with_context(
+                unallowed_records -= (unallowed_records & existing).with_context(
                     allowed_company_ids=user_company_ids)._filtered_access('read')
             for record, activities in activities_by_record.items():
                 if record in unallowed_records:
@@ -355,7 +358,7 @@ class Users(models.Model):
         for model_name, activities in activities_by_model_name.items():
             Model = self.env[model_name]
             module = Model._original_module
-            icon = module and modules.module.get_module_icon(module)
+            icon = (module and modules.module.get_module_icon(module)) or "/base/static/description/icon.png"
             model = self.env["ir.model"]._get(model_name).with_prefetch(model_ids)
             user_activities[model_name] = {
                 "id": model.id,

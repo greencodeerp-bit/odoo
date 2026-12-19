@@ -7,13 +7,13 @@
 # Ilya Rozhkov, 2025
 # Anastasiia Koroleva, 2025
 #
-# "Anastasiia Koroleva (koan)" <koan@odoo.com>, 2025.
+# "Anastasiia Koroleva (koan)" <koan@odoo.com>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-09-26 08:56+0000\n"
-"PO-Revision-Date: 2025-09-11 07:17+0000\n"
+"POT-Creation-Date: 2026-04-10 18:38+0000\n"
+"PO-Revision-Date: 2026-10-20 12:13+0000\n"
 "Last-Translator: \"Anastasiia Koroleva (koan)\" <koan@odoo.com>\n"
 "Language-Team: Russian <https://translate.odoo.com/projects/odoo-18/"
 "purchase_requisition/ru/>\n"
@@ -22,39 +22,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || ("
-"n%100>=11 && n%100<=14)? 2 : 3);\n"
-"X-Generator: Weblate 5.12.2\n"
-
-#. module: purchase_requisition
-#: model_terms:ir.ui.view,arch_db:purchase_requisition.report_purchaserequisition_document
-msgid "$50"
-msgstr "По умолчанию 50% / 50%"
-
-#. module: purchase_requisition
-#: model_terms:ir.ui.view,arch_db:purchase_requisition.report_purchaserequisition_document
-msgid "$500"
-msgstr "500 $"
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: purchase_requisition
 #: model:ir.actions.report,print_report_name:purchase_requisition.action_report_purchase_requisitions
 msgid "'Purchase Agreement - %s' % (object.name)"
 msgstr "'Договор купли-продажи - %s' % (object.name)"
-
-#. module: purchase_requisition
-#: model_terms:ir.ui.view,arch_db:purchase_requisition.report_purchaserequisition_document
-msgid "02/16/2024"
-msgstr "02/16/2024"
-
-#. module: purchase_requisition
-#: model_terms:ir.ui.view,arch_db:purchase_requisition.report_purchaserequisition_document
-msgid "12/25/2024"
-msgstr "12/25/2024"
-
-#. module: purchase_requisition
-#: model_terms:ir.ui.view,arch_db:purchase_requisition.report_purchaserequisition_document
-msgid "2023-09-15"
-msgstr "2023-09-15"
 
 #. module: purchase_requisition
 #: model_terms:ir.ui.view,arch_db:purchase_requisition.view_purchase_requisition_form
@@ -94,7 +69,7 @@ msgstr "Активность"
 #. module: purchase_requisition
 #: model:ir.model.fields,field_description:purchase_requisition.field_purchase_requisition__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr "Оформление исключения активности"
+msgstr "Оформление задачи-исключения"
 
 #. module: purchase_requisition
 #: model:ir.model.fields,field_description:purchase_requisition.field_purchase_requisition__activity_state
@@ -312,9 +287,9 @@ msgid ""
 "Conversion between Units of Measure can only occur if they belong to the "
 "same category. The conversion will be made based on the ratios."
 msgstr ""
-"Пересчет между единицами измерения может произойти только в том случае, если"
-" они принадлежат к одной и той же категории. Пересчет будет осуществляться "
-"на основе коэффициентов."
+"Пересчет между единицами измерения может произойти только в том случае, если "
+"они принадлежат к одной и той же категории. Пересчет будет осуществляться на "
+"основе коэффициентов."
 
 #. module: purchase_requisition
 #: model:ir.model.fields,field_description:purchase_requisition.field_purchase_requisition_create_alternative__copy_products
@@ -330,13 +305,20 @@ msgstr "Создать альтернативу"
 #. module: purchase_requisition
 #: model_terms:ir.ui.view,arch_db:purchase_requisition.purchase_order_form_inherit
 msgid ""
-"Create a call for tender by adding alternative requests for quotation to different vendors.\n"
-"                            Make your choice by selecting the best combination of lead time, OTD and/or total amount.\n"
-"                            By comparing product lines you can also decide to order some products from one vendor and others from another vendor."
+"Create a call for tender by adding alternative requests for quotation to "
+"different vendors.\n"
+"                            Make your choice by selecting the best "
+"combination of lead time, OTD and/or total amount.\n"
+"                            By comparing product lines you can also decide "
+"to order some products from one vendor and others from another vendor."
 msgstr ""
-"Создайте тендер, добавив альтернативные запросы котировок к разным поставщикам.\n"
-"                            Сделайте свой выбор, выбрав наилучшее сочетание времени выполнения заказа, OTD и/или общей суммы.\n"
-"                            Сравнивая линейки продуктов, вы также можете принять решение о заказе одних продуктов у одного поставщика, а других - у другого."
+"Создайте тендер, добавив альтернативные запросы котировок к разным "
+"поставщикам.\n"
+"                            Сделайте свой выбор, выбрав наилучшее сочетание "
+"времени выполнения заказа, OTD и/или общей суммы.\n"
+"                            Сравнивая линейки продуктов, вы также можете "
+"принять решение о заказе одних продуктов у одного поставщика, а других - у "
+"другого."
 
 #. module: purchase_requisition
 #. odoo-python
@@ -457,11 +439,14 @@ msgstr "Шрифт, отличный значок, например. к.-а.-з�
 #: model_terms:ir.actions.act_window,help:purchase_requisition.action_purchase_requisition
 msgid ""
 "For a blanket order, you can record an agreement for a specific period\n"
-"            (e.g. a year) and you order products within this agreement to benefit\n"
+"            (e.g. a year) and you order products within this agreement to "
+"benefit\n"
 "            from the negotiated prices."
 msgstr ""
-"В случае бланкетного заказа вы можете зарегистрировать соглашение на определенный период\n"
-"            (например, на год), и вы заказываете товары в рамках этого соглашения, чтобы воспользоваться преимуществами\n"
+"В случае бланкетного заказа вы можете зарегистрировать соглашение на "
+"определенный период\n"
+"            (например, на год), и вы заказываете товары в рамках этого "
+"соглашения, чтобы воспользоваться преимуществами\n"
 "            от согласованных цен."
 
 #. module: purchase_requisition
@@ -503,7 +488,7 @@ msgstr "Иконка"
 #. module: purchase_requisition
 #: model:ir.model.fields,help:purchase_requisition.field_purchase_requisition__activity_exception_icon
 msgid "Icon to indicate an exception activity."
-msgstr "Значок, обозначающий исключение Дела."
+msgstr "Иконка, указывающая на задачу-исключение."
 
 #. module: purchase_requisition
 #: model:ir.model.fields,help:purchase_requisition.field_purchase_requisition__message_needaction
@@ -521,15 +506,15 @@ msgstr "Если отмечено, некоторые сообщения име�
 #: model:ir.model.fields,help:purchase_requisition.field_purchase_requisition_create_alternative__creation_blocked
 msgid ""
 "If the chosen vendor or if any of the products in the original PO have a "
-"blocking warning then we prevent creation of alternative PO. This is because"
-" normally these fields are cleared w/warning message within form view, but "
-"we cannot recreate that in this case."
+"blocking warning then we prevent creation of alternative PO. This is because "
+"normally these fields are cleared w/warning message within form view, but we "
+"cannot recreate that in this case."
 msgstr ""
 "Если выбранный поставщик или любой из продуктов в исходном PO имеет "
 "блокирующее предупреждение, мы не можем создать альтернативный PO. Это "
 "происходит потому, что обычно эти поля очищаются с сообщением о "
-"предупреждении в представлении формы, но мы не можем воссоздать это в данном"
-" случае."
+"предупреждении в представлении формы, но мы не можем воссоздать это в данном "
+"случае."
 
 #. module: purchase_requisition
 #: model:ir.model.fields,help:purchase_requisition.field_purchase_requisition_create_alternative__copy_products
@@ -981,12 +966,12 @@ msgstr "Оригинальный PO, для которого создается 
 #. odoo-python
 #: code:addons/purchase_requisition/wizard/purchase_requisition_create_alternative.py:0
 msgid ""
-"The vendor you have selected or at least one of the products you are copying"
-" from the original order has a blocking warning on it and cannot be selected"
-" to create an alternative."
+"The vendor you have selected or at least one of the products you are copying "
+"from the original order has a blocking warning on it and cannot be selected "
+"to create an alternative."
 msgstr ""
-"Выбранный вами поставщик или хотя бы один из продуктов, которые вы копируете"
-" из исходного заказа, имеет предупреждение о блокировке и не может быть "
+"Выбранный вами поставщик или хотя бы один из продуктов, которые вы копируете "
+"из исходного заказа, имеет предупреждение о блокировке и не может быть "
 "выбран для создания альтернативы."
 
 #. module: purchase_requisition
@@ -1017,11 +1002,14 @@ msgstr "Это предупреждение о блокировке!\n"
 msgid ""
 "To close this purchase requisition, cancel related Requests for Quotation.\n"
 "\n"
-"Imagine the mess if someone confirms these duplicates: double the order, double the trouble :)"
+"Imagine the mess if someone confirms these duplicates: double the order, "
+"double the trouble :)"
 msgstr ""
-"Чтобы закрыть эту заявку на закупку, отмените связанные с ней запросы на коммерческое предложение.\n"
+"Чтобы закрыть эту заявку на закупку, отмените связанные с ней запросы на "
+"коммерческое предложение.\n"
 "\n"
-"Представьте, какой будет переполох, если кто-то подтвердит эти дубликаты: двойной заказ, двойные проблемы :)"
+"Представьте, какой будет переполох, если кто-то подтвердит эти дубликаты: "
+"двойной заказ, двойные проблемы :)"
 
 #. module: purchase_requisition
 #: model_terms:ir.ui.view,arch_db:purchase_requisition.view_purchase_requisition_filter
@@ -1037,7 +1025,7 @@ msgstr "Всего"
 #. module: purchase_requisition
 #: model:ir.model.fields,help:purchase_requisition.field_purchase_requisition__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr "Тип Дела для исключения в записи."
+msgstr "Тип задачи-исключения в записи."
 
 #. module: purchase_requisition
 #: model_terms:ir.ui.view,arch_db:purchase_requisition.report_purchaserequisition_document
@@ -1112,8 +1100,8 @@ msgstr "А как насчет альтернативных запросов к�
 #. module: purchase_requisition
 #: model:ir.model.fields,help:purchase_requisition.field_purchase_order__has_alternatives
 msgid ""
-"Whether or not this purchase order is linked to another purchase order as an"
-" alternative."
+"Whether or not this purchase order is linked to another purchase order as an "
+"alternative."
 msgstr ""
 "Связан ли данный заказ на поставку с другим заказом на поставку в качестве "
 "альтернативы."
@@ -1163,8 +1151,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/purchase_requisition/models/purchase_requisition.py:0
 msgid ""
-"You cannot confirm agreement '%(agreement)s' because it does not contain any"
-" product lines."
+"You cannot confirm agreement '%(agreement)s' because it does not contain any "
+"product lines."
 msgstr ""
 "Нельзя подтвердить договор «%(agreement)s», так как в нем отсутствуют "
 "товарные позиции."
@@ -1183,3 +1171,18 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:purchase_requisition.view_purchase_requisition_form
 msgid "e.g. PO0025"
 msgstr "например, PO0025"
+
+#~ msgid "$50"
+#~ msgstr "По умолчанию 50% / 50%"
+
+#~ msgid "$500"
+#~ msgstr "500 $"
+
+#~ msgid "02/16/2024"
+#~ msgstr "02/16/2024"
+
+#~ msgid "12/25/2024"
+#~ msgstr "12/25/2024"
+
+#~ msgid "2023-09-15"
+#~ msgstr "2023-09-15"

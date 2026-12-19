@@ -518,6 +518,33 @@ class TestPurchaseRequisition(TestPurchaseRequisitionCommon):
         self.assertEqual(po.order_line[1].price_unit, purchase_template.line_ids[1].price_unit, 'The purchase template unit price should have been copied to purchase order')
         self.assertEqual(po.order_line[1].product_qty, purchase_template.line_ids[1].product_qty, 'The purchase template product quantity should have been copied to purchase order')
 
+    def test_purchase_template_vendor_pricelist_uom(self):
+        """ The unit price of a purchase template line coming from a vendor
+        pricelist expressed in the purchase unit of the product must be
+        converted to the line unit. """
+        product = self.env['product.product'].create({
+            'name': 'Pedal Bin by the dozen',
+            'standard_price': 10.0,
+            'type': 'consu',
+            'uom_id': self.product_uom_id.id,
+            'uom_po_id': self.env.ref('uom.product_uom_dozen').id,
+            'seller_ids': [Command.create({'partner_id': self.res_partner_1.id, 'price': 120.0})],
+        })
+        purchase_template = self.env['purchase.requisition'].create({
+            'requisition_type': 'purchase_template',
+            'vendor_id': self.res_partner_1.id,
+            'line_ids': [Command.create({'product_id': product.id})],
+        })
+        line = purchase_template.line_ids
+        line.product_qty = 24.0
+        self.assertEqual(line.product_uom_id, self.product_uom_id)
+        self.assertEqual(line.price_unit, 10.0, "120 per dozen is 10 per unit")
+
+        purchase_template.action_confirm()
+        po_form = Form(self.env['purchase.order'].with_context(default_requisition_id=purchase_template.id))
+        po = po_form.save()
+        self.assertEqual(po.order_line.price_subtotal, 240.0)
+
     def test_purchase_requisition_with_same_product(self):
         """
         Create two requisitions with the same product, but only one of them has a PO linked.
@@ -595,3 +622,39 @@ class TestPurchaseRequisition(TestPurchaseRequisitionCommon):
         merger_alternative_orders = po_orders[0] | po_orders[1]
         merger_alternative_orders.action_merge()
         self.assertEqual(len(po_orders[0].alternative_po_ids), 4)
+
+    def test_purchase_order_taxes_from_purchase_agreement_in_child_company(self):
+        """
+        Ensure that the taxes of the parent company are applied to the PO generated from purchase agreement in the child company.
+        """
+        child_company = self.env['res.company'].create({
+            'name': 'My Branch',
+            'parent_id': self.env.company.id,
+        })
+        # Ensure all the tax on the product are from the parent company
+        self.product_09.supplier_taxes_id = self.env['account.tax'].create({
+            'name': 'Test Tax 10%',
+            'amount_type': 'percent',
+            'amount': 10.0,
+            'type_tax_use': 'purchase',
+            'company_id': self.env.company.id,
+        })
+
+        purchase_requisition = self.env['purchase.requisition'].with_company(child_company.id).create({
+            'vendor_id': self.res_partner_1.id,
+            'line_ids': [
+                Command.create({
+                    'product_id': self.product_09.id,
+                    'product_qty': 5.0,
+                    'price_unit': 20,
+                }),
+            ],
+        })
+        purchase_requisition.action_confirm()
+
+        po_form = Form(self.env['purchase.order'].with_company(child_company.id))
+        po_form.requisition_id = purchase_requisition
+        po = po_form.save()
+        self.assertEqual(po.partner_id, purchase_requisition.vendor_id, 'The partner should have been set from the purchase requisition')
+        self.assertEqual(po.order_line.price_unit, purchase_requisition.line_ids.price_unit, 'The unit price should have been set from the purchase requisition')
+        self.assertEqual(po.order_line.taxes_id, purchase_requisition.line_ids.product_id.supplier_taxes_id, 'The blanket order taxes should have been set')

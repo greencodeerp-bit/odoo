@@ -141,6 +141,28 @@ class TestLinkTracker(common.TransactionCase, MockLinkTracker):
         for fname, value in expected_values_5.items():
             self.assertEqual(new_tracker[fname], value)
 
+    def test_search_or_create_empty_label(self):
+        """ Empty labels ('' or False) match existing trackers. """
+        LinkTracker = self.env['link.tracker']
+        tracker_empty = LinkTracker.create({'url': 'https://test.com', 'label': ''})
+        tracker_test, tracker_new = LinkTracker.search_or_create([
+            {'url': 'https://test.com'},
+            {'url': 'https://test.be'},
+        ])
+        self.assertEqual(tracker_test, tracker_empty)
+        self.assertEqual(tracker_new.url, 'https://test.be')
+
+        # legacy data may hold several trackers for the same values
+        tracker_null = LinkTracker.create({'url': 'https://test.com', 'label': 'Legacy'})
+        self.env.cr.execute("UPDATE link_tracker SET label = NULL WHERE id = %s", [tracker_null.id])
+        tracker_null.invalidate_recordset(['label'])
+        tracker_test, tracker_new = LinkTracker.search_or_create([
+            {'url': 'https://test.com'},
+            {'url': 'https://test.org'},
+        ])
+        self.assertIn(tracker_test, tracker_empty + tracker_null)
+        self.assertEqual(tracker_new.url, 'https://test.org')
+
     def test_constraint(self):
         campaign_id = self.env['utm.campaign'].search([], limit=1)
 
@@ -261,3 +283,19 @@ class TestLinkTracker(common.TransactionCase, MockLinkTracker):
         self.assertRaises(UserError, self.env['link.tracker'].create, {'url': '?debug=1'})
         self.assertRaises(UserError, self.env['link.tracker'].create, {'url': '#'})
         self.assertRaises(UserError, self.env['link.tracker'].create, {'url': '#model=project.task&id=3603607'})
+
+    def test_url_encoding(self):
+        """Test that the redirect URL is properly encoded."""
+        campaign = self.env['utm.campaign'].create({'name': 'campai.gn...'})
+        source = self.env['utm.source'].create({'name': 'source...'})
+        medium = self.env['utm.medium'].create({'name': 'medium'})
+        link = self.env['link.tracker'].create({
+            'url': 'http://example.com',
+            'title': 'Odoo',
+            'campaign_id': campaign.id,
+            'source_id': source.id,
+            'medium_id': medium.id,
+        })
+        self.assertIn('utm_campaign=campai.gn%2E%2E%2E', link.redirected_url)
+        self.assertIn('utm_source=source%2E%2E%2E', link.redirected_url)
+        self.assertIn('utm_medium=medium', link.redirected_url)

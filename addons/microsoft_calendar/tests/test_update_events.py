@@ -31,6 +31,24 @@ class TestUpdateEvents(TestCommon):
 
     # ------ Simple event ------
 
+    @freeze_time('2021-09-22')
+    @patch.object(MicrosoftCalendarService, 'get_events')
+    @patch.object(MicrosoftCalendarService, 'insert')
+    @patch.object(MicrosoftCalendarService, 'patch')
+    def test_sync_synced_event_without_microsoft_id(self, mock_patch, mock_insert, mock_get_events):
+        """Handle edge case of event with ms_universal_event_id but no microsoft_id."""
+        self.simple_event.write({'microsoft_id': False, 'need_sync_m': True})
+        self.organizer_user.microsoft_calendar_sync_token = 'last_token'
+        mock_get_events.return_value = ([], 'next_token')
+
+        with self.assertLogs('odoo.addons.microsoft_calendar.models.microsoft_sync', level='WARNING'):
+            self.organizer_user.with_user(self.organizer_user).sudo()._sync_microsoft_calendar()
+        self.call_post_commit_hooks()
+
+        mock_patch.assert_not_called()
+        mock_insert.assert_not_called()
+        self.assertTrue(self.simple_event.need_sync_m)
+
     @patch.object(MicrosoftCalendarService, 'patch')
     def test_update_odoo_simple_event_without_sync(self, mock_patch):
         """
@@ -802,6 +820,216 @@ class TestUpdateEvents(TestCommon):
 
     @freeze_time('2021-09-22')
     @patch.object(MicrosoftCalendarService, 'get_events')
+    def test_update_attendee_of_exception_does_not_recreate_recurrence_events(self, mock_get_events):
+        """
+        In Outlook, the first occurrence of a recurrence (the Odoo base event) is moved,
+        then an attendee is added to this exception. On the second sync, the seriesMaster
+        is rewritten locally and the stored rrule is reserialized with a DTSTART based on
+        the start of the moved exception. This must not be considered as a change of the
+        recurrence: recreating all the events from the base event (the exception) deletes
+        and recreates all the occurrences, and leaks the exception data (e.g. its
+        attendees) on every occurrence.
+        """
+
+        # arrange: drop the recurrence created in setUp and re-import it fresh from Outlook.
+        self.recurrence.with_context(dont_notify=True).calendar_event_ids.unlink()
+        self.recurrence.with_context(dont_notify=True).unlink()
+        events = list(self.recurrent_event_from_outlook_organizer)
+        mock_get_events.return_value = (MicrosoftEvent(events), None)
+        self.organizer_user.with_user(self.organizer_user).sudo()._sync_microsoft_calendar()
+
+        recurrence = self.env["calendar.recurrence"].search([('microsoft_id', '=', 'REC123')])
+        exception_event = recurrence.base_event_id
+        self.assertEqual(exception_event.start, self.start_date)
+        parsed_rrule = recurrence._rrule_parse(recurrence.rrule, recurrence.dtstart)
+        self.assertEqual(parsed_rrule['rrule_type'], 'daily')
+        self.assertEqual(parsed_rrule['interval'], 2)
+
+        # arrange: the first occurrence (the base event) is moved 1h later in Outlook
+        new_start = self.start_date + timedelta(hours=1)
+        new_end = self.end_date + timedelta(hours=1)
+        events[1] = dict(
+            events[1],
+            type="exception",
+            start={'dateTime': new_start.strftime("%Y-%m-%dT%H:%M:%S.0000000"), 'timeZone': 'UTC'},
+            end={'dateTime': new_end.strftime("%Y-%m-%dT%H:%M:%S.0000000"), 'timeZone': 'UTC'},
+            lastModifiedDateTime=_modified_date_in_the_future(exception_event),
+        )
+        mock_get_events.return_value = (MicrosoftEvent(events), None)
+        self.organizer_user.with_user(self.organizer_user).sudo()._sync_microsoft_calendar()
+
+        self.assertEqual(exception_event.start, new_start)
+        event_ids = recurrence.calendar_event_ids
+        self.assertEqual(len(event_ids), self.recurrent_events_count)
+
+        # arrange: an attendee is then added to the exception in Outlook
+        new_attendee = {
+            'type': 'required',
+            'status': {'response': 'none', 'time': '0001-01-01T00:00:00Z'},
+            'emailAddress': {'name': "New Attendee", 'address': 'new@attendee.com'},
+        }
+        events[1] = dict(
+            events[1],
+            attendees=events[1]['attendees'] + [new_attendee],
+            lastModifiedDateTime=_modified_date_in_the_future(exception_event),
+        )
+        events[0] = dict(events[0], lastModifiedDateTime=_modified_date_in_the_future(recurrence))
+        mock_get_events.return_value = (MicrosoftEvent(events), None)
+
+        self.organizer_user.with_user(self.organizer_user).sudo()._sync_microsoft_calendar()
+
+        # assert: no occurrence has been deleted/recreated
+        self.assertEqual(
+            event_ids.exists(), event_ids,
+            "No occurrence should have been deleted",
+        )
+        self.assertEqual(
+            recurrence.calendar_event_ids, event_ids,
+            "No occurrence should have been recreated",
+        )
+        # ... and the added attendee is only on the modified occurrence
+        events_with_new_attendee = recurrence.calendar_event_ids.filtered(
+            lambda e: 'new@attendee.com' in e.attendee_ids.mapped('email'),
+        )
+        self.assertEqual(
+            events_with_new_attendee, exception_event,
+            "The added attendee should only be on the modified occurrence",
+        )
+
+    @freeze_time('2021-09-22')
+    @patch.object(MicrosoftCalendarService, 'get_events')
+    @patch.object(MicrosoftCalendarService, 'insert')
+    @patch.object(MicrosoftCalendarService, 'patch')
+    def test_moved_exception_of_outlook_recurrence_keeps_outlook_ids(self, mock_patch, mock_insert, mock_get_events):
+        """
+        An occurrence moved in Outlook and recreated by `_apply_recurrence` keeps its
+        Outlook ids and is never inserted back into Outlook.
+        """
+
+        # arrange: the recurrence belongs to an organizer who is not an Odoo user, and one
+        # occurrence lost its Outlook ids, as when Odoo rebuilds the series after a time change
+        external_organizer = {'emailAddress': {'address': 'external@organizer.com', 'name': 'External Organizer'}}
+        self.recurrence.calendar_event_ids.with_context(dont_notify=True).write({'user_id': False, 'need_sync_m': False})
+        events = [
+            dict(e, organizer=external_organizer, isOrganizer=False)
+            for e in self.recurrent_event_from_outlook_attendee
+        ]
+        from_event_index = 3
+        odoo_event = self.recurrent_events[from_event_index - 1]
+        odoo_event.with_context(dont_notify=True).write({
+            'microsoft_id': False,
+            'ms_universal_event_id': False,
+            'need_sync_m': False,
+        })
+        new_start = odoo_event.start + timedelta(hours=1)
+        new_stop = odoo_event.stop + timedelta(hours=1)
+        events[from_event_index] = dict(
+            events[from_event_index],
+            type="exception",
+            start={'dateTime': new_start.strftime("%Y-%m-%dT%H:%M:%S.0000000"), 'timeZone': 'UTC'},
+            end={'dateTime': new_stop.strftime("%Y-%m-%dT%H:%M:%S.0000000"), 'timeZone': 'UTC'},
+        )
+        # the series master is the one compared with the recurrence write date
+        events[0] = dict(events[0], lastModifiedDateTime=_modified_date_in_the_future(self.recurrence))
+        ms_event_id = events[from_event_index]['id']
+        ms_event_uid = events[from_event_index]['iCalUId']
+        mock_get_events.return_value = (MicrosoftEvent(events), None)
+
+        # act: two syncs, the second one would push back any event left without Outlook id
+        self.attendee_user.with_user(self.attendee_user).sudo()._sync_microsoft_calendar()
+        mock_get_events.return_value = ([], None)
+        self.attendee_user.with_user(self.attendee_user).sudo()._sync_microsoft_calendar()
+        self.call_post_commit_hooks()
+
+        # assert: the moved occurrence exists once and is still linked to Outlook
+        moved_event = self.env["calendar.event"].search([('recurrence_id', '=', self.recurrence.id), ('start', '=', new_start)])
+        self.assertEqual(len(moved_event), 1)
+        self.assertEqual(moved_event.microsoft_id, ms_event_id)
+        self.assertEqual(moved_event.ms_universal_event_id, ms_event_uid)
+        # ... and nothing of this Outlook recurrence has been pushed back as a new Outlook event
+        mock_insert.assert_not_called()
+        to_sync = self.env["calendar.event"].with_user(self.attendee_user)._get_microsoft_records_to_sync()
+        self.assertFalse(to_sync & self.recurrence.calendar_event_ids)
+
+    @freeze_time('2021-09-22')
+    @patch.object(MicrosoftCalendarService, 'get_events')
+    @patch.object(MicrosoftCalendarService, 'insert')
+    @patch.object(MicrosoftCalendarService, 'patch')
+    def test_outlook_occurrence_without_outlook_id_is_not_inserted(self, mock_patch, mock_insert, mock_get_events):
+        """
+        A detached occurrence of an Outlook recurrence without Outlook ids is never inserted
+        into Outlook. Databases synced before this fix still hold such events: Outlook
+        exceptions that `_apply_recurrence` created without ids.
+        """
+
+        # arrange: a detached occurrence of an external recurrence, not linked to Outlook anymore
+        self.recurrence.calendar_event_ids.with_context(dont_notify=True).write({'user_id': False, 'need_sync_m': False})
+        orphan = self.recurrent_events[2]
+        orphan.with_context(dont_notify=True).write({
+            'microsoft_id': False,
+            'ms_universal_event_id': False,
+            'follow_recurrence': False,
+            'need_sync_m': False,
+        })
+        mock_get_events.return_value = ([], None)
+
+        # act
+        to_sync = self.env["calendar.event"].with_user(self.attendee_user)._get_microsoft_records_to_sync()
+        with self.assertLogs('odoo.addons.microsoft_calendar.models.microsoft_sync', level='WARNING') as logs:
+            self.attendee_user.with_user(self.attendee_user).sudo()._sync_microsoft_calendar()
+            self.call_post_commit_hooks()
+
+        # assert: the event was a candidate for the sync but has not been inserted
+        self.assertIn(orphan, to_sync)
+        self.assertIn(f"Event {orphan.id} not inserted in Outlook", logs.output[0])
+        mock_insert.assert_not_called()
+        self.assertFalse(orphan.ms_universal_event_id)
+
+    @patch.object(MicrosoftCalendarService, 'get_events')
+    def test_master_update_from_outlook_keeps_occurrences_master_id(self, mock_get_events):
+        """
+        Renaming the series master in Outlook keeps `microsoft_recurrence_master_id` on the
+        occurrences, which the insertion block of `_sync_odoo2microsoft` relies on.
+        """
+        master = dict(
+            self.recurrent_event_from_outlook_organizer[0],
+            subject='renamed in Outlook',
+            lastModifiedDateTime=_modified_date_in_the_future(self.recurrence),
+        )
+        mock_get_events.return_value = (MicrosoftEvent([master]), None)
+
+        self.organizer_user.with_user(self.organizer_user).sudo()._sync_microsoft_calendar()
+
+        self.assertEqual(set(self.recurrent_events.mapped('name')), {'renamed in Outlook'})
+        self.assertEqual(set(self.recurrent_events.mapped('microsoft_recurrence_master_id')), {'REC123'})
+
+    @patch.object(MicrosoftSync, '_write_from_microsoft', autospec=True)
+    def test_recreate_recurrence_when_only_serialized_dtstart_changes(self, mock_write_from_microsoft):
+        recurrence = self.recurrence.with_context(dont_notify=True)
+        initial_event_count = len(recurrence.calendar_event_ids)
+        new_start = self.start_date + timedelta(hours=1)
+        new_end = self.end_date + timedelta(hours=1)
+        microsoft_event = MicrosoftEvent([dict(
+            self.recurrent_event_from_outlook_organizer[0],
+            start={'dateTime': new_start.strftime("%Y-%m-%dT%H:%M:%S.0000000"), 'timeZone': 'UTC'},
+            end={'dateTime': new_end.strftime("%Y-%m-%dT%H:%M:%S.0000000"), 'timeZone': 'UTC'},
+        )])
+
+        def reserialize_rrule_with_new_dtstart(recurrence, microsoft_event, vals):
+            recurrence.rrule = str(recurrence._get_rrule(dtstart=new_start))
+
+        mock_write_from_microsoft.side_effect = reserialize_rrule_with_new_dtstart
+
+        recurrence._write_from_microsoft(
+            microsoft_event,
+            recurrence._microsoft_to_odoo_values(microsoft_event),
+        )
+
+        self.assertEqual(len(recurrence.calendar_event_ids), initial_event_count)
+        self.assertEqual(recurrence.base_event_id.start, new_start)
+
+    @freeze_time('2021-09-22')
+    @patch.object(MicrosoftCalendarService, 'get_events')
     def test_update_name_of_one_event_and_future_of_recurrence_from_outlook_organizer_calendar(self, mock_get_events):
         """
         Update one event name and future events from a recurrence from Outlook organizer calendar.
@@ -1105,12 +1333,11 @@ class TestUpdateEvents(TestCommon):
             self.assertEqual(e.name, ms_events_to_update[e.microsoft_id])
             self.assertEqual(e.follow_recurrence, True)
 
-    def _prepare_outlook_events_for_all_events_start_date_update(self, nb_of_events):
+    def _prepare_outlook_events_for_all_events_start_date_update(self, nb_of_events, new_start_date=datetime(2021, 9, 21, 10, 0, 0)):
         """
         Utility method to avoid repeating data preparation for all tests
         about updating the start date of all events of a recurrence
         """
-        new_start_date = datetime(2021, 9, 21, 10, 0, 0)
         new_end_date = new_start_date + timedelta(hours=1)
 
         # prepare recurrence based on self.recurrent_event_from_outlook_organizer[0] which is the Outlook recurrence
@@ -1185,11 +1412,33 @@ class TestUpdateEvents(TestCommon):
         updated_events = self.env["calendar.event"].search([
             ('microsoft_id', 'in', tuple(ms_events_to_update.keys()))
         ])
+        self.assertEqual(len(updated_events), self.recurrent_events_count)
         for e in updated_events:
             self.assertEqual(
                 e.start.strftime("%Y-%m-%dT%H:%M:%S.0000000"),
                 ms_events_to_update[e.microsoft_id]["dateTime"]
             )
+
+    @freeze_time('2021-09-01')
+    @patch.object(MicrosoftCalendarService, 'get_events')
+    def test_update_start_of_all_events_of_recurrence_from_outlook_no_mail(self, mock_get_events):
+        """
+        Moving a recurrence in Outlook does not notify the attendees.
+        """
+        events = self._prepare_outlook_events_for_all_events_start_date_update(
+            self.recurrent_events_count, new_start_date=datetime(2021, 9, 23, 10, 0, 0),
+        )
+        mock_get_events.return_value = (MicrosoftEvent(events), None)
+
+        self.organizer_user.with_user(self.organizer_user).sudo()._sync_microsoft_calendar()
+
+        recurrence_events = self.env['calendar.event'].search([('recurrence_id', '=', self.recurrence.id)])
+        self.assertEqual(min(recurrence_events.mapped('start')), datetime(2021, 9, 23, 10, 0))
+        self.assertFalse(self.env['mail.message'].search([
+            ('model', '=', 'calendar.event'),
+            ('res_id', 'in', recurrence_events.ids),
+            ('message_type', '=', 'user_notification'),
+        ]))
 
     @patch.object(MicrosoftCalendarService, 'get_events')
     def test_update_start_of_all_events_of_recurrence_with_more_events(self, mock_get_events):
@@ -1418,6 +1667,83 @@ class TestUpdateEvents(TestCommon):
         self.organizer_user.with_user(self.organizer_user).restart_microsoft_synchronization()
         self.assertTrue(all(ev.need_sync_m for ev in self.recurrent_events))
 
+    @freeze_time('2021-09-22')
+    @patch.object(MicrosoftCalendarService, 'get_events')
+    def test_resync_recurrence_with_exception_base_event_preserves_microsoft_ids(self, mock_get_events):
+        """
+        When an attendee syncs a recurrence where the base event is an exception
+        (modified by the organizer), re-syncing the unchanged seriesMaster should NOT
+        trigger the destructive recreation path that clears all Microsoft IDs.
+
+        Scenario:
+        1. Attendee syncs a recurrence (seriesMaster + occurrences) — all events get Microsoft IDs
+        2. Organizer modifies the first occurrence's end time — it becomes an exception
+        3. Attendee syncs again (e.g. after accepting invitation) — the seriesMaster is unchanged
+           but the base event's time no longer matches the pattern → must NOT destroy other events
+        """
+        # ----------- Setup test data and check assumptions -----------
+
+        recurrence = self.recurrence
+        all_events = recurrence.calendar_event_ids.sorted(key=lambda r: r.start)
+        initial_event_count = len(all_events)
+        for event in all_events:
+            self.assertTrue(event.microsoft_id, "All events should have a microsoft_id before the test")
+            self.assertTrue(event.ms_universal_event_id, "All events should have a ms_universal_event_id before the test")
+
+        base_event = recurrence.base_event_id
+
+        # ----------- Sync exception -----------
+
+        # Make the first occurrence an exception with modified end time
+        new_end_time = (self.end_date - timedelta(minutes=30))
+        events = list(self.recurrent_event_from_outlook_organizer)
+        events[1] = dict(
+            events[1],
+            end={
+                'dateTime': new_end_time.strftime("%Y-%m-%dT%H:%M:%S.0000000"),
+                'timeZone': 'UTC',
+            },
+            type="exception",
+            lastModifiedDateTime=_modified_date_in_the_future(base_event),
+        )
+        events[0] = dict(
+            events[0],
+            lastModifiedDateTime=_modified_date_in_the_future(base_event),
+        )
+
+        mock_get_events.return_value = (MicrosoftEvent(events), None)
+        self.organizer_user.with_user(self.organizer_user).sudo()._sync_microsoft_calendar()
+
+        base_event.invalidate_recordset()
+        self.assertFalse(base_event.follow_recurrence, "Base event should be an exception (follow_recurrence=False)")
+        self.assertEqual(base_event.stop, new_end_time, "Base event end time should be updated")
+
+        # ----------- Re-sync unchanged seriesMaster -----------
+
+        # Same payload again. The base event is now an exception whose time doesn't
+        # match the pattern — this must NOT trigger the destructive recreation path.
+        self.organizer_user.with_user(self.organizer_user).sudo()._sync_microsoft_calendar()
+
+        recurrence.invalidate_recordset()
+        all_events_after = recurrence.calendar_event_ids.sorted(key=lambda r: r.start)
+
+        self.assertEqual(
+            len(all_events_after), initial_event_count,
+            "Event count should be preserved — no events should be deleted and recreated",
+        )
+
+        for event in all_events_after:
+            self.assertTrue(
+                event.microsoft_id,
+                f"Event {event.id} (start={event.start}) should still have a microsoft_id",
+            )
+            self.assertTrue(
+                event.ms_universal_event_id,
+                f"Event {event.id} (start={event.start}) should still have a ms_universal_event_id",
+            )
+
+        self.assertFalse(base_event.follow_recurrence, "Base event should remain an exception")
+
     @patch.object(MicrosoftSync, '_write_from_microsoft')
     @patch.object(MicrosoftCalendarService, 'get_events')
     def test_update_old_event_synced_with_outlook(self, mock_get_events, mock_write_from_microsoft):
@@ -1443,3 +1769,36 @@ class TestUpdateEvents(TestCommon):
         )
         self.organizer_user.with_user(self.organizer_user).sudo()._sync_microsoft_calendar()
         mock_write_from_microsoft.assert_not_called()
+
+    @patch.object(MicrosoftSync, '_microsoft_patch')
+    @patch.object(MicrosoftCalendarService, 'get_events')
+    def test_update_recurrence_from_outlook_keeps_exception_ids(self, mock_get_events, mock_patch):
+        """
+        Events received for an existing recurrence keep their Outlook ids.
+        An exception is detached without being sent back to Outlook.
+        """
+        # the matching occurrences have no Outlook id, like the ones Odoo recreates when it
+        # reapplies the recurrence
+        occurrence = self.recurrent_events[2]
+        regular_occurrence = self.recurrent_events[1]
+        (occurrence | regular_occurrence).with_context(dont_notify=True).write({'microsoft_id': False, 'ms_universal_event_id': False})
+
+        organizer_exception = {
+            **self.recurrent_event_from_outlook_organizer[3],
+            'type': 'exception',
+            'subject': 'edited in Outlook',
+        }
+        mock_get_events.return_value = (
+            MicrosoftEvent([
+                self.recurrent_event_from_outlook_organizer[0],
+                self.recurrent_event_from_outlook_organizer[2],
+                organizer_exception,
+            ]), None
+        )
+        self.organizer_user.with_user(self.organizer_user).sudo()._sync_microsoft_calendar()
+
+        self.assertEqual(regular_occurrence.microsoft_id, 'REC123_EVENT_2')
+        self.assertEqual(occurrence.microsoft_id, 'REC123_EVENT_3')
+        self.assertFalse(occurrence.follow_recurrence)
+        self.assertFalse(occurrence.need_sync_m)
+        self.assertNotIn('REC123_EVENT_3', [call.args[1] for call in mock_patch.call_args_list])

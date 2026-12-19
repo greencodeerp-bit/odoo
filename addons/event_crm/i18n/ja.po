@@ -1,24 +1,28 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* event_crm
-# 
+# * event_crm
+#
 # Translators:
 # Wil Odoo, 2024
 # Junko Augias, 2025
-# 
+#
+# "Junko Augias (juau)" <juau@odoo.com>, 2026.
+# Ryoko Tsuda <ryoko@quartile.co>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-09-26 08:55+0000\n"
-"PO-Revision-Date: 2024-09-25 09:41+0000\n"
-"Last-Translator: Junko Augias, 2025\n"
-"Language-Team: Japanese (https://app.transifex.com/odoo/teams/41243/ja/)\n"
+"POT-Creation-Date: 2025-12-29 18:37+0000\n"
+"PO-Revision-Date: 2026-10-20 09:59+0000\n"
+"Last-Translator: Ryoko Tsuda <ryoko@quartile.co>\n"
+"Language-Team: Japanese <https://translate.odoo.com/projects/odoo-18/"
+"event_crm/ja/>\n"
+"Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Language: ja\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: event_crm
 #: model:ir.model.fields,field_description:event_crm.field_event_event__lead_count
@@ -50,7 +54,7 @@ msgstr "<span class=\"o_stat_text\"> リード</span>"
 #. module: event_crm
 #: model:ir.model.fields,field_description:event_crm.field_event_lead_rule__active
 msgid "Active"
-msgstr "アクティブ"
+msgstr "有効"
 
 #. module: event_crm
 #: model_terms:ir.ui.view,arch_db:event_crm.event_lead_rule_view_form
@@ -61,17 +65,17 @@ msgstr "アーカイブ済"
 #. module: event_crm
 #: model:ir.model.fields.selection,name:event_crm.selection__event_lead_rule__lead_creation_trigger__create
 msgid "Attendees are created"
-msgstr "参加者が作成されました"
+msgstr "参加者が作成された時"
 
 #. module: event_crm
 #: model:ir.model.fields.selection,name:event_crm.selection__event_lead_rule__lead_creation_trigger__confirm
 msgid "Attendees are registered"
-msgstr "参加者が登録されました"
+msgstr "参加者が登録された時"
 
 #. module: event_crm
 #: model:ir.model.fields.selection,name:event_crm.selection__event_lead_rule__lead_creation_trigger__done
 msgid "Attendees attended"
-msgstr "参加者が参加しました"
+msgstr "参加者が参加した時"
 
 #. module: event_crm
 #: model:ir.model.fields,help:event_crm.field_event_lead_rule__lead_tag_ids
@@ -92,7 +96,9 @@ msgstr "自動的にこの販売担当者に作成されたリードを割り当
 #. odoo-python
 #: code:addons/event_crm/models/event_event.py:0
 msgid "Aww! No Leads created, check your Lead Generation Rules and try again."
-msgstr "リードが作成されていません。リード作成規則を確認して、もう一度やり直して下さい。"
+msgstr ""
+"リードが作成されていません。リード作成ルールを確認して、もう一度やり直して下"
+"さい。"
 
 #. module: event_crm
 #: model:ir.model.fields,field_description:event_crm.field_event_lead_rule__company_id
@@ -112,7 +118,7 @@ msgstr "作成"
 #. module: event_crm
 #: model_terms:ir.actions.act_window,help:event_crm.event_lead_rule_action
 msgid "Create a Lead Generation Rule"
-msgstr "リード生成規則を作成する"
+msgstr "リード生成ルールを作成する"
 
 #. module: event_crm
 #: model:ir.model.fields,field_description:event_crm.field_event_lead_rule__lead_ids
@@ -148,7 +154,7 @@ msgstr ""
 #. module: event_crm
 #: model:ir.model.fields,help:event_crm.field_event_lead_rule__lead_type
 msgid "Default lead type when this rule is applied."
-msgstr "この規則が適用された場合のデフォルトのリードタイプ。"
+msgstr "このルールが適用された場合のデフォルトのリードタイプ。"
 
 #. module: event_crm
 #: model:ir.model.fields,field_description:event_crm.field_event_lead_request__display_name
@@ -166,7 +172,7 @@ msgstr "イベント"
 #. module: event_crm
 #: model:ir.actions.server,name:event_crm.ir_cron_generate_leads_ir_actions_server
 msgid "Event CRM: Generate Leads based on Rules"
-msgstr "イベントCRM: 規則に基づいてリードを生成"
+msgstr "イベントCRM: ルールに基づいてリードを生成"
 
 #. module: event_crm
 #: model:ir.model,name:event_crm.model_event_lead_request
@@ -176,7 +182,7 @@ msgstr "イベントリード要求"
 #. module: event_crm
 #: model:ir.model,name:event_crm.model_event_lead_rule
 msgid "Event Lead Rules"
-msgstr "イベントリード規則"
+msgstr "イベントリードルール"
 
 #. module: event_crm
 #: model:ir.model,name:event_crm.model_event_registration
@@ -196,7 +202,7 @@ msgstr "イベント登録"
 #. module: event_crm
 #: model:ir.model.fields,help:event_crm.field_crm_lead__event_id
 msgid "Event triggering the rule that created this lead"
-msgstr "このリードを作成した規則をトリガーするイベント"
+msgstr "このリードを作成したルールをトリガーするイベント"
 
 #. module: event_crm
 #: model_terms:ir.ui.view,arch_db:event_crm.crm_lead_merge_summary_inherit_event_crm
@@ -213,14 +219,18 @@ msgstr "リードを作成するまたはしない参加者をフィルタにか
 msgid ""
 "Filter the attendees to include those of this specific event category. If "
 "not set, no event category restriction will be applied."
-msgstr "この特定のイベントカテゴリの出席者を含むように出席者をフィルタリングします。設定されていない場合、イベントカテゴリの制限は適用されません。"
+msgstr ""
+"この特定のイベントカテゴリの出席者を含むように出席者をフィルタリングします。"
+"設定されていない場合、イベントカテゴリの制限は適用されません。"
 
 #. module: event_crm
 #: model:ir.model.fields,help:event_crm.field_event_lead_rule__event_id
 msgid ""
-"Filter the attendees to include those of this specific event. If not set, no"
-" event restriction will be applied."
-msgstr "出席者をこの特定のイベントの出席者に絞り込みます。設定されていない場合、イベントの制限は適用されません。"
+"Filter the attendees to include those of this specific event. If not set, no "
+"event restriction will be applied."
+msgstr ""
+"出席者をこの特定のイベントの出席者に絞り込みます。設定されていない場合、"
+"イベントの制限は適用されません。"
 
 #. module: event_crm
 #: model_terms:ir.ui.view,arch_db:event_crm.event_lead_rule_view_form
@@ -230,7 +240,7 @@ msgstr "これらのイベントのうちいずれについても"
 #. module: event_crm
 #: model_terms:ir.ui.view,arch_db:event_crm.event_view_form
 msgid "Generate Leads"
-msgstr "リードを作成"
+msgstr "リード生成"
 
 #. module: event_crm
 #. odoo-python
@@ -283,12 +293,12 @@ msgstr "リード生成"
 #: model:ir.actions.act_window,name:event_crm.event_lead_rule_action
 #: model_terms:ir.ui.view,arch_db:event_crm.event_lead_rule_view_form
 msgid "Lead Generation Rule"
-msgstr "リード生成規則"
+msgstr "リード生成ルール"
 
 #. module: event_crm
 #: model_terms:ir.ui.view,arch_db:event_crm.event_lead_rule_view_tree
 msgid "Lead Generation Rules"
-msgstr "リード生成規則"
+msgstr "リード生成ルール"
 
 #. module: event_crm
 #: model:ir.model.fields,field_description:event_crm.field_event_lead_rule__lead_type
@@ -312,7 +322,7 @@ msgstr "リード"
 #. module: event_crm
 #: model:ir.model.fields,help:event_crm.field_event_event__lead_ids
 msgid "Leads generated from this event"
-msgstr "このイベントから作成されたリード"
+msgstr "このイベントから生成されたリード"
 
 #. module: event_crm
 #: model_terms:ir.ui.view,arch_db:event_crm.event_lead_rule_view_search
@@ -385,12 +395,12 @@ msgstr "処理済登録"
 #. module: event_crm
 #: model:ir.model.fields,field_description:event_crm.field_crm_lead__event_lead_rule_id
 msgid "Registration Rule"
-msgstr "登録規則"
+msgstr "登録ルール"
 
 #. module: event_crm
 #: model_terms:ir.ui.view,arch_db:event_crm.crm_lead_merge_summary_inherit_event_crm
 msgid "Registration Rule:"
-msgstr "登録規則："
+msgstr "登録ルール："
 
 #. module: event_crm
 #: model:ir.model.fields,field_description:event_crm.field_event_lead_rule__event_registration_filter
@@ -400,31 +410,32 @@ msgstr "登録ドメイン"
 #. module: event_crm
 #: model:ir.model.fields,help:event_crm.field_crm_lead__registration_ids
 msgid "Registrations triggering the rule that created this lead"
-msgstr "このリードを作成した規則をトリガーする登録"
+msgstr "このリードを作成したルールをトリガーする登録"
 
 #. module: event_crm
 #: model:ir.model.fields,help:event_crm.field_event_lead_rule__company_id
 msgid ""
-"Restrict the trigger of this rule to events belonging to a specific company.\n"
+"Restrict the trigger of this rule to events belonging to a specific "
+"company.\n"
 "If not set, no company restriction will be applied."
 msgstr ""
-"この規則のトリガーを特定の会社に属するイベントに制限します。\n"
+"このルールのトリガーを特定の会社に属するイベントに制限します。\n"
 "設定しない場合、会社の制限は適用されません。"
 
 #. module: event_crm
 #: model:ir.model.fields,field_description:event_crm.field_event_lead_rule__name
 msgid "Rule Name"
-msgstr "規則名"
+msgstr "ルール名"
 
 #. module: event_crm
 #: model:event.lead.rule,name:event_crm.event_lead_rule_0
 msgid "Rule on @example.com"
-msgstr " @example.com　上における規則"
+msgstr "@example.com　上におけるルール"
 
 #. module: event_crm
 #: model:ir.model.fields,help:event_crm.field_crm_lead__event_lead_rule_id
 msgid "Rule that created this lead"
-msgstr "このリードを作成した規則"
+msgstr "このリードを作成したルール"
 
 #. module: event_crm
 #: model:ir.model.fields,field_description:event_crm.field_event_lead_rule__lead_sales_team_id
@@ -439,7 +450,7 @@ msgstr "販売担当者"
 #. module: event_crm
 #: model_terms:ir.ui.view,arch_db:event_crm.event_lead_rule_view_search
 msgid "Search Lead Generation Rules"
-msgstr "リード生成規則を検索"
+msgstr "リード生成ルールを検索"
 
 #. module: event_crm
 #: model:ir.model.fields,help:event_crm.field_event_event__has_lead_request
@@ -466,7 +477,9 @@ msgstr "タグ"
 msgid ""
 "The ID of the last processed event.registration, used to know where to "
 "resume."
-msgstr "最後に処理されたevent.registrationのID。どこから再開するかを知るために使用されます。"
+msgstr ""
+"最後に処理されたevent.registrationのID。どこから再開するかを知るために使用さ"
+"れます。"
 
 #. module: event_crm
 #: model_terms:ir.actions.act_window,help:event_crm.event_lead_rule_action

@@ -136,6 +136,9 @@ import wUtils from '@website/js/utils';
                             value: defaultValue && DateTime.fromSeconds(parseInt(defaultValue)),
                         },
                     }).enable());
+                    // Disable virtual keyboard to fix popover display issues on
+                    // small screens
+                    input.setAttribute("inputmode", "none");
                 }
                 this.$allDates.addClass('s_website_form_datepicker_initialized');
             }
@@ -324,7 +327,16 @@ import wUtils from '@website/js/utils';
             }
 
             // Prepare form inputs
-            this.form_fields = this.$el.serializeArray();
+            // Set a placeholder name to input fields without
+            // a label to allow FormData to function correctly
+            for (const [i, inputEl] of this.el
+                .querySelectorAll(".s_website_form_input:not([name]), [name=''].s_website_form_input")
+                .entries()) {
+                inputEl.setAttribute("name", "unknown_field_" + (i + 1));
+            };
+
+            this.form_fields = $([...this.el.elements].filter((el) => !this.hasOnlyPhonePrefix(el)))
+                .serializeArray();
             $.each(this.$el.find('input[type=file]:not([disabled])'), (outer_index, input) => {
                 $.each($(input).prop('files'), function (index, file) {
                     // Index field name as ajax won't accept arrays of files
@@ -558,6 +570,9 @@ import wUtils from '@website/js/utils';
                         }
                     } else if (input.type === "file" && !self.isFileInputValid(input)) {
                         return true;
+                    } else if (input.required && !input.disabled
+                            && self.hasOnlyPhonePrefix(input)) {
+                        return true;
                     }
 
                     // Note that checkValidity also takes care of the case where
@@ -612,6 +627,18 @@ import wUtils from '@website/js/utils';
             this.__started.then(() => $result.replaceWith(renderToElement(`website.s_website_form_status_${status}`, {
                 message: message,
             })));
+        },
+
+        /**
+         * Checks if the input is a phone holding only the country code that
+         * was prefilled from the visitor's location, i.e. nothing was entered.
+         *
+         * @param {HTMLElement} inputEl
+         * @returns {Boolean}
+         */
+        hasOnlyPhonePrefix(inputEl) {
+            return inputEl.type === "tel" && !!session.geoip_phone_code
+                && inputEl.value.trim() === `+${session.geoip_phone_code}`;
         },
 
         /**

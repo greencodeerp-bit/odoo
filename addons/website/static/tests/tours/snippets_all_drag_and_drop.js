@@ -58,7 +58,10 @@ for (let snippet of snippetsNames) {
     const snippetSteps = [{
         content: `Drop ${snippet.group || snippet.name} ${snippet.group ? "group" : "snippet"} [${n}/${snippetsNames.length}]`,
         trigger: draggableElSelector,
-        run: "drag_and_drop :iframe #wrap .oe_drop_zone",
+        run(helpers) {
+            helpers.delay = 0;
+            return helpers.drag_and_drop(":iframe #wrap .oe_drop_zone");
+        },
     }, {
         content: `Edit ${snippet.name} snippet`,
         trigger: `:iframe #wrap.o_editable [data-snippet='${snippet.name}']${isModal ? ' .modal.show' : ''}`,
@@ -96,6 +99,11 @@ for (let snippet of snippetsNames) {
             content: 'Close API Key popup',
             trigger: ":iframe .modal-footer .btn-secondary",
             run: "click",
+        });
+    } else if (snippet.name === 's_dynamic_snippet_products') {
+        snippetSteps.splice(2, 0, {
+            content: 'Wait for dynamic snippet products to be loaded',
+            trigger: ":iframe .s_dynamic_snippet_products .s_dynamic_snippet_row",
         });
     } else if (isModal) {
         snippetSteps.splice(

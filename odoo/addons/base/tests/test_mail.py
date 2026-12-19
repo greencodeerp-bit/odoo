@@ -376,6 +376,25 @@ class TestSanitizer(BaseCase):
         self.assertNotIn('<title>404 - Not Found</title>', html)
         self.assertIn('<h1>404 - Not Found</h1>', html)
 
+    def test_meta_charset_mismatch(self):
+        """ An in-document charset declaration must not change how an already
+        decoded string is interpreted: Outlook/Exchange emails may declare
+        'charset=unicode' (UTF-16) while the MIME part is UTF-8. """
+        metas = (
+            '<meta content="text/html; charset=%s" http-equiv="Content-Type">',
+            '<meta charset="%s">',
+        )
+        for meta in metas:
+            for charset in ('unicode', 'utf-16'):
+                with self.subTest(meta=meta, charset=charset):
+                    src = (
+                        '<html><head>%s</head>'
+                        '<body><p>Please find attached your invoice <b>INV/2024/0001</b>.</p></body></html>'
+                    ) % (meta % charset)
+                    html = html_sanitize(src)
+                    self.assertIn('Please find attached your invoice', html)
+                    self.assertIn('<b>INV/2024/0001</b>', html)
+
     def test_cid_with_at(self):
         img_tag = '<img src="@">'
         sanitized = html_sanitize(img_tag, sanitize_tags=False, strip_classes=True)
@@ -396,13 +415,15 @@ class TestHtmlTools(BaseCase):
 
     def test_plaintext2html(self):
         cases = [
-            ("First \nSecond \nThird\n \nParagraph\n\r--\nSignature paragraph", 'div',
+            ("First \nSecond \nThird\n \nParagraph\n\r--\nSignature paragraph", 'div', True,
              "<div><p>First <br/>Second <br/>Third</p><p>Paragraph</p><p>--<br/>Signature paragraph</p></div>"),
-            ("First<p>It should be escaped</p>\nSignature", False,
-             "<p>First&lt;p&gt;It should be escaped&lt;/p&gt;<br/>Signature</p>")
+            ("First<p>It should be escaped</p>\nSignature", False, True,
+             "<p>First&lt;p&gt;It should be escaped&lt;/p&gt;<br/>Signature</p>"),
+            ("First \nSecond \nThird", False, False,
+             "First <br/>Second <br/>Third"),
         ]
-        for content, container_tag, expected in cases:
-            html = plaintext2html(content, container_tag)
+        for content, container_tag, with_paragraph, expected in cases:
+            html = plaintext2html(content, container_tag, with_paragraph)
             self.assertEqual(html, expected, 'plaintext2html is broken')
 
     def test_html_html_to_inner_content(self):

@@ -4,6 +4,7 @@
 from odoo import api, fields, models, _
 
 TEST_GST_NUMBER = "36AABCT1332L011"
+TEST_GST_NUMBER_BVM = "29AAGCB1286Q000"
 
 class ResPartner(models.Model):
     _inherit = 'res.partner'
@@ -77,13 +78,18 @@ class ResPartner(models.Model):
             but this is not a valid number as per the regular expression
             so TEST_GST_NUMBER is considered always valid
         """
-        if vat == TEST_GST_NUMBER:
+        if vat in (TEST_GST_NUMBER, TEST_GST_NUMBER_BVM):
             return True
         return super().check_vat_in(vat)
 
     @api.model
     def _l10n_in_get_partner_vals_by_vat(self, vat):
+        # partner_autocomplete is auto installed but is not a dependency
+        if not hasattr(self, 'enrich_by_gst'):
+            return {}
         partner_data = self.enrich_by_gst(vat)
+        if not partner_data.get('name'):
+            return {}
         for fname in list(partner_data.keys()):
             if fname not in self.env['res.partner']._fields:
                 partner_data.pop(fname, None)
@@ -91,7 +97,7 @@ class ResPartner(models.Model):
             'country_id': partner_data.get('country_id', {}).get('id'),
             'state_id': partner_data.get('state_id', {}).get('id'),
             'company_type': 'company',
-            'l10n_in_gst_treatment': 'regular',
+            'l10n_in_gst_treatment': partner_data.get('l10n_in_gst_treatment', 'regular'),
         })
         return partner_data
 

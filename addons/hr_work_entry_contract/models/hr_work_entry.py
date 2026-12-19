@@ -92,7 +92,12 @@ class HrWorkEntry(models.Model):
         # {(date_start, date_stop): {calendar: employees}}
         mapped_periods = defaultdict(lambda: defaultdict(lambda: self.env['hr.employee']))
         for work_entry in self:
-            if not work_entry.date_start or not work_entry.date_stop or not work_entry._is_duration_computed_from_calendar() or not work_entry.employee_id:
+            if not work_entry.date_start or \
+                not work_entry.date_stop or \
+                not work_entry._is_duration_computed_from_calendar() or \
+                not work_entry.employee_id or \
+                work_entry.contract_id.resource_calendar_id.flexible_hours \
+            :
                 super_work_entries |= work_entry
                 continue
             date_start = work_entry.date_start
@@ -172,7 +177,10 @@ class HrWorkEntry(models.Model):
             datetime_start = min(entries.mapped('date_start'))
             datetime_stop = max(entries.mapped('date_stop'))
 
-            calendar_intervals = calendar._attendance_intervals_batch(pytz.utc.localize(datetime_start), pytz.utc.localize(datetime_stop))[False]
+            if calendar:
+                calendar_intervals = calendar._attendance_intervals_batch(pytz.utc.localize(datetime_start), pytz.utc.localize(datetime_stop))[False]
+            else:
+                calendar_intervals = WorkIntervals([(pytz.utc.localize(datetime_start), pytz.utc.localize(datetime_stop), self.env['resource.calendar.attendance'])])
             entries_intervals = entries._to_intervals()
             overlapping_entries = self._from_intervals(entries_intervals & calendar_intervals)
             outside_entries |= entries - overlapping_entries

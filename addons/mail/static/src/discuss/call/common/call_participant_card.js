@@ -17,7 +17,7 @@ import { usePopover } from "@web/core/popover/popover_hook";
 import { useService } from "@web/core/utils/hooks";
 import { rpc } from "@web/core/network/rpc";
 
-const HIDDEN_CONNECTION_STATES = new Set([undefined, "connected", "completed"]);
+const HIDDEN_CONNECTION_STATES = new Set(["connected", "completed"]);
 
 export class CallParticipantCard extends Component {
     static props = ["className", "cardData", "thread", "minimized?", "inset?"];
@@ -36,6 +36,7 @@ export class CallParticipantCard extends Component {
         this.dragPos = undefined;
         this.isDrag = false;
         this.parentBoundingRect = undefined;
+        this.stopDrag = undefined;
         onMounted(() => {
             if (!this.rtcSession) {
                 return;
@@ -45,6 +46,7 @@ export class CallParticipantCard extends Component {
             });
         });
         onWillUnmount(() => {
+            this.stopDrag?.();
             if (!this.rtcSession) {
                 return;
             }
@@ -56,12 +58,10 @@ export class CallParticipantCard extends Component {
     }
 
     get isContextMenuAvailable() {
-        if (!this.rtcSession) {
-            return false;
-        }
         return (
-            !this.rtcSession.eq(this.rtc.selfSession) ||
-            (this.env.debug && this.rtc.state.connectionType === CONNECTION_TYPES.SERVER)
+            this.isOfActiveCall &&
+            (this.rtcSession.notEq(this.rtc.selfSession) ||
+                (this.env.debug && this.rtc.state.connectionType === CONNECTION_TYPES.SERVER))
         );
     }
 
@@ -184,6 +184,7 @@ export class CallParticipantCard extends Component {
         if (!this.props.inset) {
             return;
         }
+        this.stopDrag?.();
         const onMousemove = (ev) => this.drag(ev);
         const onMouseup = () => {
             const insetEl = this.root.el;
@@ -205,8 +206,12 @@ export class CallParticipantCard extends Component {
                 insetEl.style.bottom = this.env.inChatWindow ? "5vh" : "1vh";
                 insetEl.style.top = "unset";
             }
+            this.stopDrag();
+        };
+        this.stopDrag = () => {
             this.dragPos = undefined;
             this.parentBoundingRect = undefined;
+            this.stopDrag = undefined;
             document.removeEventListener("mouseup", onMouseup);
             document.removeEventListener("mousemove", onMousemove);
         };

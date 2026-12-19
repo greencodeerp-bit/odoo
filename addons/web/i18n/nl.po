@@ -9,21 +9,23 @@
 # Tiffany Chang, 2025
 # Manon Rondou, 2025
 # Erwin van der Ploeg <erwin@odooexperts.nl>, 2025
-# "Manon Rondou (ronm)" <ronm@odoo.com>, 2025.
+# "Manon Rondou (ronm)" <ronm@odoo.com>, 2025, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
+# Bren Driesen <brdri@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-05-23 18:39+0000\n"
-"PO-Revision-Date: 2025-08-21 14:30+0000\n"
-"Last-Translator: \"Manon Rondou (ronm)\" <ronm@odoo.com>\n"
+"POT-Creation-Date: 2026-12-18 17:56+0000\n"
+"PO-Revision-Date: 2026-12-18 15:34+0000\n"
+"Last-Translator: Bren Driesen <brdri@odoo.com>\n"
 "Language-Team: Dutch <https://translate.odoo.com/projects/odoo-18/web/nl/>\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: web
 #. odoo-javascript
@@ -158,29 +160,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/views/calendar/filter_panel/calendar_filter_panel.js:0
 msgid "+ Add %s"
-msgstr "+ Toevoegen %s"
+msgstr "+ %s Toevoegen"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/user_menu/user_menu_items.xml:0
 msgid "+ KEY"
 msgstr "+ KEY"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "00"
-msgstr "00"
-
-#. module: web
-#: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
-msgid "07/08/2020"
-msgstr "07/08/2020"
-
-#. module: web
-#: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
-msgid "08/07/2020"
-msgstr "08/07/2020"
 
 #. module: web
 #. odoo-javascript
@@ -191,134 +177,8 @@ msgstr "1 record"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "1.30"
-msgstr "1.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "10"
-msgstr "10"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "10.30"
-msgstr "10.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "100"
-msgstr "100"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "10:00"
-msgstr "10:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "10:30"
-msgstr "10:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "11"
-msgstr "11"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "11.30"
-msgstr "11.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "11:00"
-msgstr "11:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "11:30"
-msgstr "11:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "12"
-msgstr "12"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "12.30"
-msgstr "12.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "1234"
-msgstr "1234"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "12:00"
-msgstr "12:00 uur"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "12:30"
-msgstr "12:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "18"
-msgstr "18"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "1:00"
-msgstr "01:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "1:30"
-msgstr "1:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "1st place medal"
 msgstr "Medaille 1e plaats"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "2.30"
-msgstr "2.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "2:00"
-msgstr "02:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "2:30"
-msgstr "2:30"
 
 #. module: web
 #. odoo-javascript
@@ -329,44 +189,8 @@ msgstr "Medaille 2e plaats"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "3.30"
-msgstr "3.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "3:00"
-msgstr "03:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "3:30"
-msgstr "3:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "3rd place medal"
 msgstr "Medaille 3e plaats"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "4.30"
-msgstr "4.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "4:00"
-msgstr "04:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "4:30"
-msgstr "4:30"
 
 #. module: web
 #. odoo-javascript
@@ -381,96 +205,6 @@ msgid "4x4"
 msgstr "4x4"
 
 #. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "5.30"
-msgstr "5.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "5:00"
-msgstr "05:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "5:30"
-msgstr "5:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "6.30"
-msgstr "6.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "6:00"
-msgstr "06:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "6:30"
-msgstr "6:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "7.30"
-msgstr "7.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "7:00"
-msgstr "07:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "7:30"
-msgstr "7:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "8.30"
-msgstr "8.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "8:00"
-msgstr "8:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "8:30"
-msgstr "8:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "9.30"
-msgstr "9.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "9:00"
-msgstr "09:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "9:30"
-msgstr "9:30"
-
-#. module: web
 #: model_terms:ir.ui.view,arch_db:web.view_base_document_layout
 msgid "<i class=\"fa fa-repeat\"/> Reset"
 msgstr "<i class=\"fa fa-repeat\"/>Opnieuw instellen"
@@ -483,20 +217,20 @@ msgstr "<span class=\"text-nowrap\">$ 2.887,50</span>"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
-"<span class=\"text-nowrap\">$ <span "
-"class=\"oe_currency_value\">11,750.00</span></span>"
+"<span class=\"text-nowrap\">$ <span class=\"oe_currency_value\">11,750.00</"
+"span></span>"
 msgstr ""
-"<span class=\"text-nowrap\">$<span "
-"class=\"oe_currency_value\">11,750.00</span></span>"
+"<span class=\"text-nowrap\">$<span class=\"oe_currency_value\">11,750.00</"
+"span></span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
-"<span class=\"text-nowrap\">$ <span "
-"class=\"oe_currency_value\">7,500.00</span></span>"
+"<span class=\"text-nowrap\">$ <span class=\"oe_currency_value\">7,500.00</"
+"span></span>"
 msgstr ""
-"<span class=\"text-nowrap\">$ <span "
-"class=\"oe_currency_value\">7,500.00</span></span>"
+"<span class=\"text-nowrap\">$ <span class=\"oe_currency_value\">7,500.00</"
+"span></span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
@@ -516,11 +250,15 @@ msgstr "<span class=\"text-nowrap\">Btw 15%</span>"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
-"<span class=\"w-100 o_force_ltr\" itemprop=\"streetAddress\">77 Santa Barbara\n"
-"                                       Rd<br/>Pleasant Hill CA 94523<br/>United States</span>"
+"<span class=\"w-100 o_force_ltr\" itemprop=\"streetAddress\">77 Santa "
+"Barbara\n"
+"                                       Rd<br/>Pleasant Hill CA 94523<br/"
+">United States</span>"
 msgstr ""
-"<span class=\"w-100 o_force_ltr\" itemprop=\"streetAddress\">77 Santa Barbara\n"
-"                                       Rd<br/>Pleasant Hill CA 94523<br/>United States</span>"
+"<span class=\"w-100 o_force_ltr\" itemprop=\"streetAddress\">77 Santa "
+"Barbara\n"
+"                                       Rd<br/>Pleasant Hill CA 94523<br/"
+">United States</span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
@@ -529,8 +267,8 @@ msgstr "<span id=\"line_tax_ids\">15%</span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
-msgid "<span itemprop=\"name\">Deco Addict</span>"
-msgstr "<span itemprop=\"name\">Deco Addict</span>"
+msgid "<span itemprop=\"name\">Acme Corporation</span>"
+msgstr "<span itemprop=\"name\">Acme Corporation</span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
@@ -564,7 +302,7 @@ msgstr ""
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid "<span>Payment terms: 30 Days</span>"
-msgstr "<span>Betaalvoorwaarden: 30 Days</span>"
+msgstr "<span>Betalingsvoorwaarden: 30 Days</span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
@@ -585,28 +323,34 @@ msgstr "<span>Prijs</span>"
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
 "<span>[FURN_8220] Four Person Desk<br/>\n"
-"                                       Four person modern office workstation</span>"
+"                                       Four person modern office "
+"workstation</span>"
 msgstr ""
 "<span>[FURN_8220] Vier persoons bureau<br/>\n"
-"                                       Vierpersoons moderne kantoorwerkplek</span>"
+"                                       Vierpersoons moderne kantoorwerkplek</"
+"span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
 "<span>[FURN_8999] Three-Seat Sofa<br/>\n"
-"                                       Three Seater Sofa with Lounger in Steel Grey Colour</span>"
+"                                       Three Seater Sofa with Lounger in "
+"Steel Grey Colour</span>"
 msgstr ""
 "<span>[FURN_8999] Driezitsbank<br/>\n"
-"                                       Driezitsbank met ligstoel in staalgrijze kleur</span>"
+"                                       Driezitsbank met ligstoel in "
+"staalgrijze kleur</span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
 "<strong class=\"text-nowrap\">$ <span class=\"oe_currency_value\">\n"
-"                                                       22,137.50</span></strong>"
+"                                                       22,137.50</span></"
+"strong>"
 msgstr ""
 "<strong class=\"text-nowrap\">$ <span class=\"oe_currency_value\">\n"
-"                                                       22,137.50</span></strong>"
+"                                                       22,137.50</span></"
+"strong>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.address_layout
@@ -683,6 +427,12 @@ msgstr ""
 "@font-face {\n"
 "                        font-family: \"font\";\n"
 "                        src: url(data:font/ttf;base64,"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "A"
+msgstr "A"
 
 #. module: web
 #. odoo-javascript
@@ -785,7 +535,7 @@ msgstr "Toegangsrechten"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/fields/upgrade_dialog.xml:0
 msgid "Access to all Enterprise Apps"
-msgstr "Toegang tot alle Enterprise apps"
+msgstr "Toegang tot alle Enterprise-apps"
 
 #. module: web
 #. odoo-javascript
@@ -828,19 +578,19 @@ msgstr "Debugmodus activeren (met assets)"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_dev_tool.xml:0
 msgid "Activate the developer mode"
-msgstr "Activeer de ontwikkelaarsmodus"
+msgstr "Ontwikkelaarsmodus activeren"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_dev_tool.xml:0
 msgid "Activate the developer mode (with assets)"
-msgstr "Activeer de ontwikkelaarsmodus (met assets)"
+msgstr "Ontwikkelaarsmodus activeren (met assets)"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_dev_tool.xml:0
 msgid "Activate the developer mode (with tests assets)"
-msgstr "Activeer de ontwikkelaarsmodus (met test assets)"
+msgstr "Ontwikkelaarsmodus activeren (met test assets)"
 
 #. module: web
 #. odoo-javascript
@@ -899,7 +649,7 @@ msgstr "Voeg een waarde toe"
 #. odoo-javascript
 #: code:addons/web/static/src/search/search_bar/search_bar.js:0
 msgid "Add a custom filter"
-msgstr "Aangepast filter toevoegen"
+msgstr "Aangepaste filter toevoegen"
 
 #. module: web
 #. odoo-javascript
@@ -1021,7 +771,7 @@ msgstr "Alle gebruikers"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/domain/domain_field.js:0
 msgid "Allow expressions"
-msgstr "Uitdrukkingen toestaan"
+msgstr "Expressies toestaan"
 
 #. module: web
 #. odoo-javascript
@@ -1112,8 +862,7 @@ msgstr "Archiveer alles"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/views/kanban/kanban_header.js:0
-msgid ""
-"Are you sure that you want to archive all the records from this column?"
+msgid "Are you sure that you want to archive all the records from this column?"
 msgstr "Ben je zeker dat je alle records wilt archiveren uit deze kolom?"
 
 #. module: web
@@ -1127,7 +876,7 @@ msgstr "Ben je zeker dat je alle geselecteerde records wilt archiveren?"
 #: code:addons/web/static/src/views/form/form_controller.js:0
 #: code:addons/web/static/src/views/kanban/kanban_renderer.js:0
 msgid "Are you sure that you want to archive this record?"
-msgstr "Ben je zeker dat je dit record wilt archiveren?"
+msgstr "Weet je zeker dat je dit record wilt archiveren?"
 
 #. module: web
 #. odoo-javascript
@@ -1169,6 +918,12 @@ msgstr ""
 #: code:addons/web/static/src/views/list/list_confirmation_dialog.xml:0
 msgid "Are you sure you want to perform the following update on those"
 msgstr "Ben je zeker dat je de volgende update wilt uitvoeren op deze"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Are you sure you want to run"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -1252,7 +1007,7 @@ msgstr "Auto"
 #: code:addons/web/static/src/views/fields/priority/priority_field.js:0
 #: code:addons/web/static/src/views/fields/state_selection/state_selection_field.js:0
 msgid "Autosave"
-msgstr "Auto opslag"
+msgstr "Automatisch opslaan"
 
 #. module: web
 #. odoo-javascript
@@ -1266,6 +1021,12 @@ msgstr "Beschikbare velden"
 #: code:addons/web/static/src/views/kanban/kanban_renderer.xml:0
 msgid "Avatar"
 msgstr "Avatar"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "B"
+msgstr "B"
 
 #. module: web
 #. odoo-javascript
@@ -1364,14 +1125,14 @@ msgstr "Basis"
 #. odoo-javascript
 #: code:addons/web/static/src/core/debug/debug_menu_items.js:0
 msgid "Become Superuser"
-msgstr "Superuser worden"
+msgstr "Supergebruiker worden"
 
 #. module: web
 #. odoo-python
 #: code:addons/web/controllers/export.py:0
 msgid ""
-"Binary fields can not be exported to Excel unless their content is "
-"base64-encoded. That does not seem to be the case for %s."
+"Binary fields can not be exported to Excel unless their content is base64-"
+"encoded. That does not seem to be the case for %s."
 msgstr ""
 "Binaire velden kunnen niet naar Excel worden geëxporteerd, maar niet als de "
 "inhoud base64-gecodeerd is. Dat lijkt niet het geval te zijn voor %s."
@@ -1449,15 +1210,15 @@ msgstr "Soort knop:"
 #. odoo-javascript
 #: code:addons/web/static/src/core/signature/signature_dialog.xml:0
 msgid ""
-"By clicking Adopt & Sign, I agree that the chosen signature/initials will be"
-" a valid electronic representation of my hand-written signature/initials for"
-" all purposes when it is used on documents, including legally binding "
+"By clicking Adopt & Sign, I agree that the chosen signature/initials will be "
+"a valid electronic representation of my hand-written signature/initials for "
+"all purposes when it is used on documents, including legally binding "
 "contracts."
 msgstr ""
 "Door op Bevestigen & Ondertekenen te klikken, ga ik ermee akkoord dat de "
 "gekozen handtekening/initialen een geldige elektronische weergave zijn van "
-"mijn handgeschreven handtekening/initialen voor alle doeleinden wanneer deze"
-" wordt gebruikt op documenten, inclusief juridisch bindende contracten."
+"mijn handgeschreven handtekening/initialen voor alle doeleinden wanneer deze "
+"wordt gebruikt op documenten, inclusief juridisch bindende contracten."
 
 #. module: web
 #. odoo-javascript
@@ -1479,6 +1240,12 @@ msgstr "Bytes"
 #: code:addons/web/static/src/core/utils/binary.js:0
 msgid "Bytes|Kb|Mb|Gb|Tb|Pb|Eb|Zb|Yb"
 msgstr "Bytes|Kb|Mb|Gb|Tb|Pb|Eb|Zb|Yb"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "C"
+msgstr "C"
 
 #. module: web
 #. odoo-javascript
@@ -1737,7 +1504,7 @@ msgstr "Klikbaar"
 #: code:addons/web/static/src/views/view_dialogs/select_create_dialog.xml:0
 #: code:addons/web/static/src/webclient/actions/action_install_kiosk_pwa.xml:0
 msgid "Close"
-msgstr "Afsluiten"
+msgstr "Sluiten"
 
 #. module: web
 #. odoo-javascript
@@ -1802,7 +1569,7 @@ msgstr "Bedrijfsgegevens"
 #. module: web
 #: model:ir.model,name:web.model_base_document_layout
 msgid "Company Document Layout"
-msgstr "Bedrijf document lay-out"
+msgstr "Lay-out van bedrijfsdocumenten"
 
 #. module: web
 #: model:ir.model.fields,field_description:web.field_base_document_layout__logo
@@ -1841,8 +1608,8 @@ msgid ""
 "Company tagline, which is included in a printed document's header or footer "
 "(depending on the selected layout)."
 msgstr ""
-"Bedrijfsslogan, dat wordt opgenomen in de kop- of voettekst van een "
-"afgedrukt document (afhankelijk van de geselecteerde lay-out)."
+"Bedrijfsslogan die wordt opgenomen in de kop- of voettekst van een afgedrukt "
+"document (afhankelijk van de geselecteerde lay-out)."
 
 #. module: web
 #. odoo-javascript
@@ -1876,13 +1643,14 @@ msgstr "Configuratie-instellingen"
 #. module: web
 #: model:ir.actions.act_window,name:web.action_base_document_layout_configurator
 msgid "Configure your document layout"
-msgstr "Configureer je document lay-out"
+msgstr "Configureer de lay-out van je document"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/domain_selector_dialog/domain_selector_dialog.js:0
 #: code:addons/web/static/src/core/expression_editor_dialog/expression_editor_dialog.xml:0
 #: code:addons/web/static/src/views/list/list_confirmation_dialog.xml:0
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
 #: code:addons/web/static/src/webclient/switch_company_menu/switch_company_menu.xml:0
 msgid "Confirm"
 msgstr "Bevestigen"
@@ -2082,7 +1850,7 @@ msgstr "%(value)s als %(field)s aanmaken?"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/relational_utils.js:0
 msgid "Create %s"
-msgstr "%s . maken"
+msgstr "%s maken"
 
 #. module: web
 #. odoo-javascript
@@ -2175,7 +1943,7 @@ msgstr "DNA"
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "DVD"
-msgstr "DVD"
+msgstr "Dvd"
 
 #. module: web
 #. odoo-javascript
@@ -2249,7 +2017,7 @@ msgstr "Debugmodus deactiveren"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_dev_tool.xml:0
 msgid "Deactivate the developer mode"
-msgstr "Deactiveer de ontwikkelaarsmodus"
+msgstr "Ontwikkelaarsmodus deactiveren"
 
 #. module: web
 #. odoo-javascript
@@ -2439,6 +2207,7 @@ msgstr "Alleen lezen uitschakelen"
 #: code:addons/web/static/src/views/form/form_controller.xml:0
 #: code:addons/web/static/src/views/kanban/kanban_cover_image_dialog.xml:0
 #: code:addons/web/static/src/views/list/list_controller.xml:0
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
 #: code:addons/web/static/src/webclient/settings_form_view/settings_confirmation_dialog.xml:0
 #: model_terms:ir.ui.view,arch_db:web.view_base_document_layout
 msgid "Discard"
@@ -2461,7 +2230,7 @@ msgstr "Wijzigingen negeren"
 #: code:addons/web/static/src/views/kanban/kanban_record_quick_create.js:0
 #: model:ir.model.fields,field_description:web.field_base_document_layout__display_name
 msgid "Display Name"
-msgstr "Schermnaam"
+msgstr "Weergavenaam"
 
 #. module: web
 #. odoo-javascript
@@ -2492,8 +2261,7 @@ msgstr "Geef het domein weer met behulp van facetten"
 #: code:addons/web/static/src/views/fields/datetime/datetime_field.js:0
 msgid "Displays a warning icon if the input dates are in the future."
 msgstr ""
-"Toont een waarschuwingspictogram als de invoergegevens in de toekomst "
-"liggen."
+"Toont een waarschuwingsicoon als de invoergegevens in de toekomst liggen."
 
 #. module: web
 #. odoo-javascript
@@ -2568,6 +2336,12 @@ msgstr "Domeinknooppunt"
 #: code:addons/web/static/src/views/fields/field_tooltip.xml:0
 msgid "Domain:"
 msgstr "Domein:"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Don't ask me again for this action"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -3055,11 +2829,13 @@ msgstr "Voettekst, weergegeven aan de onderzijde van alle rapportages."
 #. odoo-javascript
 #: code:addons/web/static/src/views/pivot/pivot_renderer.js:0
 msgid ""
-"For Excel compatibility, data cannot be exported if there are more than 16384 columns.\n"
+"For Excel compatibility, data cannot be exported if there are more than "
+"16384 columns.\n"
 "\n"
 "Tip: try to flip axis, filter further or reduce the number of measures."
 msgstr ""
-"Voor compatibiliteit met Excel, data kan niet geëxporteerd worden als er meer dan 16384 kolommen zijn\n"
+"Voor compatibiliteit met Excel, data kan niet geëxporteerd worden als er "
+"meer dan 16384 kolommen zijn\n"
 "\n"
 "Tip: probeer de assen te wisselen, filter of beperk het aantal kolommen."
 
@@ -3278,8 +3054,8 @@ msgid ""
 "golden."
 msgstr ""
 "Houston, we hebben een probleem met de naamgeving van de database! Zorg "
-"ervoor dat je alleen letters, cijfers, onderstrepingstekens, koppeltekens of"
-" punten in de databasenaam gebruikt, en je zit goed."
+"ervoor dat je alleen letters, cijfers, onderstrepingstekens, koppeltekens of "
+"punten in de databasenaam gebruikt, en je zit goed."
 
 #. module: web
 #. odoo-javascript
@@ -3333,8 +3109,7 @@ msgstr "Icoon"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/url/url_field.js:0
-msgid ""
-"If True, the url will be used as it is, without any prefix added to it."
+msgid "If True, the url will be used as it is, without any prefix added to it."
 msgstr ""
 "Indien True, wordt de URL gebruikt zoals deze is, zonder dat er een "
 "voorvoegsel aan is toegevoegd."
@@ -3361,8 +3136,8 @@ msgstr ""
 msgid ""
 "If checked, the record will be saved immediately when the field is modified."
 msgstr ""
-"Indien aangevinkt, wordt het record direct opgeslagen wanneer het veld wordt"
-" gewijzigd."
+"Indien aangevinkt, wordt het record direct opgeslagen wanneer het veld wordt "
+"gewijzigd."
 
 #. module: web
 #. odoo-javascript
@@ -3474,8 +3249,8 @@ msgid ""
 "Install the app on your device to access it easily. Here are the steps to "
 "follow:"
 msgstr ""
-"Installeer de app op je toestel om er snel toegang tot te krijgen. Volg deze"
-" stappen:"
+"Installeer de app op je toestel om er snel toegang tot te krijgen. Volg deze "
+"stappen:"
 
 #. module: web
 #. odoo-javascript
@@ -3623,17 +3398,27 @@ msgstr "Islam"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/debug/profiling/profiling_qweb.xml:0
 msgid ""
-"It is possible that the \"t-call\" time does not correspond to the overall time of the\n"
-"            template. Because the global time (in the drop down) does not take into account the\n"
-"            duration which is not in the rendering (look for the template, read, inheritance,\n"
-"            compilation...). During rendering, the global time also takes part of the time to make\n"
-"            the profile as well as some part not logged in the function generated by the qweb."
+"It is possible that the \"t-call\" time does not correspond to the overall "
+"time of the\n"
+"            template. Because the global time (in the drop down) does not "
+"take into account the\n"
+"            duration which is not in the rendering (look for the template, "
+"read, inheritance,\n"
+"            compilation...). During rendering, the global time also takes "
+"part of the time to make\n"
+"            the profile as well as some part not logged in the function "
+"generated by the qweb."
 msgstr ""
-"Het is mogelijk dat de \"t-call\"-tijd niet overeenkomt met de totale tijd van de\n"
-"            sjabloon. Omdat de globale tijd (in de vervolgkeuzelijst) geen rekening houdt met de\n"
-"            duur die niet in de weergave staat (zoek naar de sjabloon, lees, overerving,\n"
-"            compilatie...). Tijdens het renderen neemt de globale tijd ook een deel van de tijd in beslag om te maken\n"
-"            het profiel en een deel dat niet is aangemeld in de functie die door de qweb is gegenereerd."
+"Het is mogelijk dat de \"t-call\"-tijd niet overeenkomt met de totale tijd "
+"van de\n"
+"            sjabloon. Omdat de globale tijd (in de vervolgkeuzelijst) geen "
+"rekening houdt met de\n"
+"            duur die niet in de weergave staat (zoek naar de sjabloon, lees, "
+"overerving,\n"
+"            compilatie...). Tijdens het renderen neemt de globale tijd ook "
+"een deel van de tijd in beslag om te maken\n"
+"            het profiel en een deel dat niet is aangemeld in de functie die "
+"door de qweb is gegenereerd."
 
 #. module: web
 #. odoo-javascript
@@ -3919,7 +3704,7 @@ msgstr "Latijns kruis"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.view_base_document_layout
 msgid "Layout"
-msgstr "Layout"
+msgstr "Lay-out"
 
 #. module: web
 #: model:ir.model.fields,field_description:web.field_base_document_layout__layout_background
@@ -3966,7 +3751,7 @@ msgstr "Laden"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_dev_tool.xml:0
 msgid "Load demo data"
-msgstr "Laad demo data"
+msgstr "Demodata laden"
 
 #. module: web
 #. odoo-javascript
@@ -3984,7 +3769,7 @@ msgstr "Meer laden"
 #. odoo-javascript
 #: code:addons/web/static/src/views/kanban/kanban_renderer.xml:0
 msgid "Load more... ("
-msgstr "Laad meer... ("
+msgstr "Meer laden... ("
 
 #. module: web
 #. odoo-javascript
@@ -4013,7 +3798,7 @@ msgstr "Login"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.login
 msgid "Log in as superuser"
-msgstr "Log in als superuser"
+msgstr "Log in als supergebruiker"
 
 #. module: web
 #. odoo-javascript
@@ -4045,6 +3830,12 @@ msgstr "Primaire kleur logo"
 #: model:ir.model.fields,field_description:web.field_base_document_layout__logo_secondary_color
 msgid "Logo Secondary Color"
 msgstr "Secundaire kleur logo"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "M"
+msgstr "M"
 
 #. module: web
 #. odoo-javascript
@@ -4223,6 +4014,12 @@ msgstr "Melkweg"
 #: code:addons/web/static/src/views/fields/datetime/datetime_field.js:0
 msgid "Minimal precision"
 msgstr "Minimale precisie"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/float/float_field.js:0
+msgid "Minimum Digits"
+msgstr "Minimum aantal cijfers"
 
 #. module: web
 #. odoo-javascript
@@ -4579,6 +4376,7 @@ msgstr "Nee"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/model/relational_model/record.js:0
+#: code:addons/web/static/src/views/fields/domain/domain_field.xml:0
 #: code:addons/web/static/src/views/fields/properties/property_value.js:0
 #: code:addons/web/static/src/views/fields/properties/property_value.xml:0
 msgid "No Access"
@@ -4627,6 +4425,12 @@ msgid "No data to display"
 msgstr "Geen gegevens om te tonen"
 
 #. module: web
+#. odoo-python
+#: code:addons/web/controllers/pivot.py:0
+msgid "No data to export"
+msgstr "Geen gegevens om te exporteren"
+
+#. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/debug/debug_menu.js:0
 msgid "No debug command found"
@@ -4669,7 +4473,7 @@ msgstr "Geen record gevonden"
 #: code:addons/web/static/src/views/fields/formatters.js:0
 #: code:addons/web/static/src/views/fields/relational_utils.js:0
 msgid "No records"
-msgstr "Geen regels"
+msgstr "Geen records"
 
 #. module: web
 #. odoo-javascript
@@ -4751,6 +4555,12 @@ msgstr "Niet actieve status, klik om te wijzigen"
 #: code:addons/web/static/src/views/fields/many2many_binary/many2many_binary_field.js:0
 msgid "Number of files"
 msgstr "Aantal bestanden"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "O"
+msgstr "O"
 
 #. module: web
 #. odoo-javascript
@@ -4898,8 +4708,8 @@ msgid ""
 "Of the %(selectedRecord)s selected records, only the first %(firstRecords)s "
 "have been archived/unarchived."
 msgstr ""
-"Van de %(selectedRecord)s geselecteerde records zijn enkel de eerste "
-"%(firstRecords)s gearchiveerd/gedearchiveerd."
+"Van de %(selectedRecord)s geselecteerde records zijn enkel de eerste %"
+"(firstRecords)s gearchiveerd/gedearchiveerd."
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
@@ -4963,8 +4773,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/models/models.py:0
 msgid ""
-"Only types %(supported_types)s are supported for category (found type "
-"%(field_type)s)"
+"Only types %(supported_types)s are supported for category (found type %"
+"(field_type)s)"
 msgstr ""
 "Alleen de types %(supported_types)s zijn ondersteund voor deze categorie "
 "(type %(field_type)s gevonden)"
@@ -4973,8 +4783,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/models/models.py:0
 msgid ""
-"Only types %(supported_types)s are supported for filter (found type "
-"%(field_type)s)"
+"Only types %(supported_types)s are supported for filter (found type %"
+"(field_type)s)"
 msgstr ""
 "Alleen de types%(supported_types)s zijn ondersteund voor filters (gevonden "
 "type %(field_type)s)"
@@ -5001,7 +4811,7 @@ msgstr "Open het menu \"Bestand\" vanuit je browser"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/debug/debug_items.js:0
 msgid "Open View"
-msgstr "Open weergave"
+msgstr "Weergave openen"
 
 #. module: web
 #. odoo-javascript
@@ -5069,6 +4879,12 @@ msgstr "Overige"
 #: code:addons/web/static/src/views/fields/progress_bar/progress_bar_field.js:0
 msgid "Overflow style"
 msgstr "Overloopstijl"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "P"
+msgstr "P"
 
 #. module: web
 #. odoo-javascript
@@ -5176,8 +4992,8 @@ msgid ""
 "Pie chart cannot mix positive and negative numbers. Try to change your "
 "domain to only display positive results"
 msgstr ""
-"De cirkeldiagram kan geen positieve en negatieve waarden combineren. Probeer"
-" je domein te wijzigen om positieve resultaten te krijgen"
+"De cirkeldiagram kan geen positieve en negatieve waarden combineren. Probeer "
+"je domein te wijzigen om positieve resultaten te krijgen"
 
 #. module: web
 #. odoo-javascript
@@ -5468,6 +5284,12 @@ msgstr "Snelzoeken: %s"
 #: model:ir.model,name:web.model_ir_qweb_field_image_url
 msgid "Qweb Field Image"
 msgstr "Qweb veld afbeelding"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "R"
+msgstr "R"
 
 #. module: web
 #. odoo-javascript
@@ -5863,6 +5685,12 @@ msgstr "Handmatig opslaan"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/views/fields/translation_button.js:0
+msgid "Save this record and its parent to translate"
+msgstr "Sla dit record en het bovenliggende record op om te vertalen"
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/views/fields/many2one/many2one_field.xml:0
 msgid "Scan barcode"
 msgstr "Scan barcode"
@@ -5894,6 +5722,12 @@ msgstr "Zoeken"
 #: code:addons/web/static/src/views/fields/relational_utils.js:0
 msgid "Search More..."
 msgstr "Zoek meer..."
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/reference/reference_field.js:0
+msgid "Search a record..."
+msgstr "Record zoeken..."
 
 #. module: web
 #. odoo-javascript
@@ -6054,7 +5888,7 @@ msgstr "Decennium selecteren"
 #. odoo-javascript
 #: code:addons/web/static/src/views/view_dialogs/export_data_dialog.xml:0
 msgid "Select field"
-msgstr "Selecteer veld"
+msgstr "Veld selecteren"
 
 #. module: web
 #. odoo-javascript
@@ -6108,6 +5942,12 @@ msgstr "Scheidingsteken"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Server action execution"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
 #: code:addons/web/static/src/views/debug_items.js:0
 msgid "Set Default Values"
@@ -6147,8 +5987,7 @@ msgstr "Prioriteit instellen..."
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/datetime/datetime_field.js:0
 msgid ""
-"Set to true the full range input has to be display by default, even if "
-"empty."
+"Set to true the full range input has to be display by default, even if empty."
 msgstr ""
 "Als dit is ingesteld op waar, moet de invoer van het volledige bereik "
 "standaard worden weergegeven, zelfs als deze leeg is."
@@ -6158,8 +5997,8 @@ msgstr ""
 #: code:addons/web/static/src/views/fields/datetime/datetime_field.js:0
 msgid "Set to true to display days, months (and hours) with unpadded numbers"
 msgstr ""
-"Stel in op waar om dagen, maanden (en uren) weer te geven met niet opgevulde"
-" getallen"
+"Stel in op waar om dagen, maanden (en uren) weer te geven met niet opgevulde "
+"getallen"
 
 #. module: web
 #. odoo-javascript
@@ -6203,7 +6042,7 @@ msgstr "Shinto"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/user_menu/user_menu_items.js:0
 msgid "Shortcuts"
-msgstr "Sneltoetsen"
+msgstr "Snelkoppelingen"
 
 #. module: web
 #. odoo-javascript
@@ -6227,7 +6066,7 @@ msgstr "Toon seconden"
 #. odoo-javascript
 #: code:addons/web/static/src/views/view_dialogs/export_data_dialog.xml:0
 msgid "Show sub-fields"
-msgstr "Toon sub-velden"
+msgstr "Subvelden tonen"
 
 #. module: web
 #. odoo-javascript
@@ -6509,7 +6348,7 @@ msgstr "Taoïst"
 #. odoo-javascript
 #: code:addons/web/static/src/core/pwa/install_prompt.xml:0
 msgid "Tap on the share icon"
-msgstr "Tik op het deelpictogram"
+msgstr "Tik op het deelicoon"
 
 #. module: web
 #. odoo-javascript
@@ -6621,14 +6460,32 @@ msgstr "Het domein mag geen niet-letterlijke waarden bevatten"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/core/utils/files.js:0
+msgid "The file is not an image, resizing is not possible"
+msgstr "Het bestand is geen afbeelding. Het formaat kan niet worden gewijzigd"
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
 msgid ""
-"The operation was interrupted. This usually means that the current operation"
-" is taking too much time."
+"The operation was interrupted. This usually means that the current operation "
+"is taking too much time."
 msgstr ""
 "De bewerking is onderbroken. Dit betekent meestal dat de huidige bewerking "
 "te lang duurt."
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/errors/error_dialogs.js:0
+msgid "The request sent to the server was too large"
+msgstr "Het verzoek dat naar de server is verzonden, was te groot"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/utils/files.js:0
+msgid "The resizing of the image failed"
+msgstr "Formaat wijzigen van de afbeelding mislukt"
 
 #. module: web
 #. odoo-javascript
@@ -6641,8 +6498,8 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/core/utils/files.js:0
 msgid ""
-"The selected file (%(size)sB) is larger than the maximum allowed file size "
-"(%(maxSize)sB)."
+"The selected file (%(size)sB) is larger than the maximum allowed file size (%"
+"(maxSize)sB)."
 msgstr ""
 "Het geselecteerde bestand (%(size)sB) overschrijdt de maximaal toegestane "
 "bestandsgrootte (%(maxSize)sB)."
@@ -6740,7 +6597,7 @@ msgstr "Dit veld is al laatste"
 #. odoo-javascript
 #: code:addons/web/static/src/core/signature/name_and_signature.xml:0
 msgid "This file is invalid. Please select an image."
-msgstr "Dit bestand is ongeldig. Selecteer een  afbeelding."
+msgstr "Dit bestand is ongeldig. Selecteer een afbeelding."
 
 #. module: web
 #. odoo-javascript
@@ -6794,6 +6651,12 @@ msgstr "Tijd"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/webclient/debug/profiling/profiling_item.xml:0
+msgid "Time Limit (seconds)"
+msgstr "Tijdslimiet (seconden)"
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/views/fields/datetime/datetime_field.js:0
 msgid "Time interval"
 msgstr "Tijdsinterval"
@@ -6803,10 +6666,12 @@ msgstr "Tijdsinterval"
 #: code:addons/web/static/src/views/fields/timezone_mismatch/timezone_mismatch_field.js:0
 msgid ""
 "Timezone Mismatch : This timezone is different from that of your browser.\n"
-"Please, set the same timezone as your browser's to avoid time discrepancies in your system."
+"Please, set the same timezone as your browser's to avoid time discrepancies "
+"in your system."
 msgstr ""
 "Tijdzone komt niet overeen: deze tijdzone verschilt van die van je browser.\n"
-"Stel alsjeblieft dezelfde tijdzone in als je browser om tijdafwijkingen in je systeem te voorkomen."
+"Stel alsjeblieft dezelfde tijdzone in als je browser om tijdafwijkingen in "
+"je systeem te voorkomen."
 
 #. module: web
 #. odoo-javascript
@@ -7043,8 +6908,8 @@ msgstr "Geen toegang tot camera"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/actions/reports/utils.js:0
 msgid ""
-"Unable to find Wkhtmltopdf on this system. The report will be shown in "
-"html.%(link)s"
+"Unable to find Wkhtmltopdf on this system. The report will be shown in html.%"
+"(link)s"
 msgstr ""
 "Wkhtmltopdf kan niet worden gevonden op dit systeem. Het rapport wordt "
 "weergegeven in html.%(link)s"
@@ -7154,7 +7019,7 @@ msgstr "Uploaden en instellen"
 #: code:addons/web/static/src/views/fields/pdf_viewer/pdf_viewer_field.xml:0
 #: model_terms:ir.ui.view,arch_db:web.view_base_document_layout
 msgid "Upload your file"
-msgstr "Upload je bestand"
+msgstr "Bestand uploaden"
 
 #. module: web
 #. odoo-javascript
@@ -7286,7 +7151,7 @@ msgstr "VS-knop"
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
 msgid "Validation Error"
-msgstr "Bevestiging fout"
+msgstr "Validatiefout"
 
 #. module: web
 #. odoo-javascript
@@ -7336,7 +7201,7 @@ msgstr "Video"
 #: code:addons/web/static/src/views/list/list_renderer.xml:0
 #: model:ir.model,name:web.model_ir_ui_view
 msgid "View"
-msgstr "Weergave"
+msgstr "Bekijken"
 
 #. module: web
 #. odoo-javascript
@@ -7366,7 +7231,7 @@ msgstr "Weergave: %(displayName)s"
 #. odoo-javascript
 #: code:addons/web/static/src/core/file_viewer/file_viewer.xml:0
 msgid "Viewer"
-msgstr "Viewer"
+msgstr "Kijker"
 
 #. module: web
 #. odoo-javascript
@@ -7484,8 +7349,8 @@ msgid ""
 "Whether or not this Property Field is displayed in the Calendar, Cards & "
 "Kanban views"
 msgstr ""
-"Of dit eigenschapsveld al dan niet wordt weergeven in de Kalender, Kaarten &"
-" Kanban-weergaves"
+"Of dit eigenschapsveld al dan niet wordt weergeven in de Kalender, Kaarten & "
+"Kanban-weergaves"
 
 #. module: web
 #. odoo-javascript
@@ -7634,7 +7499,7 @@ msgstr ""
 msgid ""
 "You need to select a model before opening the dynamic placeholder selector."
 msgstr ""
-"Je moet een model selecteren voordat je de dynamische placeholder kiezen "
+"Je moet een model selecteren voordat je de dynamische placeholder-kiezer "
 "opent."
 
 #. module: web
@@ -7652,8 +7517,8 @@ msgstr ""
 #: code:addons/web/static/src/webclient/actions/reports/utils.js:0
 msgid ""
 "You should upgrade your version of Wkhtmltopdf to at least 0.12.0 in order "
-"to get a correct display of headers and footers as well as support for "
-"table-breaking between pages.%(link)s"
+"to get a correct display of headers and footers as well as support for table-"
+"breaking between pages.%(link)s"
 msgstr ""
 "Je moet je versie van Wkhtmltopdf upgraden naar minstens 0.12.0 om een "
 "correcte weergave van kop- en voetteksten te krijgen, evenals ondersteuning "
@@ -8091,7 +7956,7 @@ msgstr "gezicht met open mond en zweetdruppel"
 #. odoo-javascript
 #: code:addons/web/static/src/core/tree_editor/tree_editor.xml:0
 msgid "any"
-msgstr "één van de"
+msgstr "één van"
 
 #. module: web
 #. odoo-javascript
@@ -9135,7 +9000,7 @@ msgstr "bloeddonatie"
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "blood type"
-msgstr "bloedtype"
+msgstr "bloedgroep"
 
 #. module: web
 #. odoo-javascript
@@ -10281,7 +10146,7 @@ msgstr "kind"
 #. odoo-javascript
 #: code:addons/web/static/src/core/tree_editor/tree_editor_operator_editor.js:0
 msgid "child of"
-msgstr "kind van"
+msgstr "onderliggend element van"
 
 #. module: web
 #. odoo-javascript
@@ -15236,7 +15101,7 @@ msgstr "zandloper met lopend zand"
 #. odoo-javascript
 #: code:addons/web/static/src/views/calendar/calendar_common/calendar_common_popover.js:0
 msgid "hours"
-msgstr "uren"
+msgstr "uur"
 
 #. module: web
 #. odoo-javascript
@@ -15315,6 +15180,12 @@ msgstr "sprakeloos gezicht"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "hóngbāo"
 msgstr "hóngbāo"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "i"
+msgstr "i"
 
 #. module: web
 #. odoo-javascript
@@ -15530,7 +15401,7 @@ msgstr "invoer latijnse letter"
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "input Latin lowercase"
-msgstr "invoer Latijnse  kleine letters"
+msgstr "invoer Latijnse kleine letters"
 
 #. module: web
 #. odoo-javascript
@@ -15548,7 +15419,7 @@ msgstr "invoer latijnse letter"
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "input latin lowercase"
-msgstr "invoer latijnse kleine letters"
+msgstr "invoer Latijnse kleine letters"
 
 #. module: web
 #. odoo-javascript
@@ -18621,7 +18492,7 @@ msgstr "notities"
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "numbers"
-msgstr "nummers"
+msgstr "getallen"
 
 #. module: web
 #. odoo-javascript
@@ -18652,6 +18523,12 @@ msgstr "moer en schroef"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "nuts"
 msgstr "noten"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "o"
+msgstr "o"
 
 #. module: web
 #. odoo-javascript
@@ -18687,7 +18564,7 @@ msgstr "onderstaande regels:"
 #. odoo-javascript
 #: code:addons/web/static/src/core/tree_editor/tree_editor.xml:0
 msgid "of:"
-msgstr "van:"
+msgstr "onderstaande regels:"
 
 #. module: web
 #. odoo-javascript
@@ -18717,7 +18594,7 @@ msgstr "kantoormedewerker"
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "officer"
-msgstr "officier"
+msgstr "Agent"
 
 #. module: web
 #. odoo-javascript
@@ -20728,6 +20605,12 @@ msgstr "stil"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "r"
+msgstr "r"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "rabbit"
 msgstr "konijn"
 
@@ -22167,7 +22050,7 @@ msgstr "boodschappentassen"
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "shopping cart"
-msgstr "winkelwagentje"
+msgstr "winkelmandje"
 
 #. module: web
 #. odoo-javascript
@@ -24938,6 +24821,12 @@ msgstr "urn"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "v"
+msgstr "v"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "vague"
 msgstr "vaag"
 
@@ -26223,7 +26112,7 @@ msgstr "suf gezicht"
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "worker"
-msgstr "werker"
+msgstr "werknemer"
 
 #. module: web
 #. odoo-javascript
@@ -26314,6 +26203,12 @@ msgstr "schrijvende hand"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "wry"
 msgstr "wrang"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "x"
+msgstr "x"
 
 #. module: web
 #. odoo-javascript
@@ -26493,7 +26388,7 @@ msgstr "— druk"
 #. odoo-javascript
 #: code:addons/web/static/src/core/commands/command_items.xml:0
 msgid "— search for"
-msgstr "—  zoeken naar"
+msgstr "— zoeken naar"
 
 #. module: web
 #. odoo-javascript
@@ -26602,3 +26497,237 @@ msgstr "“vacature”"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "ココ"
 msgstr "ココ"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "サ"
+msgstr "サ"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "割"
+msgstr "割"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "可"
+msgstr "可"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "合"
+msgstr "合"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "営"
+msgstr "営"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "得"
+msgstr "得"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "指"
+msgstr "指"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "月"
+msgstr "月"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "有"
+msgstr "有"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "満"
+msgstr "満"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "無"
+msgstr "無"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "申"
+msgstr "申"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "祝"
+msgstr "祝"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "禁"
+msgstr "禁"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "秘"
+msgstr "秘"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "空"
+msgstr "空"
+
+#~ msgid "00"
+#~ msgstr "00"
+
+#~ msgid "07/08/2020"
+#~ msgstr "07/08/2020"
+
+#~ msgid "08/07/2020"
+#~ msgstr "08/07/2020"
+
+#~ msgid "1.30"
+#~ msgstr "1.30"
+
+#~ msgid "10"
+#~ msgstr "10"
+
+#~ msgid "10.30"
+#~ msgstr "10.30"
+
+#~ msgid "100"
+#~ msgstr "100"
+
+#~ msgid "10:00"
+#~ msgstr "10:00"
+
+#~ msgid "10:30"
+#~ msgstr "10:30"
+
+#~ msgid "11"
+#~ msgstr "11"
+
+#~ msgid "11.30"
+#~ msgstr "11.30"
+
+#~ msgid "11:00"
+#~ msgstr "11:00"
+
+#~ msgid "11:30"
+#~ msgstr "11:30"
+
+#~ msgid "12"
+#~ msgstr "12"
+
+#~ msgid "12.30"
+#~ msgstr "12.30"
+
+#~ msgid "1234"
+#~ msgstr "1234"
+
+#~ msgid "12:00"
+#~ msgstr "12:00 uur"
+
+#~ msgid "12:30"
+#~ msgstr "12:30"
+
+#~ msgid "18"
+#~ msgstr "18"
+
+#~ msgid "1:00"
+#~ msgstr "01:00"
+
+#~ msgid "1:30"
+#~ msgstr "1:30"
+
+#~ msgid "2.30"
+#~ msgstr "2.30"
+
+#~ msgid "2:00"
+#~ msgstr "02:00"
+
+#~ msgid "2:30"
+#~ msgstr "2:30"
+
+#~ msgid "3.30"
+#~ msgstr "3.30"
+
+#~ msgid "3:00"
+#~ msgstr "03:00"
+
+#~ msgid "3:30"
+#~ msgstr "3:30"
+
+#~ msgid "4.30"
+#~ msgstr "4.30"
+
+#~ msgid "4:00"
+#~ msgstr "04:00"
+
+#~ msgid "4:30"
+#~ msgstr "4:30"
+
+#~ msgid "5.30"
+#~ msgstr "5.30"
+
+#~ msgid "5:00"
+#~ msgstr "05:00"
+
+#~ msgid "5:30"
+#~ msgstr "5:30"
+
+#~ msgid "6.30"
+#~ msgstr "6.30"
+
+#~ msgid "6:00"
+#~ msgstr "06:00"
+
+#~ msgid "6:30"
+#~ msgstr "6:30"
+
+#~ msgid "7.30"
+#~ msgstr "7.30"
+
+#~ msgid "7:00"
+#~ msgstr "07:00"
+
+#~ msgid "7:30"
+#~ msgstr "7:30"
+
+#~ msgid "8.30"
+#~ msgstr "8.30"
+
+#~ msgid "8:00"
+#~ msgstr "8:00"
+
+#~ msgid "8:30"
+#~ msgstr "8:30"
+
+#~ msgid "9.30"
+#~ msgstr "9.30"
+
+#~ msgid "9:00"
+#~ msgstr "09:00"
+
+#~ msgid "9:30"
+#~ msgstr "9:30"
+
+#~ msgid "<span itemprop=\"name\">Deco Addict</span>"
+#~ msgstr "<span itemprop=\"name\">Deco Addict</span>"

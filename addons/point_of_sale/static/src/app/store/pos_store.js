@@ -1,5 +1,6 @@
 /* global waitForWebfonts */
 
+import { Domain } from "@web/core/domain";
 import { Mutex } from "@web/core/utils/concurrency";
 import { markRaw } from "@odoo/owl";
 import { floatIsZero } from "@web/core/utils/numbers";
@@ -45,6 +46,7 @@ import { user } from "@web/core/user";
 import { debounce } from "@web/core/utils/timing";
 import DevicesSynchronisation from "./devices_synchronisation";
 import { openCustomerDisplay } from "@point_of_sale/customer_display/utils";
+import { initLNA } from "../utils/init_lna";
 
 const { DateTime } = luxon;
 
@@ -160,6 +162,9 @@ export class PosStore extends Reactive {
             // Sync should be done before websocket connection when going online
             this.syncAllOrdersDebounced();
         });
+
+        initLNA(this.notification);
+        this.canUserCreateProduct = await user.checkAccessRight("product.product", "create");
     }
 
     get firstScreen() {
@@ -370,12 +375,20 @@ export class PosStore extends Reactive {
         }
     }
     async processProductAttributes() {
+        const products = this.models["product.product"].getAll();
+        await this.processProductAttributesByProducts(products);
+    }
+
+    async processProductAttributesByProducts(products) {
+        if (!products?.length) {
+            return;
+        }
         const productIds = new Set();
         const productTmplIds = new Set();
         const productByTmplId = {};
 
-        for (const product of this.models["product.product"].getAll()) {
-            if (product.product_template_variant_value_ids.length > 0) {
+        for (const product of products) {
+            if (product.raw?.product_template_variant_value_ids?.length > 0) {
                 productTmplIds.add(product.raw.product_tmpl_id);
                 productIds.add(product.id);
 
@@ -388,17 +401,42 @@ export class PosStore extends Reactive {
         }
 
         if (productIds.size > 0) {
-            await this.data.searchRead("product.product", [
-                "&",
-                ["id", "not in", [...productIds]],
-                ["product_tmpl_id", "in", [...productTmplIds]],
-            ]);
-        }
-
-        for (const product of this.models["product.product"].filter(
-            (p) => !productIds.has(p.id) && p.product_template_variant_value_ids.length > 0
-        )) {
-            productByTmplId[product.raw.product_tmpl_id].push(product);
+            for (const product of this.models["product.product"].getAll()) {
+                const tmplId = product.raw?.product_tmpl_id;
+                if (
+                    !productIds.has(product.id) &&
+                    productTmplIds.has(tmplId) &&
+                    product.raw?.product_template_variant_value_ids?.length > 0
+                ) {
+                    productIds.add(product.id);
+                    // The last product of a template stays displayed: keep the reloaded ones last.
+                    productByTmplId[tmplId].unshift(product);
+                }
+            }
+            this.siblingVariantsLoadedTmplIds ??= new Set();
+            const tmplIdsToFetch = [...productTmplIds].filter(
+                (id) => !this.siblingVariantsLoadedTmplIds.has(id)
+            );
+            if (tmplIdsToFetch.length > 0) {
+                const loadedIds = tmplIdsToFetch.flatMap((id) =>
+                    productByTmplId[id].map((p) => p.id)
+                );
+                // Only the sibling ids are needed; bin_size keeps the images out.
+                const missingVariants = await this.data.searchRead(
+                    "product.product",
+                    ["&", ["id", "not in", loadedIds], ["product_tmpl_id", "in", tmplIdsToFetch]],
+                    [],
+                    { context: { bin_size: true } }
+                );
+                for (const product of missingVariants.filter(
+                    (p) =>
+                        !productIds.has(p.id) &&
+                        p.raw?.product_template_variant_value_ids?.length > 0
+                )) {
+                    productByTmplId[product.raw.product_tmpl_id].push(product);
+                }
+                tmplIdsToFetch.forEach((id) => this.siblingVariantsLoadedTmplIds.add(id));
+            }
         }
 
         for (const products of Object.values(productByTmplId)) {
@@ -409,6 +447,28 @@ export class PosStore extends Reactive {
                 this.mainProductVariant[products[i].id] = products[nbrProduct - 1];
             }
         }
+
+        this.productAttributesExclusion = this.computeProductAttributesExclusion();
+    }
+
+    computeProductAttributesExclusion() {
+        const exclusions = new Map();
+
+        const addExclusion = (key, value) => {
+            if (!exclusions.has(key)) {
+                exclusions.set(key, new Set());
+            }
+            exclusions.get(key).add(value);
+        };
+
+        for (const exclusion of this.models["product.template.attribute.exclusion"].getAll()) {
+            const ptavId = exclusion.product_template_attribute_value_id.id;
+            for (const { id: valueId } of exclusion.value_ids) {
+                addExclusion(ptavId, valueId);
+                addExclusion(valueId, ptavId);
+            }
+        }
+        return exclusions;
     }
 
     async onDeleteOrder(order) {
@@ -425,12 +485,25 @@ export class PosStore extends Reactive {
                 return false;
             }
         }
+        const refundedOrderLines = order.lines
+            .filter((line) => line.refunded_orderline_id?.order_id)
+            .map((line) => ({
+                order: line.refunded_orderline_id.order_id,
+                uuid: line.refunded_orderline_id.uuid,
+            }));
+
         const orderIsDeleted = await this.deleteOrders([order]);
-        if (orderIsDeleted) {
-            order.uiState.displayed = false;
-            this.afterOrderDeletion();
+        if (!orderIsDeleted) {
+            return false;
         }
-        return orderIsDeleted;
+        order.uiState.displayed = false;
+        // Delete refunded lines linked to the current order
+        for (const refundedLine of refundedOrderLines) {
+            delete refundedLine.order?.uiState?.lineToRefund[refundedLine.uuid];
+        }
+
+        this.afterOrderDeletion();
+        return true;
     }
     afterOrderDeletion() {
         this.set_order(this.get_open_orders().at(-1) || this.createNewOrder());
@@ -469,7 +542,7 @@ export class PosStore extends Reactive {
         }
 
         if (ids.size > 0) {
-            await this.data.callRelated("pos.order", "action_pos_order_cancel", [Array.from(ids)]);
+            await this.data.call("pos.order", "action_pos_order_cancel", [Array.from(ids)]);
             return true;
         }
 
@@ -488,6 +561,9 @@ export class PosStore extends Reactive {
     computeProductPricelistCache(data) {
         if (data) {
             data = this.models[data.model].readMany(data.ids);
+            if (data.length === 0) {
+                return;
+            }
         }
         computeProductPricelistCache(this, data);
     }
@@ -578,10 +654,21 @@ export class PosStore extends Reactive {
             );
         }
         const attributeLinesValues = attributeLines.map((attr) => attr.product_template_value_ids);
-        if (attributeLinesValues.some((values) => values.length > 1 || values[0].is_custom)) {
+        if (
+            attributeLinesValues.some(
+                (values) =>
+                    values.length > 1 ||
+                    values[0].is_custom ||
+                    values[0].attribute_id.display_type === "multi"
+            )
+        ) {
             let defaultValues = {};
-            const match = product.barcode && product.barcode.includes(this.searchProductWord);
-            if (this.searchProductWord && match) {
+            const searchMatch =
+                this.searchProductWord &&
+                product.barcode &&
+                product.barcode.includes(this.searchProductWord);
+            const scanMatche = opts.code && product.barcode === opts.code.base_code;
+            if (searchMatch || scanMatche) {
                 defaultValues = Object.fromEntries(
                     product.product_template_variant_value_ids.map((value) => [
                         value.attribute_line_id.id,
@@ -599,7 +686,7 @@ export class PosStore extends Reactive {
             attribute_value_ids: attributeLinesValues.map((values) => values[0].id),
             attribute_custom_values: [],
             price_extra: attributeLinesValues
-                .filter((attr) => attr[0].attribute_id.create_variant !== "always")
+                .filter((attr) => attr[0].attribute_id.create_variant === "no_variant")
                 .reduce((acc, values) => acc + values[0].price_extra, 0),
             quantity: 1,
         };
@@ -665,7 +752,7 @@ export class PosStore extends Reactive {
             ...opts,
         };
 
-        if ("price_unit" in vals) {
+        if ("price_unit" in vals || opts.merge === false) {
             merge = false;
         }
 
@@ -720,7 +807,8 @@ export class PosStore extends Reactive {
                                 const attr =
                                     this.data.models["product.template.attribute.value"].get(a);
                                 return (
-                                    attr.is_custom || attr.attribute_id.create_variant !== "always"
+                                    attr.is_custom ||
+                                    attr.attribute_id.create_variant === "no_variant"
                                 );
                             }
                             return true;
@@ -749,7 +837,7 @@ export class PosStore extends Reactive {
         } else if (values.product_id.product_template_variant_value_ids.length > 0) {
             // Verify price extra of variant products
             const priceExtra = values.product_id.product_template_variant_value_ids
-                .filter((attr) => attr.attribute_id.create_variant !== "always")
+                .filter((attr) => attr.attribute_id.create_variant === "no_variant")
                 .reduce((acc, attr) => acc + attr.price_extra, 0);
             values.price_extra += priceExtra;
         }
@@ -786,7 +874,7 @@ export class PosStore extends Reactive {
                     ]),
                     combo_item_id: comboItem.combo_item_id,
                     price_unit: comboItem.price_unit,
-                    price_type: "automatic",
+                    price_type: "original",
                     order_id: order,
                     qty: 1,
                     attribute_value_ids: comboItem.attribute_value_ids?.map((attr) => [
@@ -862,8 +950,7 @@ export class PosStore extends Reactive {
         if (!values.product_id.isCombo() && vals.price_unit === undefined) {
             values.price_unit = values.product_id.get_price(order.pricelist_id, values.qty);
         }
-        const isScannedProduct = opts.code && opts.code.type === "product";
-        if (values.price_extra && !isScannedProduct) {
+        if (values.price_extra) {
             const price = values.product_id.get_price(
                 order.pricelist_id,
                 values.qty,
@@ -874,6 +961,22 @@ export class PosStore extends Reactive {
         }
 
         const line = this.data.models["pos.order.line"].create({ ...values, order_id: order });
+
+        if (values.product_id.tracking === "lot") {
+            const related_lines = [];
+            const price = values.product_id.get_price(
+                order.pricelist_id,
+                values.qty,
+                values.price_extra,
+                false,
+                false,
+                line,
+                related_lines
+            );
+            related_lines
+                .filter((line) => line.price_type !== "manual")
+                .forEach((line) => line.set_unit_price(price));
+        }
         line.setOptions(options);
         this.selectOrderLine(order, line);
         if (configure) {
@@ -1168,93 +1271,104 @@ export class PosStore extends Reactive {
 
     // There for override
     async preSyncAllOrders(orders) {}
-    postSyncAllOrders(orders) {}
+    async postSyncAllOrders(orders) {}
     async syncAllOrders(options = {}) {
         const { orderToCreate, orderToUpdate } = this.getPendingOrder();
         let orders = options.orders || [...orderToCreate, ...orderToUpdate];
 
         // Filter out orders that are already being synced
         orders = orders.filter((order) => !this.syncingOrders.has(order.id));
+        const orderIdsToDelete = this.getOrderIdsToDelete();
+        const context = this.getSyncAllOrdersContext(orders, options);
 
-        try {
-            const orderIdsToDelete = this.getOrderIdsToDelete();
-            if (orderIdsToDelete.length > 0) {
-                await this.deleteOrders([], orderIdsToDelete);
-            }
-
-            const context = this.getSyncAllOrdersContext(orders, options);
-            await this.preSyncAllOrders(orders);
-
-            // Allow us to force the sync of the orders In the case of
-            // pos_restaurant is usefull to get unsynced orders
-            // for a specific table
-            if (orders.length === 0) {
-                return;
-            }
-
-            // Add order IDs to the syncing set
-            orders.forEach((order) => this.syncingOrders.add(order.id));
-
-            // Re-compute all taxes, prices and other information needed for the backend
-            for (const order of orders) {
-                order.recomputeOrderData();
-            }
-
-            const serializedOrder = orders.map((order) => order.serialize({ orm: true }));
-            const data = await this.data.call("pos.order", "sync_from_ui", [serializedOrder], {
-                context,
-            });
-            const missingRecords = await this.data.missingRecursive(data);
-            const newData = this.models.loadData(missingRecords, [], false);
-
-            for (const line of newData["pos.order.line"]) {
-                const refundedOrderLine = line.refunded_orderline_id;
-
-                if (refundedOrderLine) {
-                    const order = refundedOrderLine.order_id;
-                    if (order) {
-                        delete order.uiState.lineToRefund[refundedOrderLine.uuid];
-                    }
-                    refundedOrderLine.refunded_qty = refundedOrderLine.refund_orderline_ids.reduce(
-                        (sum, obj) => sum + Math.abs(obj.qty),
-                        0
-                    );
-                }
-            }
-
-            this.postSyncAllOrders(newData["pos.order"]);
-
-            if (data["pos.session"].length > 0) {
-                // Replace the original session by the rescue one. And the rescue one will have
-                // a higher id than the original one since it's the last one created.
-                const session = this.models["pos.session"].sort((a, b) => a.id - b.id)[0];
-                session.delete();
-                this.models["pos.order"]
-                    .getAll()
-                    .filter((order) => order.state === "draft")
-                    .forEach((order) => (order.session_id = this.session));
-            }
-
-            // Remove only synced orders from the pending orders
-            orders.forEach((o) => this.removePendingOrder(o));
-            orders.map((order) => order.clearCommands());
-            return newData["pos.order"];
-        } catch (error) {
-            if (options.throw) {
-                throw error;
-            }
-
-            // After an error on the sync, verify order state by asking the server
-            if (error instanceof ConnectionLostError) {
-                console.warn("Offline mode active, order will be synced later");
-            } else {
-                this.deviceSync.readDataFromServer();
-            }
-
-            return error;
-        } finally {
-            orders.forEach((order) => this.syncingOrders.delete(order.id));
+        // Delete orders first
+        if (orderIdsToDelete.length > 0) {
+            await this.deleteOrders([], orderIdsToDelete);
         }
+
+        // Allow us to force the sync of the orders In the case of
+        // pos_restaurant is usefull to get unsynced orders
+        // for a specific table
+        if (orders.length === 0) {
+            return;
+        }
+
+        // We are now syncing orders one by one to avoid cancelling all sync
+        // when one order fails, this also avoid timeout issues with a lot of orders
+        let errorOccurred = false;
+        let newSession = false;
+        const syncedOrders = [];
+        for (const order of orders) {
+            await this.preSyncAllOrders([order]);
+
+            // Add order ID to the syncing set
+            this.syncingOrders.add(order.id);
+            order.recomputeOrderData();
+
+            const serialized = order.serialize({ orm: true });
+            try {
+                const data = await this.data.call("pos.order", "sync_from_ui", [[serialized]], {
+                    context,
+                });
+                const missingRecords = await this.data.missingRecursive(data);
+                const newData = this.models.loadData(missingRecords, [], false);
+
+                for (const line of newData["pos.order.line"]) {
+                    const refundedOrderLine = line.refunded_orderline_id;
+
+                    if (refundedOrderLine) {
+                        const order = refundedOrderLine.order_id;
+                        if (order) {
+                            delete order.uiState.lineToRefund[refundedOrderLine.uuid];
+                        }
+                        refundedOrderLine.refunded_qty =
+                            refundedOrderLine.refund_orderline_ids.reduce(
+                                (sum, obj) => sum + Math.abs(obj.qty),
+                                0
+                            );
+                    }
+                }
+
+                await this.postSyncAllOrders(newData["pos.order"]);
+                this.removePendingOrder(order);
+                syncedOrders.push(...newData["pos.order"]);
+                order.clearCommands();
+                newSession = newSession || data["pos.session"].length > 0;
+            } catch (error) {
+                if (options.throw) {
+                    throw error;
+                }
+
+                // After an error on the sync, verify order state by asking the server
+                if (error instanceof ConnectionLostError) {
+                    console.warn("Offline mode active, order will be synced later");
+                } else {
+                    errorOccurred = true;
+                }
+            } finally {
+                orders.forEach((order) => this.syncingOrders.delete(order.id));
+            }
+        }
+
+        if (errorOccurred) {
+            // In that case we assume the order data isn't valid anymore, so we
+            // try to read data from server, to be sure to have the latest state
+            // the order can be deleted from the server side during the sync_from_ui call
+            this.deviceSync.readDataFromServer();
+        }
+
+        if (newSession) {
+            // Replace the original session by the rescue one. And the rescue one will have
+            // a higher id than the original one since it's the last one created.
+            const session = this.models["pos.session"].sort((a, b) => a.id - b.id)[0];
+            session.delete();
+            this.models["pos.order"]
+                .getAll()
+                .filter((order) => order.state === "draft")
+                .forEach((order) => (order.session_id = this.session));
+        }
+
+        return syncedOrders;
     }
 
     push_single_order(order) {
@@ -1297,14 +1411,24 @@ export class PosStore extends Reactive {
         }
     }
     async getServerOrders() {
-        return await this.loadServerOrders([
+        return await this.loadServerOrders(this.getServerOrdersDomain().toList());
+    }
+    getServerOrdersDomain() {
+        return new Domain([
             ["config_id", "in", [...this.config.raw.trusted_config_ids, this.config.id]],
             ["state", "=", "draft"],
         ]);
     }
     async loadServerOrders(domain) {
+        const finalizedStates = new Map(
+            this.models["pos.order"].filter((o) => o.finalized).map((o) => [o.uuid, o.state])
+        );
         const orders = await this.data.searchRead("pos.order", domain);
         for (const order of orders) {
+            // A read started before the payment was committed must not reopen the order
+            if (finalizedStates.has(order.uuid) && !order.finalized) {
+                order.state = finalizedStates.get(order.uuid);
+            }
             order.update({
                 config_id: this.config,
                 session_id: this.session,
@@ -1456,9 +1580,9 @@ export class PosStore extends Reactive {
     getProductPrice(product, p = false) {
         const taxesData = this.getProducePriceDetails(product, p);
         if (this.config.iface_tax_included === "total") {
-            return taxesData.total_included;
+            return taxesData.total_included + taxesData.delta_total_excluded;
         } else {
-            return taxesData.total_excluded;
+            return taxesData.total_excluded + taxesData.delta_total_excluded;
         }
     }
 
@@ -1680,7 +1804,7 @@ export class PosStore extends Reactive {
                 );
                 changes.new = [];
                 if (!printed) {
-                    unsuccedPrints.push("Detailed Receipt");
+                    unsuccedPrints.push(_t("Detailed Receipt"));
                 } else {
                     isPrinted = true;
                 }
@@ -1700,7 +1824,7 @@ export class PosStore extends Reactive {
             if (orderChange.generalNote && anyChangesToPrint) {
                 const printed = await this.printReceipts(order, printer, "Message", []);
                 if (!printed) {
-                    unsuccedPrints.push("General Message");
+                    unsuccedPrints.push(_t("General Message"));
                 } else {
                     isPrinted = true;
                 }
@@ -1894,19 +2018,25 @@ export class PosStore extends Reactive {
             }
         );
     }
+    get hasProductCreationAccess() {
+        return this.canUserCreateProduct;
+    }
+
+    // TODO: Remove in master. Use `hasProductCreationAccess` instead.
     async allowProductCreation() {
-        return await user.hasGroup("base.group_system");
+        return this.hasProductCreationAccess;
     }
     orderDetailsProps(order) {
+        const oldPaymentIds = order.payment_ids.map((p) => p.id);
         return {
             resModel: "pos.order",
             resId: order.id,
+            context: {
+                from_frontend: true,
+            },
             onRecordSaved: async (record) => {
                 await this.data.read("pos.order", [record.evalContext.id]);
-                await this.data.read(
-                    "pos.payment",
-                    order.payment_ids.map((p) => p.id)
-                );
+                await this.data.read("pos.payment", oldPaymentIds);
                 this.action.doAction({
                     type: "ir.actions.act_window_close",
                 });

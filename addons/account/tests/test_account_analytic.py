@@ -42,6 +42,12 @@ class TestAccountAnalyticAccount(AccountTestInvoicingCommon, AnalyticCommon):
             'company_id': False,
         })
 
+        # Used to test the account_prefix criterion on account.analytic.applicability
+        cls.account_705, cls.account_706 = cls.env['account.account'].create([
+            {'code': '705100', 'name': 'Matching Account'},
+            {'code': '706100', 'name': 'Other Account'},
+        ])
+
     def get_analytic_lines(self, invoice):
         return self.env['account.analytic.line'].search([
             ('move_line_id', 'in', invoice.line_ids.ids),
@@ -124,6 +130,42 @@ class TestAccountAnalyticAccount(AccountTestInvoicingCommon, AnalyticCommon):
         # Analytic lines are deleted when resetting to draft
         out_invoice.button_draft()
         self.assertFalse(self.get_analytic_lines(out_invoice))
+
+    def test_analytic_lines_multicurrency(self):
+        '''Ensures analytic lines are created when the aml has a secondary currency set.'''
+        # set up second currency
+        self.env.ref('base.PYG').write({
+            'rounding': 1.0,
+            'active': True,
+            'rate_ids': [Command.create({
+                'company_rate': 100,
+                'name': '2017-01-01',
+            })]
+        })
+
+        out_invoice = self.env['account.move'].create([{
+            'move_type': 'out_invoice',
+            'partner_id': self.partner_a.id,
+            'date': '2017-08-01',
+            'invoice_date': '2017-08-01',
+            'invoice_line_ids': [Command.create({
+                'product_id': self.product_a.id,
+                'price_unit': 2.00,
+                'analytic_distribution': {
+                    self.analytic_account_a.id: 100,
+                },
+                'currency_id': self.env.ref('base.PYG').id,
+            })],
+            'currency_id': self.env.ref('base.PYG').id,
+        }])
+
+        out_invoice.action_post()
+
+        # Will not show up if the wrong currency is used to round the amount.
+        self.assertRecordValues(self.get_analytic_lines(out_invoice), [{
+            'amount': 0.02,
+            self.default_plan._column_name(): self.analytic_account_a.id,
+        }])
 
     def test_analytic_lines_rounding(self):
         """ Ensures analytic lines rounding errors are spread across all lines, in such a way that summing them gives the right amount.
@@ -385,33 +427,133 @@ class TestAccountAnalyticAccount(AccountTestInvoicingCommon, AnalyticCommon):
         self.analytic_account_3._compute_vendor_bill_count()
         self.assertEqual(self.analytic_account_3.vendor_bill_count, 1)
 
-    def test_applicability_score(self):
-        """ Tests which applicability is chosen if several ones are valid """
-        applicability_without_company, applicability_with_company = self.env['account.analytic.applicability'].create([
+    def _create_analytic_applicability(self, business_domain, analytic_plan, applicability=None, company_id=False, **kwargs):
+        return self.env['account.analytic.applicability'].create(
             {
-                'business_domain': 'invoice',
-                'product_categ_id': self.product_a.categ_id.id,
-                'applicability': 'mandatory',
-                'analytic_plan_id': self.analytic_plan_2.id,
-                'company_id': False,
+                'business_domain': business_domain,
+                'applicability': applicability or analytic_plan.default_applicability,
+                'analytic_plan_id': analytic_plan.id,
+                'company_id': company_id,
+                **kwargs
             },
-            {
-                'business_domain': 'invoice',
-                'applicability': 'unavailable',
-                'analytic_plan_id': self.analytic_plan_2.id,
-                'company_id': self.env.company.id,
-            },
-        ])
+        )
 
-        applicability = self.analytic_plan_2._get_applicability(business_domain='invoice', company_id=self.env.company.id, product=self.product_a.id)
-        self.assertEqual(applicability, 'mandatory', "product takes precedence over company")
+    def test_applicability_high_criteria_with_business_domain(self):
+        """ Tests that a high-priority criterion (business_domain, optionally narrowed by
+        product_categ_id/account_prefix) is enough on its own to override the default applicability """
+        self.analytic_plan_2.default_applicability = default_applicability = 'optional'
 
-        # If the model that asks for a validation does not have a company_id,
-        # the score shouldn't take into account the company of the applicability
-        score = applicability_without_company._get_score(business_domain='invoice', product=self.product_a.id)
-        self.assertEqual(score, 2)
-        score = applicability_with_company._get_score(business_domain='invoice', product=self.product_a.id)
-        self.assertEqual(score, 1)
+        # Match business_domain only
+        business_domain_analytic_plan = self.analytic_plan_2.copy({'name': 'Business Domain Only'})
+        self._create_analytic_applicability('invoice', business_domain_analytic_plan, 'mandatory')
+
+        invoice_applicability = business_domain_analytic_plan._get_applicability(business_domain='invoice')
+        self.assertEqual(invoice_applicability, 'mandatory', "A rule matching business_domain='invoice' should apply on an invoice")
+        bill_applicability = business_domain_analytic_plan._get_applicability(business_domain='bill')
+        self.assertEqual(bill_applicability, default_applicability, "The rule shouldn't apply on a bill (business_domain mismatch), so the default applicability is kept")
+
+        # Narrowing the rule with another high-priority criterion (product_categ_id) restricts it
+        # to matching products only, instead of applying to the whole business_domain
+        product_categ_analytic_plan = self.analytic_plan_2.copy({'name': 'Product Category with Business Domain'})
+        self._create_analytic_applicability('invoice', product_categ_analytic_plan, 'mandatory', product_categ_id=self.product_a.categ_id.id)
+        product_a_applicability = product_categ_analytic_plan._get_applicability(business_domain='invoice', product=self.product_a.id)
+        self.assertEqual(product_a_applicability, 'mandatory', "The rule should apply once the product's category matches product_categ_id")
+        no_product_applicability = product_categ_analytic_plan._get_applicability(business_domain='invoice')
+        self.assertEqual(no_product_applicability, default_applicability, "Without a matching product, the rule shouldn't apply, so the default applicability is kept")
+
+        # Combining two high-priority criteria (product_categ_id + account_prefix) on the same rule
+        # requires both to match (AND): a mismatch on either one disqualifies the rule entirely,
+        # even if the other one matches
+        combined_analytic_plan = self.analytic_plan_2.copy({'name': 'Product Category and Account Prefix with Business Domain'})
+        self._create_analytic_applicability(
+            'invoice', combined_analytic_plan, 'mandatory',
+            product_categ_id=self.product_a.categ_id.id, account_prefix='705',
+        )
+        both_match_applicability = combined_analytic_plan._get_applicability(
+            business_domain='invoice', product=self.product_a.id, account=self.account_705.id)
+        self.assertEqual(both_match_applicability, 'mandatory', 'The rule should apply once both product category and account prefix match')
+        mismatched_account_applicability = combined_analytic_plan._get_applicability(
+            business_domain='invoice', product=self.product_a.id, account=self.account_706.id)
+        self.assertEqual(
+            mismatched_account_applicability, default_applicability,
+            'A mismatching account_prefix should disqualify the rule (AND, not OR) even though the product category matches'
+        )
+
+    def test_applicability_low_criteria_with_business_domain(self):
+        """ Tests that a company-specific rule takes precedence over a generic one for its own company,
+        is ignored when no company is given, and is fully excluded for another company """
+        self.analytic_plan_2.default_applicability = 'optional'
+
+        # A company-specific rule takes precedence over a generic one, for its own company
+        company_analytic_plan = self.analytic_plan_2.copy({'name': 'Company with Business Domain'})
+        self._create_analytic_applicability('invoice', company_analytic_plan, 'mandatory')
+        self._create_analytic_applicability('invoice', company_analytic_plan, 'unavailable', company_id=self.env.company.id)
+        company_applicability = company_analytic_plan._get_applicability(business_domain='invoice', company_id=self.env.company.id)
+        self.assertEqual(company_applicability, 'unavailable', 'The company-specific rule should take precedence over the generic one for its matching company')
+        no_company_applicability = company_analytic_plan._get_applicability(business_domain='invoice')
+        self.assertEqual(no_company_applicability, 'mandatory', "Without a company in kwargs, the company-specific rule shouldn't apply, so the generic rule is used")
+
+        # A rule scoped to another company should be fully excluded (not just deprioritized),
+        # so the generic rule is used instead of falling back to the default applicability
+        other_company = self.company_data_2['company']
+        other_company_applicability = company_analytic_plan._get_applicability(business_domain='invoice', company_id=other_company.id)
+        self.assertEqual(other_company_applicability, 'mandatory', 'A rule scoped to a different company should be excluded entirely, falling back to the generic rule')
+
+    def test_applicability_high_criteria_without_business_domain(self):
+        """ Tests that a high-priority criterion (product_categ_id, optionally combined with
+        account_prefix) is enough on its own to override the default applicability, without a business_domain """
+        self.analytic_plan_2.default_applicability = default_applicability = 'optional'
+
+        # product_categ_id alone is enough to override the default applicability, business_domain or not
+        # (business_domain is required by the model but unused below, since _get_applicability isn't given one)
+        no_bd_product_categ_analytic_plan = self.analytic_plan_2.copy({'name': 'No Business Domain / Product Category Only'})
+        self._create_analytic_applicability('invoice', no_bd_product_categ_analytic_plan, 'mandatory', product_categ_id=self.product_a.categ_id.id)
+        no_bd_product_a_applicability = no_bd_product_categ_analytic_plan._get_applicability(product=self.product_a.id)
+        self.assertEqual(no_bd_product_a_applicability, 'mandatory', "product_categ_id alone should override the default applicability, even without business_domain")
+        no_bd_no_product_applicability = no_bd_product_categ_analytic_plan._get_applicability()
+        self.assertEqual(no_bd_no_product_applicability, default_applicability, "Without a matching product, the rule shouldn't apply, so the default applicability is kept")
+
+        # Combining two high-priority criteria (product_categ_id + account_prefix) still requires
+        # both to match (AND), confirming they're evaluated independently of business_domain
+        combined_no_bd_analytic_plan = self.analytic_plan_2.copy({'name': 'No Business Domain / Product Category and Account Prefix'})
+        self._create_analytic_applicability(
+            'invoice', combined_no_bd_analytic_plan, 'mandatory',
+            product_categ_id=self.product_a.categ_id.id, account_prefix='705',
+        )
+        both_match_applicability = combined_no_bd_analytic_plan._get_applicability(product=self.product_a.id, account=self.account_705.id)
+        self.assertEqual(both_match_applicability, 'mandatory', 'The rule should apply once both product category and account prefix match')
+        mismatched_account_applicability = combined_no_bd_analytic_plan._get_applicability(product=self.product_a.id, account=self.account_706.id)
+        self.assertEqual(
+            mismatched_account_applicability, default_applicability,
+            'A mismatching account_prefix should disqualify the rule (AND, not OR) even though the product category matches'
+        )
+
+    def test_applicability_low_criteria_without_business_domain(self):
+        """ Without a business_domain, a low-priority criterion alone (like company_id) can't override
+        the default applicability, but stays decisive when combined with a high-priority one """
+        self.analytic_plan_2.default_applicability = default_applicability = 'optional'
+
+        # company_id alone shouldn't match with a low-priority condition only, without business_domain
+        # (business_domain is required by the model but unused below, since _get_applicability isn't given one)
+        no_bd_company_analytic_plan = self.analytic_plan_2.copy({'name': 'No Business Domain / Company Only'})
+        self._create_analytic_applicability('invoice', no_bd_company_analytic_plan, 'mandatory')
+        self._create_analytic_applicability('invoice', no_bd_company_analytic_plan, 'unavailable', company_id=self.env.company.id)
+        no_bd_company_applicability = no_bd_company_analytic_plan._get_applicability(company_id=self.env.company.id)
+        self.assertEqual(
+            no_bd_company_applicability, default_applicability,
+            "company_id alone isn't enough to beat the default applicability's baseline score"
+        )
+        no_bd_no_company_applicability = no_bd_company_analytic_plan._get_applicability()
+        self.assertEqual(no_bd_no_company_applicability, default_applicability, "Without any kwargs, the default applicability is kept")
+
+        # Company priority is still conserved without business_domain when combined with another criteria
+        no_bd_company_product_analytic_plan = self.analytic_plan_2.copy({'name': 'No Business Domain / Company with Product Category'})
+        self._create_analytic_applicability('invoice', no_bd_company_product_analytic_plan, 'mandatory', product_categ_id=self.product_a.categ_id.id)
+        self._create_analytic_applicability('invoice', no_bd_company_product_analytic_plan, 'unavailable', company_id=self.env.company.id, product_categ_id=self.product_a.categ_id.id)
+        no_bd_company_product_applicability = no_bd_company_product_analytic_plan._get_applicability(product=self.product_a.id, company_id=self.env.company.id)
+        self.assertEqual(no_bd_company_product_applicability, 'unavailable', 'Combined with a matching product_categ_id, the company-specific rule still wins for its matching company')
+        no_bd_no_company_product_applicability = no_bd_company_product_analytic_plan._get_applicability(product=self.product_a.id)
+        self.assertEqual(no_bd_no_company_product_applicability, 'mandatory', "Without a company in kwargs, only product_categ_id counts, so the generic rule wins")
 
     def test_model_sequence(self):
         plan_A, plan_B, plan_C = self.env['account.analytic.plan'].create([
@@ -443,12 +585,12 @@ class TestAccountAnalyticAccount(AccountTestInvoicingCommon, AnalyticCommon):
         # Priority: m2 > m1 > m3 : A2, B3, C2
         m1.sequence, m2.sequence, m3.sequence = 2, 1, 3
         distribution = self.env['account.analytic.distribution.model']._get_distribution(criteria)
-        self.assertEqual(distribution, m2.analytic_distribution | m3.analytic_distribution, 'm2 fills A, ignore m1')
+        self.assertEqual(distribution, {f'{aa_A2.id},{aa_C2.id},{aa_B3.id}': 100}, 'm2 fills A, ignore m1')
 
         # Priority: m3 > m1 > m2 : A2, B3, C2
         m1.sequence, m2.sequence, m3.sequence = 2, 3, 1
         distribution = self.env['account.analytic.distribution.model']._get_distribution(criteria)
-        self.assertEqual(distribution, m2.analytic_distribution | m3.analytic_distribution, 'm3 fills B, ignore m1')
+        self.assertEqual(distribution, {f'{aa_B3.id},{aa_A2.id},{aa_C2.id}': 100}, 'm3 fills B, ignore m1')
 
     def test_analytic_distribution_multiple_prefixes(self):
         self.env['account.analytic.distribution.model'].create([{
@@ -474,6 +616,29 @@ class TestAccountAnalyticAccount(AccountTestInvoicingCommon, AnalyticCommon):
         self.assertEqual(invoice.invoice_line_ids.analytic_distribution, {str(self.analytic_account_3.id): 100})
 
         invoice.invoice_line_ids.account_id = accounts_by_code.get('641000')
+        self.assertEqual(invoice.invoice_line_ids.analytic_distribution, {str(self.analytic_account_4.id): 100})
+
+    def test_analytic_distribution_prefixes_with_extra_separators(self):
+        """ A trailing separator or a space before a separator in the prefixes must not make the model
+        match every account, nor prevent a listed prefix from matching. """
+        self.env['account.analytic.distribution.model'].create([{
+            'account_prefix': '61, 62, ',
+            'analytic_distribution': {self.analytic_account_3.id: 100},
+            'company_id': False,
+        }, {
+            'account_prefix': '63 ;64',
+            'analytic_distribution': {self.analytic_account_4.id: 100},
+            'company_id': False,
+        }])
+        accounts_by_code = self.env['account.account'].search([('code', 'ilike', '6%')]).grouped('code')
+        invoice = self.create_invoice(self.env['res.partner'], self.product_a)
+        # The income account of the product matches none of the prefixes.
+        self.assertEqual(invoice.invoice_line_ids.analytic_distribution, False)
+
+        invoice.invoice_line_ids.account_id = accounts_by_code.get('620000')
+        self.assertEqual(invoice.invoice_line_ids.analytic_distribution, {str(self.analytic_account_3.id): 100})
+
+        invoice.invoice_line_ids.account_id = accounts_by_code.get('630000')
         self.assertEqual(invoice.invoice_line_ids.analytic_distribution, {str(self.analytic_account_4.id): 100})
 
     def test_analytic_applicability_multiple_prefixes(self):
@@ -1062,6 +1227,29 @@ class TestAccountAnalyticAccount(AccountTestInvoicingCommon, AnalyticCommon):
         journal_entry.action_post()
         self.assertTrue(self.get_analytic_lines(journal_entry))
 
+    def test_analytic_lines_on_post(self):
+        """
+        In some cases (e.g. when there is a purchase lock, the journal has autocheck_on_post=False),
+        when the move state is changed to post, write is first triggered for dependencies while the move
+        state is still 'draft'. In these cases, the analytic lines created should not be deleted.
+        """
+        in_invoice = self.env['account.move'].create([{
+            'move_type': 'in_invoice',
+            'partner_id': self.partner_a.id,
+            'date': '2017-01-01',
+            'invoice_date': '2017-01-01',
+            'invoice_line_ids': [
+                Command.create({
+                    'product_id': self.product_a.id,
+                    'price_unit': 100.0,
+                    'analytic_distribution': {self.analytic_account_1.id: 100},
+                }),
+            ],
+        }])
+        in_invoice.company_id.purchase_lock_date = '2017-01-31'
+        in_invoice.action_post()
+        self.assertTrue(self.get_analytic_lines(in_invoice))
+
     def test_multicurrency_different_rounding_analytic_line(self):
         """If using a foreign currency, the rounding of the analytic_line amount should the one from the company currency"""
         foreign_currency = self.env['res.currency'].create({
@@ -1089,3 +1277,94 @@ class TestAccountAnalyticAccount(AccountTestInvoicingCommon, AnalyticCommon):
         })
         invoice.action_post()
         self.assertEqual(self.get_analytic_lines(invoice).amount, 3.33)
+
+    def test_analytic_distribution_with_discount_on_second_line_update(self):
+        """Ensure discount allocation lines recompute weighted analytic distribution on second line update."""
+
+        self.company_data['company'].account_discount_expense_allocation_id = self.company_data['default_account_expense']
+
+        distrib_1 = {
+            self.analytic_account_a.id: 60,
+            self.analytic_account_b.id: 40,
+        }
+        distrib_2 = {
+            self.analytic_account_5.id: 80,
+            self.analytic_account_d.id: 20,
+        }
+        invoice = self._create_invoice(invoice_line_ids=[
+            self._prepare_invoice_line(
+                product_id=self.product_a,
+                price_unit=1000,
+                discount=20,
+                analytic_distribution=distrib_1,
+            ),
+            self._prepare_invoice_line(
+                product_id=self.product_b,
+                price_unit=1000,
+                discount=10,
+                analytic_distribution=distrib_2,
+            ),
+        ])
+
+        # Update only the second line discount to reproduce the issue.
+        invoice.invoice_line_ids[1].discount = 20
+
+        self.assertRecordValues(invoice.line_ids.filtered(lambda l: l.account_type == 'expense'), [
+            {
+                'balance': 400.0,
+                'analytic_distribution': {
+                    str(self.analytic_account_a.id): 30,
+                    str(self.analytic_account_b.id): 20,
+                    str(self.analytic_account_5.id): 40,
+                    str(self.analytic_account_d.id): 10,
+                },
+            },
+        ])
+
+    def test_post_move_with_archived_analytic_account(self):
+        """Ensure that posting an invoice with an archived analytic account
+        in its distribution raises a UserError.
+        """
+        invoice = self.create_invoice(self.partner_a, self.product_a)
+        invoice.invoice_line_ids.analytic_distribution = {
+            str(self.analytic_account_a.id): 100,
+        }
+        # Archive analytic account
+        self.analytic_account_a.active = False
+        with self.assertRaisesRegex(UserError, "archived analytic account"):
+            invoice._post()
+
+    def test_exchange_move_with_mandatory_analytic_plan(self):
+        """ Ensure no mandatory analytic plan validation error is raised when an exchange move is auto-created."""
+
+        # Multi-currency setup
+        test_currency = self.setup_other_currency('CAD', rates=[('2016-01-01', 6.0), ('2017-01-01', 4.0)])
+
+        # Analytic plan setup
+        self.env['account.analytic.applicability'].create({
+            'business_domain': 'general',
+            'applicability': 'mandatory',
+            'analytic_plan_id': self.default_plan.id,
+        })
+
+        # Create an invoice in foreign currency
+        invoice = self.env['account.move'].create({
+            'move_type': 'out_invoice',
+            'partner_id': self.partner_a.id,
+            'currency_id': test_currency.id,
+            'invoice_date': '2016-01-01',
+            'invoice_line_ids': [Command.create({
+                'name': 'test line',
+                'quantity': 1,
+                'price_unit': 100,
+                'analytic_distribution': {self.analytic_account_a.id: 100},
+            })],
+        })
+        invoice.action_post()
+
+        # Create a credit note at a different rate
+        credit_note = invoice._reverse_moves([{'invoice_date': '2017-01-01'}])
+        # Post the credit note with the validate_analytic context key to mimic posting behavior from the form view.
+        credit_note.with_context(validate_analytic=True).action_post()
+
+        self.assertEqual(credit_note.state, 'posted')

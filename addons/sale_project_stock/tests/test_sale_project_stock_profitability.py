@@ -1,10 +1,15 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
+import ast
 from odoo import Command, fields
+from odoo.tests import tagged
+
+from odoo.addons.sale.tests.common import TestSaleCommon
 from odoo.addons.sale_project.tests.test_project_profitability import TestProjectProfitabilityCommon
 
 
-class TestSaleProjectStockProfitability(TestProjectProfitabilityCommon):
+@tagged('-at_install', 'post_install')
+class TestSaleProjectStockProfitability(TestProjectProfitabilityCommon, TestSaleCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -19,8 +24,8 @@ class TestSaleProjectStockProfitability(TestProjectProfitabilityCommon):
             'property_cost_method': 'average',
         })
         cls.cogs_account = cls.env['account.account'].search([
-            ('name', '=', 'Cost of Goods Sold'),
-            ('company_ids', 'in', cls.env.company.id),
+            *cls.env['account.account']._check_company_domain(cls.env.company),
+            ('account_type', '=', 'expense_direct_cost'),
         ], limit=1)
         cls.avco_product = cls.env['product.product'].create({
             'name': 'avco product',
@@ -74,6 +79,7 @@ class TestSaleProjectStockProfitability(TestProjectProfitabilityCommon):
         invoice = sale_order.invoice_ids[0]
         invoice.invoice_date = fields.Date.today()
         invoice.action_post()
+
         panel_data = sale_order.project_ids.get_panel_data()
         self.assertEqual(
             panel_data['profitability_items']['costs'],
@@ -95,3 +101,23 @@ class TestSaleProjectStockProfitability(TestProjectProfitabilityCommon):
                 }
             }
         )
+        project = sale_order.project_ids
+        sale_order_2 = self.env['sale.order'].create({
+            'partner_id': self.partner.id,
+            'project_id': project.id,
+            'order_line': [Command.create({'product_id': other_avco_product.id, 'product_uom_qty': 10})],
+        })
+        sale_order_2.action_confirm()
+        delivery = sale_order_2.picking_ids
+        delivery.move_ids.quantity = 10
+        delivery.button_validate()
+        sale_order_2._create_invoices()
+        invoice_2 = sale_order_2.invoice_ids[0]
+        invoice_2.action_post()
+        costs = project._get_profitability_items()['costs']['data']
+        args = ast.literal_eval(costs[0]['action']['args'])
+        action = project.action_profitability_items(args[0], args[1])
+
+        # Ensure that the action domain correctly includes move_ids from both invoices
+        move_lines = self.env['account.move.line'].search(action['domain'])
+        self.assertTrue(move_lines)

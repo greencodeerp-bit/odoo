@@ -62,6 +62,7 @@ class SaleOrderDiscount(models.TransientModel):
             'product_id': product.id,
             'sequence': 999,
             'price_unit': -amount,
+            'technical_price_unit': 0,
             'tax_id': [Command.set(taxes.ids)],
         }
         if description:
@@ -69,6 +70,18 @@ class SaleOrderDiscount(models.TransientModel):
             vals['name'] = description
 
         return vals
+
+    def _get_discountable_order_lines(self):
+        """Return the order lines a discount (per-line or global) may apply to."""
+        self.ensure_one()
+        return self.sale_order_id.order_line.filtered(
+            lambda line: (
+                not line.display_type
+                and not line.is_downpayment
+                and not line._is_discount_line()
+                and not line._is_not_sellable_line()
+            )
+        )
 
     def _get_discount_product(self):
         """Return product.product used for discount line"""
@@ -169,6 +182,6 @@ class SaleOrderDiscount(models.TransientModel):
         self.ensure_one()
         self = self.with_company(self.company_id)
         if self.discount_type == 'sol_discount':
-            self.sale_order_id.order_line.write({'discount': self.discount_percentage*100})
+            self._get_discountable_order_lines().write({'discount': self.discount_percentage * 100})
         else:
             self._create_discount_lines()

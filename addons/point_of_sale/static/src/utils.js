@@ -1,4 +1,4 @@
-import { parseDateTime, deserializeDate } from "@web/core/l10n/dates";
+import { parseDateTime, deserializeDateTime } from "@web/core/l10n/dates";
 import { roundDecimals, floatIsZero } from "@web/core/utils/numbers";
 
 /*
@@ -21,7 +21,8 @@ export function uuidv4() {
  * @returns {string}
  */
 export function deduceUrl(url) {
-    const { protocol } = window.location;
+    const protocol = odoo.use_lna ? "http:" : window.location.protocol;
+    url = odoo.use_lna ? url.replace(/^(\d+)-(\d+)-(\d+)-(\d+).*/, "$1.$2.$3.$4") : url;
     if (!url.includes("//")) {
         url = `${protocol}//${url}`;
     }
@@ -129,6 +130,42 @@ export function loadAllImages(el) {
     const images = el.querySelectorAll("img");
     return Promise.all(Array.from(images).map((img) => loadImage(img.src)));
 }
+
+export function waitImages(containerElement, timeoutMs = 3000) {
+    return new Promise((resolve) => {
+        const images = containerElement.querySelectorAll("img");
+        const total = images.length;
+        let loadedCount = 0;
+        let timedOut = false;
+
+        if (total === 0) {
+            resolve({ timedOut: false });
+            return;
+        }
+
+        const timeoutId = setTimeout(() => {
+            timedOut = true;
+            resolve({ timedOut: true });
+        }, timeoutMs);
+
+        const onLoadOrError = () => {
+            loadedCount++;
+            if (loadedCount === total && !timedOut) {
+                clearTimeout(timeoutId);
+                resolve({ timedOut: false });
+            }
+        };
+
+        images.forEach((img) => {
+            if (img.complete) {
+                onLoadOrError();
+            } else {
+                img.addEventListener("load", onLoadOrError);
+                img.addEventListener("error", onLoadOrError);
+            }
+        });
+    });
+}
 export function parseUTCString(utcStr) {
     return parseDateTime(utcStr, { format: "yyyy-MM-dd HH:mm:ss", tz: "utc" });
 }
@@ -198,8 +235,8 @@ export function computeProductPricelistCache(service, data = []) {
 
     for (const item of pricelistItems) {
         if (
-            (item.date_start && deserializeDate(item.date_start) > date) ||
-            (item.date_end && deserializeDate(item.date_end) < date)
+            (item.date_start && deserializeDateTime(item.date_start) > date) ||
+            (item.date_end && deserializeDateTime(item.date_end) < date)
         ) {
             continue;
         }

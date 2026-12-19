@@ -1,7 +1,7 @@
 import { Plugin } from "../plugin";
 import { closestBlock, isBlock } from "../utils/blocks";
 import { hasAnyNodesColor, TEXT_CLASSES_REGEX, BG_CLASSES_REGEX } from "@html_editor/utils/color";
-import { cleanTextNode, splitTextNode, unwrapContents } from "../utils/dom";
+import { cleanTextNode, removeEmptyTextNodes, splitTextNode, unwrapContents } from "../utils/dom";
 import {
     areSimilarElements,
     isContentEditable,
@@ -13,6 +13,7 @@ import {
     isZwnbsp,
     isZWS,
     previousLeaf,
+    PROTECTED_QWEB_SELECTOR,
 } from "../utils/dom_info";
 import {
     childNodes,
@@ -22,7 +23,7 @@ import {
     findFurthest,
 } from "../utils/dom_traversal";
 import { FONT_SIZE_CLASSES, formatsSpecs } from "../utils/formatting";
-import { boundariesIn, boundariesOut, DIRECTIONS, leftPos, rightPos } from "../utils/position";
+import { boundariesIn, boundariesOut, leftPos, rightPos } from "../utils/position";
 import { prepareUpdate } from "@html_editor/utils/dom_state";
 import { _t } from "@web/core/l10n/translation";
 import { callbacksForCursorUpdate } from "@html_editor/utils/selection";
@@ -153,7 +154,9 @@ export class FormatPlugin extends Plugin {
     };
 
     removeFormat() {
-        const targetedNodes = this.dependencies.selection.getTargetedNodes();
+        const targetedNodes = this.dependencies.selection
+            .getTargetedNodes()
+            .filter(this.dependencies.selection.isNodeEditable);
         for (const format of Object.keys(formatsSpecs)) {
             if (
                 !formatsSpecs[format].removeStyle ||
@@ -176,9 +179,13 @@ export class FormatPlugin extends Plugin {
      * @returns {boolean}
      */
     hasSelectionFormat(format, targetedNodes = this.dependencies.selection.getTargetedNodes()) {
-        const targetedTextNodes = targetedNodes.filter(isTextNode);
+        const targetedTextNodes = targetedNodes.filter(
+            (node) =>
+                node.matches?.(PROTECTED_QWEB_SELECTOR) ||
+                (isTextNode(node) && (isVisibleTextNode(node) || isZWS(node)))
+        );
         const isFormatted = formatsSpecs[format].isFormatted;
-        return targetedTextNodes.some((n) => isFormatted(n, this.editable));
+        return targetedTextNodes.some((n) => isFormatted(n, { editable: this.editable }));
     }
     /**
      * Return true if the current selection on the editable appears as the given
@@ -190,16 +197,33 @@ export class FormatPlugin extends Plugin {
      * @returns {boolean}
      */
     isSelectionFormat(format, targetedNodes = this.dependencies.selection.getTargetedNodes()) {
+        const isFormatted = formatsSpecs[format].isFormatted;
+        const isNonFormattedWhiteSpaces = (node) =>
+            /^(\s|\n)+$/.test(node.nodeValue) && !isFormatted(node, { editable: this.editable });
+        const isEmptyLineBr = (node) => {
+            if (node.nodeName !== "BR") {
+                return false;
+            }
+            const prevLeaf = previousLeaf(node, closestBlock(node));
+            return !prevLeaf || prevLeaf.nodeName === "BR";
+        };
         const targetedTextNodes = targetedNodes.filter(
             (node) =>
-                isTextNode(node) &&
+                (isTextNode(node) || isEmptyLineBr(node) || node.nodeName === "T") &&
                 !isZwnbsp(node) &&
                 !isEmptyTextNode(node) &&
-                (!/^\n+$/.test(node.nodeValue) || !isBlock(closestElement(node)))
+                !isNonFormattedWhiteSpaces(node) &&
+                (!/^\n+$/.test(node.nodeValue) || !isBlock(closestElement(node))) &&
+                this.dependencies.selection.isNodeEditable(node) &&
+                (this.checkPredicates("is_formattable_node_predicates", node) ?? true)
         );
-        const isFormatted = formatsSpecs[format].isFormatted;
+        const sel = this.dependencies.selection.getSelectionData().deepEditableSelection;
+        if (!targetedTextNodes.length && sel.isCollapsed) {
+            return isFormatted(sel.anchorNode, { editable: this.editable });
+        }
         return (
-            targetedTextNodes.length && targetedTextNodes.every((node) => isFormatted(node, this.editable))
+            targetedTextNodes.length &&
+            targetedTextNodes.every((node) => isFormatted(node, { editable: this.editable }))
         );
     }
 
@@ -207,17 +231,20 @@ export class FormatPlugin extends Plugin {
     // - the calls to hasAnyColor should probably be replaced by calls to predicates
     //   registered as resources (e.g. by the ColorPlugin).
     hasAnyFormat(targetedNodes) {
+        const editableTargetedNodes = targetedNodes.filter(
+            this.dependencies.selection.isNodeEditable
+        );
         for (const format of Object.keys(formatsSpecs)) {
             if (
                 formatsSpecs[format].removeStyle &&
-                this.hasSelectionFormat(format, targetedNodes)
+                this.hasSelectionFormat(format, editableTargetedNodes)
             ) {
                 return true;
             }
         }
         return (
-            hasAnyNodesColor(targetedNodes, "color") ||
-            hasAnyNodesColor(targetedNodes, "backgroundColor")
+            hasAnyNodesColor(editableTargetedNodes, "color") ||
+            hasAnyNodesColor(editableTargetedNodes, "backgroundColor")
         );
     }
 
@@ -229,6 +256,16 @@ export class FormatPlugin extends Plugin {
 
     // @todo phoenix: refactor this method.
     _formatSelection(formatName, { applyStyle, formatProps } = {}) {
+        const deepSelection = this.dependencies.selection.getSelectionData().deepEditableSelection;
+        const anchorElement = deepSelection.anchorNode;
+        const focusElement = deepSelection.focusNode;
+        if (
+            anchorElement === focusElement &&
+            !isContentEditable(anchorElement) &&
+            !closestElement(anchorElement, PROTECTED_QWEB_SELECTOR)
+        ) {
+            return;
+        }
         // note: does it work if selection is in opposite direction?
         const selection = this.dependencies.split.splitSelection();
         if (typeof applyStyle === "undefined") {
@@ -250,31 +287,53 @@ export class FormatPlugin extends Plugin {
             }
         }
 
-        const selectedTextNodes = /** @type { Text[] } **/ (
-            this.dependencies.selection
-                .getTargetedNodes()
-                .filter(
-                    (n) =>
-                        this.dependencies.selection.areNodeContentsFullySelected(n) &&
-                        ((isTextNode(n) &&
-                            (isVisibleTextNode(n) ||
-                                isZWS(n) ||
-                                (/^\n+$/.test(n.nodeValue) && !applyStyle))) ||
-                            (n.nodeName === "BR" &&
-                                (isFakeLineBreak(n) ||
-                                    previousLeaf(n, closestBlock(n))?.nodeName === "BR"))) &&
-                        isContentEditable(n)
-                )
+        const cursor = this.dependencies.selection.preserveSelection();
+
+        let selectedTextNodes = /** @type { Node[] } **/ (
+            this.dependencies.selection.getTargetedNodes().filter((n) => {
+                if (!this.dependencies.selection.areNodeContentsFullySelected(n)) {
+                    return false;
+                }
+                if (n.nodeName === "T") {
+                    return true;
+                }
+                if (!isContentEditable(n)) {
+                    return false;
+                }
+
+                const isRelevantTextNode =
+                    isTextNode(n) &&
+                    (isVisibleTextNode(n) ||
+                        isZWS(n) ||
+                        (/^\n+$/.test(n.nodeValue) && !applyStyle));
+                const isFakeBr = n.nodeName === "BR" && isFakeLineBreak(n);
+                const followsBr = previousLeaf(n, closestBlock(n))?.nodeName === "BR";
+
+                return isRelevantTextNode || isFakeBr || followsBr;
+            })
         );
 
-        const tagetedFieldNodes = new Set(
+        for (const processor of this.getResource("targeted_nodes_processors")) {
+            selectedTextNodes = processor(selectedTextNodes);
+        }
+
+        const textNodesToFormat = selectedTextNodes.filter(
+            (n) => this.checkPredicates("is_formattable_node_predicates", n) ?? true
+        );
+
+        const targetedFieldNodes = new Set(
             this.dependencies.selection
                 .getTargetedNodes()
-                .map((n) => closestElement(n, "*[t-field],*[t-out],*[t-esc]"))
-                .filter(Boolean)
+                .map((node) => closestElement(node, PROTECTED_QWEB_SELECTOR))
+                .filter(
+                    (node) =>
+                        node &&
+                        this.dependencies.selection.isNodeEditable(node) &&
+                        node.nodeName !== "T"
+                )
         );
         const formatSpec = formatsSpecs[formatName];
-        for (const node of selectedTextNodes) {
+        for (const node of textNodesToFormat) {
             const inlineAncestors = [];
             /** @type { Node } */
             let currentNode = node;
@@ -302,13 +361,20 @@ export class FormatPlugin extends Plugin {
                     parentNode.getAttributeNames().length === 1;
 
                 if (isUselessZws) {
+                    cursor.update(callbacksForCursorUpdate.unwrap(parentNode));
                     unwrapContents(parentNode);
                 } else {
+                    const cursors = this.dependencies.selection.preserveSelection();
+                    this.dispatchTo("clean_handlers", parentNode);
+                    // Remove empty text nodes (replaced FEFFs) before splitting,
+                    // to prevent creating empty elements in the DOM.
+                    removeEmptyTextNodes(parentNode, cursors);
+                    cursors.restore();
                     const newLastAncestorInlineFormat = this.dependencies.split.splitAroundUntil(
                         currentNode,
                         parentNode
                     );
-                    removeFormat(newLastAncestorInlineFormat, formatSpec);
+                    removeFormat(newLastAncestorInlineFormat, formatSpec, cursor);
                     if (newLastAncestorInlineFormat.isConnected) {
                         inlineAncestors.push(newLastAncestorInlineFormat);
                         currentNode = newLastAncestorInlineFormat;
@@ -321,25 +387,35 @@ export class FormatPlugin extends Plugin {
             const firstBlockOrClassHasFormat = formatSpec.isFormatted(parentNode, formatProps);
             if (firstBlockOrClassHasFormat && !applyStyle) {
                 formatSpec.addNeutralStyle &&
-                    formatSpec.addNeutralStyle(getOrCreateSpan(node, inlineAncestors));
+                    formatSpec.addNeutralStyle(getOrCreateSpan(node, inlineAncestors, cursor));
             } else if (!firstBlockOrClassHasFormat && applyStyle) {
                 const tag = formatSpec.tagName && this.document.createElement(formatSpec.tagName);
                 if (tag) {
+                    cursor.update(callbacksForCursorUpdate.after(node, tag));
                     node.after(tag);
+                    cursor.update(callbacksForCursorUpdate.append(tag, node));
                     tag.append(node);
 
                     if (!formatSpec.isFormatted(tag, formatProps)) {
+                        cursor.update(callbacksForCursorUpdate.after(tag, node));
                         tag.after(node);
+                        cursor.update(callbacksForCursorUpdate.remove(tag));
                         tag.remove();
-                        formatSpec.addStyle(getOrCreateSpan(node, inlineAncestors), formatProps);
+                        formatSpec.addStyle(
+                            getOrCreateSpan(node, inlineAncestors, cursor),
+                            formatProps
+                        );
                     }
-                } else if (formatName !== "fontSize" || formatProps.size !== undefined) {
-                    formatSpec.addStyle(getOrCreateSpan(node, inlineAncestors), formatProps);
+                } else if (formatName !== "fontSize" || formatProps.size) {
+                    formatSpec.addStyle(
+                        getOrCreateSpan(node, inlineAncestors, cursor),
+                        formatProps
+                    );
                 }
             }
         }
 
-        for (const targetedFieldNode of tagetedFieldNodes) {
+        for (const targetedFieldNode of targetedFieldNodes) {
             if (applyStyle) {
                 formatSpec.addStyle(targetedFieldNode, formatProps);
             } else {
@@ -358,42 +434,23 @@ export class FormatPlugin extends Plugin {
             } else {
                 const span = this.document.createElement("span");
                 span.setAttribute("data-oe-zws-empty-inline", "");
+                cursor.update(callbacksForCursorUpdate.before(zws, span));
                 zws.before(span);
+                cursor.update(callbacksForCursorUpdate.append(span, zws));
                 span.append(zws);
             }
         }
-
+        cursor.restore();
         if (
-            selectedTextNodes.length === 1 &&
-            selectedTextNodes[0] &&
-            selectedTextNodes[0].textContent === "\u200B"
+            textNodesToFormat.length === 1 &&
+            textNodesToFormat[0] &&
+            textNodesToFormat[0].textContent === "\u200B"
         ) {
-            this.dependencies.selection.setCursorStart(selectedTextNodes[0]);
-        } else if (selectedTextNodes.length) {
-            const firstNode = selectedTextNodes[0];
-            const lastNode = selectedTextNodes[selectedTextNodes.length - 1];
-            let newSelection;
-            if (selection.direction === DIRECTIONS.RIGHT) {
-                newSelection = {
-                    anchorNode: firstNode,
-                    anchorOffset: 0,
-                    focusNode: lastNode,
-                    focusOffset: lastNode.length,
-                };
-            } else {
-                newSelection = {
-                    anchorNode: lastNode,
-                    anchorOffset: lastNode.length,
-                    focusNode: firstNode,
-                    focusOffset: 0,
-                };
-            }
-            this.dependencies.selection.setSelection(newSelection, { normalize: false });
-            return true;
+            this.dependencies.selection.setCursorEnd(textNodesToFormat[0]);
+            return !!targetedFieldNodes.size;
         }
-        if (tagetedFieldNodes.size > 0) {
-            return true;
-        }
+
+        return true;
     }
 
     normalize(root) {
@@ -425,6 +482,9 @@ export class FormatPlugin extends Plugin {
     removeEmptyInlineElement(selectionData) {
         const { anchorNode } = selectionData.editableSelection;
         const blockEl = closestBlock(anchorNode);
+        if (!blockEl) {
+            return;
+        }
         const inlineElement = findFurthest(
             closestElement(anchorNode),
             blockEl,
@@ -570,7 +630,7 @@ export class FormatPlugin extends Plugin {
     }
 }
 
-function getOrCreateSpan(node, ancestors) {
+function getOrCreateSpan(node, ancestors, cursor) {
     const document = node.ownerDocument;
     const span = ancestors.find((element) => element.tagName === "SPAN" && element.isConnected);
     const lastInlineAncestor = ancestors.findLast(
@@ -583,21 +643,26 @@ function getOrCreateSpan(node, ancestors) {
         // Apply font span above current inline top ancestor so that
         // the font style applies to the other style tags as well.
         if (lastInlineAncestor) {
+            cursor?.update(callbacksForCursorUpdate.after(lastInlineAncestor, span));
             lastInlineAncestor.after(span);
+            cursor?.update(callbacksForCursorUpdate.append(span, lastInlineAncestor));
             span.append(lastInlineAncestor);
         } else {
+            cursor?.update(callbacksForCursorUpdate.after(node, span));
             node.after(span);
+            cursor?.update(callbacksForCursorUpdate.append(span, node));
             span.append(node);
         }
         return span;
     }
 }
-function removeFormat(node, formatSpec) {
+function removeFormat(node, formatSpec, cursor) {
     const document = node.ownerDocument;
     node = closestElement(node);
     if (formatSpec.hasStyle(node)) {
         formatSpec.removeStyle(node);
         if (["SPAN", "FONT"].includes(node.tagName) && !node.getAttributeNames().length) {
+            cursor?.update(callbacksForCursorUpdate.unwrap(node));
             return unwrapContents(node);
         }
     }
@@ -610,13 +675,16 @@ function removeFormat(node, formatSpec) {
             // Change tag name
             const newNode = document.createElement("span");
             while (node.firstChild) {
+                cursor?.update(callbacksForCursorUpdate.append(newNode, node.firstChild));
                 newNode.appendChild(node.firstChild);
             }
             for (let index = node.attributes.length - 1; index >= 0; --index) {
                 newNode.attributes.setNamedItem(node.attributes[index].cloneNode());
             }
+            cursor?.remapNode(node, newNode);
             node.parentNode.replaceChild(newNode, node);
         } else {
+            cursor?.update(callbacksForCursorUpdate.unwrap(node));
             unwrapContents(node);
         }
     }

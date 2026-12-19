@@ -6,7 +6,7 @@ from datetime import date
 
 from odoo import api, models
 from odoo.osv.expression import AND
-from odoo.tools import float_is_zero, format_date, float_round, float_compare
+from odoo.tools import float_is_zero, format_date, float_round, float_compare, OrderedSet
 
 class StockForecasted(models.AbstractModel):
     _name = 'stock.forecasted_product_product'
@@ -129,7 +129,26 @@ class StockForecasted(models.AbstractModel):
         res['user_can_edit_pickings'] = self.env.user.has_group('stock.group_stock_user')
         return res
 
+    def _prepare_forecast_availability_line(self, quantity, move_out, move_in, replenishment_filled, product=False):
+        """Report line holding only the values needed to compute an availability.
+
+        Everything a full line adds for display purposes (source documents, display
+        names, formatted dates, reservation data) is left out.
+        """
+        product = product or move_out.product_id
+        return {
+            'quantity': float_round(quantity, precision_rounding=product.uom_id.rounding),
+            'replenishment_filled': replenishment_filled,
+            'move_out': move_out,
+            'move_in': move_in,
+        }
+
     def _prepare_report_line(self, quantity, move_out=None, move_in=None, replenishment_filled=True, product=False, reserved_move=False, in_transit=False, read=True):
+        wanted_out_ids = self.env.context.get('forecast_availability_move_ids')
+        if wanted_out_ids is not None:
+            if move_out and move_out.id in wanted_out_ids:
+                return self._prepare_forecast_availability_line(quantity, move_out, move_in, replenishment_filled, product)
+            return {}
         product = product or (move_out.product_id if move_out else move_in.product_id)
         is_late = move_out.date < move_in.date if (move_out and move_in) else False
 
@@ -248,24 +267,28 @@ class StockForecasted(models.AbstractModel):
                 'taken_from_stock': taken_from_stock_out,
             }
 
-        def _reconcile_out_with_ins(lines, out, ins, demand, product_rounding, only_matching_move_dest=True, read=True):
-            index_to_remove = []
-            for index, in_ in enumerate(ins):
-                if float_is_zero(in_['qty'], precision_rounding=product_rounding):
-                    index_to_remove.append(index)
+        def _reconcile_out_with_ins(lines, out, ins, demand, product_rounding, in_id_to_in_data, ins_per_product, dest_ids_to_in_ids, read=True):
+            ins_to_remove = []
+            for in_id in ins:
+                in_data = in_id_to_in_data[in_id]
+                if float_is_zero(in_data['qty'], precision_rounding=product_rounding):
+                    ins_to_remove.append(in_id)
                     continue
-                if only_matching_move_dest and in_['move_dests'] and out.id not in in_['move_dests']:
-                    continue
-                taken_from_in = min(demand, in_['qty'])
+                taken_from_in = min(demand, in_data['qty'])
                 demand -= taken_from_in
-                lines.append(self._prepare_report_line(taken_from_in, move_in=in_['move'], move_out=out, read=read))
-                in_['qty'] -= taken_from_in
-                if in_['qty'] <= 0:
-                    index_to_remove.append(index)
+                lines.append(self._prepare_report_line(taken_from_in, move_in=in_data['move'], move_out=out, read=read))
+                in_data['qty'] -= taken_from_in
+                if in_data['qty'] <= 0:
+                    ins_to_remove.append(in_id)
                 if float_is_zero(demand, precision_rounding=product_rounding):
                     break
-            for index in reversed(index_to_remove):
-                del ins[index]
+
+            for in_id in ins_to_remove:
+                in_data = in_id_to_in_data[in_id]
+                product_id = in_data['move'].product_id.id
+                for dest in in_data['move_dests']:
+                    dest_ids_to_in_ids[dest].remove(in_id)
+                ins_per_product[product_id].remove(in_id)
             return demand
 
         in_domain, out_domain = self._move_confirmed_domain(
@@ -286,9 +309,12 @@ class StockForecasted(models.AbstractModel):
 
         linked_moves_per_out = {}
         ins_ids = set(ins._ids)
+
+        outs_per_product = defaultdict(list)
         for out in outs:
             linked_move_ids = out._rollup_move_origs() - ins_ids
             linked_moves_per_out[out] = self.env['stock.move'].browse(linked_move_ids)
+            outs_per_product[out.product_id.id].append(out)
 
         # Gather all linked moves
         all_linked_move_ids = {
@@ -297,7 +323,7 @@ class StockForecasted(models.AbstractModel):
         all_linked_moves = self.env['stock.move'].browse(all_linked_move_ids)
 
         # Prewarm cache with sibling move's state/quantity
-        all_linked_moves.fetch(['move_orig_ids'])
+        all_linked_moves.fetch(['move_orig_ids', 'state', 'product_uom', 'quantity', 'product_id', 'product_qty', 'location_id'])
         all_linked_moves.move_orig_ids.fetch(['move_dest_ids'])
         all_linked_moves.move_orig_ids.move_dest_ids.fetch(['state', 'quantity'])
 
@@ -307,17 +333,18 @@ class StockForecasted(models.AbstractModel):
                 all_linked_moves._prefetch_ids
             )
 
-        outs_per_product = defaultdict(list)
-        for out in outs:
-            outs_per_product[out.product_id.id].append(out)
-
-        ins_per_product = defaultdict(list)
+        dest_ids_to_in_ids, in_id_to_in_data = defaultdict(OrderedSet), {}
+        ins_per_product = defaultdict(OrderedSet)
         for in_ in ins:
-            ins_per_product[in_.product_id.id].append({
+            in_id_to_in_data[in_.id] = {
                 'qty': in_.product_qty,
                 'move': in_,
-                'move_dests': in_._rollup_move_dests()
-            })
+                'move_dests': in_._rollup_move_dests(),
+            }
+            product_id = in_.product_id.id
+            ins_per_product[product_id].add(in_.id)
+            for dest in in_id_to_in_data[in_.id]['move_dests']:
+                dest_ids_to_in_ids[dest].add(in_.id)
 
         qties = self.env['stock.quant']._read_group([('location_id', 'in', wh_location_ids), ('quantity', '>', 0), ('product_id', 'in', outs.product_id.ids)],
                                                     ['product_id', 'location_id'], ['quantity:sum'])
@@ -388,17 +415,22 @@ class StockForecasted(models.AbstractModel):
                     continue
 
                 # Reconcile with the ins.
-                if not float_is_zero(demand_out, precision_rounding=product_rounding):
-                    demand_out = _reconcile_out_with_ins(lines, out, ins_per_product[product.id], demand_out, product_rounding, only_matching_move_dest=True, read=read)
+                demand_out = _reconcile_out_with_ins(lines, out, dest_ids_to_in_ids[out.id], demand_out, product_rounding, in_id_to_in_data, ins_per_product, dest_ids_to_in_ids, read=read)
+
                 if not float_is_zero(demand_out, precision_rounding=product_rounding):
                     unreconciled_outs.append((demand_out, out))
 
             # Another pass, in case there are some ins linked to a dest move but that still have some quantity available
             for (demand, out) in unreconciled_outs:
-                demand = _reconcile_out_with_ins(lines, out, ins_per_product[product.id], demand, product_rounding, only_matching_move_dest=False, read=read)
+                demand = _reconcile_out_with_ins(lines, out, ins_per_product[product.id], demand, product_rounding, in_id_to_in_data, ins_per_product, dest_ids_to_in_ids, read=read)
                 if not float_is_zero(demand, precision_rounding=product_rounding):
                     # Not reconciled
                     lines.append(self._prepare_report_line(demand, move_out=out, replenishment_filled=False, read=read))
+
+            # No `move_out` would be assigned further down and would be ignored later on, so skip it.
+            if self.env.context.get('forecast_availability_move_ids') is not None:
+                continue
+
             # Stock in transit
             if not float_is_zero(transit_stock, precision_rounding=product_rounding):
                 lines.append(self._prepare_report_line(transit_stock, product=product, in_transit=True, read=read))
@@ -407,10 +439,13 @@ class StockForecasted(models.AbstractModel):
             if not float_is_zero(free_stock, precision_rounding=product_rounding):
                 lines.append(self._prepare_report_line(free_stock, product=product, read=read))
             # In moves not used.
-            for in_ in ins_per_product[product.id]:
-                if float_is_zero(in_['qty'], precision_rounding=product_rounding):
+            for in_id in ins_per_product[product.id]:
+                in_data = in_id_to_in_data[in_id]
+                if float_is_zero(in_data['qty'], precision_rounding=product_rounding):
                     continue
-                lines.append(self._prepare_report_line(in_['qty'], move_in=in_['move'], read=read))
+                lines.append(self._prepare_report_line(in_data['qty'], move_in=in_data['move'], read=read))
+        if self.env.context.get('forecast_availability_move_ids') is not None:
+            lines = [line for line in lines if line]
         return lines
 
     @api.model

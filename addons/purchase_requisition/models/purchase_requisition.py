@@ -175,7 +175,7 @@ class PurchaseRequisitionLine(models.Model):
     product_qty = fields.Float(string='Quantity', digits='Product Unit of Measure')
     product_description_variants = fields.Char('Description')
     price_unit = fields.Float(
-        string='Unit Price', digits='Product Price', default=0.0,
+        string='Unit Price', min_display_digits='Product Price', default=0.0,
         compute="_compute_price_unit", readonly=False, store=True)
     qty_ordered = fields.Float(compute='_compute_ordered_qty', string='Ordered')
     requisition_id = fields.Many2one('purchase.requisition', required=True, string='Purchase Agreement', ondelete='cascade')
@@ -212,7 +212,10 @@ class PurchaseRequisitionLine(models.Model):
             seller = line.product_id._select_seller(
                 partner_id=line.requisition_id.vendor_id, quantity=line.product_qty,
                 date=line.requisition_id.date_start, uom_id=line.product_uom_id)
-            line.price_unit = seller.price if seller else line.product_id.standard_price
+            if seller:
+                line.price_unit = seller.product_uom._compute_price(seller.price, line.product_uom_id)
+            else:
+                line.price_unit = line.product_id.standard_price
 
     @api.model_create_multi
     def create(self, vals_list):

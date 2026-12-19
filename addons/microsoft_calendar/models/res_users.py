@@ -7,7 +7,7 @@ from odoo.addons.microsoft_calendar.models.microsoft_sync import microsoft_calen
 from datetime import timedelta
 
 from odoo import api, fields, models, _, Command
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.loglevels import exception_to_unicode
 from odoo.addons.microsoft_account.models import microsoft_service
 from odoo.addons.microsoft_calendar.utils.microsoft_calendar import InvalidSyncToken
@@ -41,11 +41,14 @@ class User(models.Model):
     def _refresh_microsoft_calendar_token(self, service='calendar'):
         self.ensure_one()
         try:
-            access_token, ttl = self.env['microsoft.service']._refresh_microsoft_token('calendar', self.sudo().microsoft_calendar_rtoken)
-            self.sudo().write({
+            access_token, ttl, new_rtoken = self.env['microsoft.service']._refresh_microsoft_token_with_refresh('calendar', self.sudo().microsoft_calendar_rtoken)
+            vals = {
                 'microsoft_calendar_token': access_token,
                 'microsoft_calendar_token_validity': fields.Datetime.now() + timedelta(seconds=ttl),
-            })
+            }
+            if new_rtoken:
+                vals['microsoft_calendar_rtoken'] = new_rtoken
+            self.sudo().write(vals)
         except requests.HTTPError as error:
             if error.response.status_code in (400, 401):  # invalid grant or invalid client
                 # Delete refresh token and make sure it's commited
@@ -79,7 +82,6 @@ class User(models.Model):
 
     def _sync_microsoft_calendar(self):
         self.ensure_one()
-        self.sudo().microsoft_last_sync_date = fields.datetime.now()
         if self._get_microsoft_sync_status() != "sync_active":
             return False
 
@@ -127,20 +129,32 @@ class User(models.Model):
 
     def stop_microsoft_synchronization(self):
         self.ensure_one()
+        # Per-user setting
+        if self != self.env.user:
+            self.check_access('write')
         self.sudo().microsoft_synchronization_stopped = True
         self.sudo().microsoft_last_sync_date = None
 
     def restart_microsoft_synchronization(self):
         self.ensure_one()
+        # Per-user setting
+        if self != self.env.user:
+            self.check_access('write')
         self.sudo().microsoft_last_sync_date = fields.datetime.now()
         self.sudo().microsoft_synchronization_stopped = False
         self.env['calendar.recurrence']._restart_microsoft_sync()
         self.env['calendar.event']._restart_microsoft_sync()
 
     def unpause_microsoft_synchronization(self):
+        # Database-wide setting
+        if not self.env.is_system():
+            raise AccessError(_("Only administrators can pause or resume the synchronization."))
         self.env['ir.config_parameter'].sudo().set_param("microsoft_calendar_sync_paused", False)
 
     def pause_microsoft_synchronization(self):
+        # Database-wide setting
+        if not self.env.is_system():
+            raise AccessError(_("Only administrators can pause or resume the synchronization."))
         self.env['ir.config_parameter'].sudo().set_param("microsoft_calendar_sync_paused", True)
 
     @api.model

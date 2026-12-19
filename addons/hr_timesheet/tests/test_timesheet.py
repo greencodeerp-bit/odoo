@@ -28,13 +28,11 @@ class TestCommonTimesheet(TransactionCase):
             'phone': '42',
         })
 
-        cls.analytic_plan = cls.env['account.analytic.plan'].create({
-            'name': 'Timesheet Plan Test',
-        })
+        project_plan, _other_plans = cls.env['account.analytic.plan']._get_all_plans()
         cls.analytic_account = cls.env['account.analytic.account'].create({
             'name': 'Analytic Account for Test Customer',
             'partner_id': cls.partner.id,
-            'plan_id': cls.analytic_plan.id,
+            'plan_id': project_plan.id,
             'code': 'TEST'
         })
 
@@ -115,10 +113,17 @@ class TestCommonTimesheet(TransactionCase):
 
 class TestTimesheet(TestCommonTimesheet):
 
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.analytic_plan, cls.other_analytic_plan = cls.env['account.analytic.plan'].create([
+            {'name': 'Timesheet Plan Test'},
+            {'name': 'Analytic Plan'},
+        ])
+        cls.analytic_account.plan_id = cls.analytic_plan
+
     def setUp(self):
         super(TestTimesheet, self).setUp()
-        # Make sure to clean the plan fields
-        self.env.registry.setup_models(self.env.cr)
 
         # Crappy hack to disable the rule from timesheet grid, if it exists
         # The registry doesn't contain the field timesheet_manager_id.
@@ -309,6 +314,16 @@ class TestTimesheet(TestCommonTimesheet):
                 'project_id': False
             })
 
+    def test_favorite_project_id(self):
+        """ Test that user without previous timesheets and without
+        access to the internal project has no favorite project. """
+
+        # make internal project accessible to invited internal users only
+        self.env.company.internal_project_id.privacy_visibility = 'followers'
+
+        favorite_project = self.env['account.analytic.line'].with_user(self.user_employee)._get_favorite_project_id()
+        self.assertFalse(favorite_project, "A user without timesheet and without access to the internal project should have no favorite project.")
+
     def test_recompute_amount_for_multiple_timesheets(self):
         """ Check that amount is recomputed correctly when setting unit_amount for multiple timesheets at once. """
         Timesheet = self.env['account.analytic.line']
@@ -424,12 +439,10 @@ class TestTimesheet(TestCommonTimesheet):
         company_2 = self.env['res.company'].create({'name': 'Company 2'})
         company_3 = self.env['res.company'].create({'name': 'Company 3'})
 
-        analytic_plan = self.env['account.analytic.plan'].create({
-            'name': 'Plan Test',
-        })
+        project_plan, _other_plans = self.env['account.analytic.plan']._get_all_plans()
         analytic_account = self.env['account.analytic.account'].create({
             'name': 'Aa Aa',
-            'plan_id': analytic_plan.id,
+            'plan_id': project_plan.id,
             'company_id': company_3.id,
         })
         project = self.env['project.project'].create({
@@ -748,16 +761,13 @@ class TestTimesheet(TestCommonTimesheet):
             'project_id': self.project_customer.id,
             'employee_id': self.empl_employee.id,
         })
-        analytic_plan = self.env['account.analytic.plan'].create({
-            'name': 'Analytic Plan'
-        })
         analytic_account = self.env['account.analytic.account'].create({
             'name': 'Analytic Account',
             'partner_id': self.partner.id,
-            'plan_id': analytic_plan.id,
+            'plan_id': self.other_analytic_plan.id,
             'code': 'TEST',
         })
-        plan_name = f'{analytic_plan._column_name()}'
+        plan_name = f'{self.other_analytic_plan._column_name()}'
         other_project = self.env['project.project'].create({
             'name': 'Other Project',
             'allow_timesheets': True,
@@ -873,3 +883,78 @@ class TestTimesheet(TestCommonTimesheet):
             f"{another_account.id}": 50,
         }
         self.assertEqual(line.amount, -5)  # the line is split in 2
+
+    def test_log_timesheet_with_user_has_two_employees_from_different_companies(self):
+        company_2 = self.env['res.company'].create({'name': 'Company 2'})
+        self.env['hr.employee'].with_company(company_2).create({
+            'name': 'Employee 2',
+            'user_id': self.user_manager.id,
+        })
+        timesheet = self.env['account.analytic.line'].create({
+            'project_id': self.project.id,
+            'user_id': self.user_manager.id,
+        })
+        self.assertEqual(timesheet.company_id, self.env.company)
+
+    def test_task_reset_on_project_change(self):
+        """ Changing the project_id of a timesheet should reset its task_id
+            if the task doesn't belong to the new project"""
+
+        self.assertTrue(self.timesheet.task_id)
+        self.timesheet.write({'project_id': self.project_customer.id})
+        self.assertFalse(self.timesheet.task_id)
+        self.assertEqual(self.timesheet.project_id, self.project_customer)
+
+    def test_is_project_overtime_filter(self):
+        self.project.allocated_hours = 3.0
+        self.assertEqual(self.project.remaining_hours, 3.0)
+        task_1, task_2 = self.env['project.task'].create([
+            {
+                'name': 'Task 1',
+                'project_id': self.project.id,
+            },
+            {
+                'name': 'Task 2 (done)',
+                'project_id': self.project.id,
+                'state': '1_done',
+            }
+        ])
+        self.env['account.analytic.line'].create([
+            {
+                'name': 'Timesheet Task 1',
+                'unit_amount': 2.0,
+                'project_id': self.project.id,
+                'employee_id': self.empl_employee.id,
+                'task_id': task_1.id,
+            },
+            {
+                'name': 'Timesheet Task 2 (done)',
+                'unit_amount': 2.0,
+                'project_id': self.project.id,
+                'employee_id': self.empl_employee.id,
+                'task_id': task_2.id,
+            },
+        ])
+        self.assertRecordValues(self.project, [{
+            'is_project_overtime': True,
+            'remaining_hours': -1.0
+        }])
+        self.project.flush_model()  # Ensures the `project.allocated_hours` is saved in the database
+        self.assertIn(
+            self.project,
+            self.env['project.project'].search([('is_project_overtime', '=', True)])
+        )
+
+    def test_search_remaining_hours_percentage_task(self):
+        """A task with overtime compared to the allocated. It has a negative hours percentage.
+        If we try to find the task, we must find it."""
+        self.task1.allocated_hours = 10
+        self.env['account.analytic.line'].create({
+            'name': 'Extra hours',
+            'task_id': self.task1.id,
+            'unit_amount': 15,
+            'employee_id': self.empl_employee.id,
+        })
+        self.env.flush_all()
+        tasks = self.env['project.task'].search([('remaining_hours_percentage', '<', 0)])
+        self.assertIn(self.task1, tasks)

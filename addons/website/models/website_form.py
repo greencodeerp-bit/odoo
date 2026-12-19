@@ -1,14 +1,32 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
 from ast import literal_eval
+from collections import defaultdict
+from lxml import html
 
-from odoo import models, fields, api, SUPERUSER_ID
+from odoo import SUPERUSER_ID, api, fields, models
+from odoo.exceptions import ValidationError
 from odoo.http import request
 from odoo.osv import expression
+from odoo.tools.misc import hmac
 
 
 class website_form_config(models.Model):
     _inherit = 'website'
+
+    @api.model
+    def _get_website_form_signature(self, model_name, values):
+        signed_fields = self._get_website_form_signature_fields(model_name)
+        field_values = tuple((name, str(values[name])) for name in sorted(signed_fields) if values.get(name))
+        if not field_values:
+            return None
+        return hmac(self.sudo().env, 'website_form_signature', str((model_name, field_values)))
+
+    @api.model
+    def _get_website_form_signature_fields(self, model_name):
+        if model_name == 'mail.mail':
+            return ('email_to', 'email_cc', 'email_bcc')
+        return ()
 
     def _website_form_last_record(self):
         if request and request.session.form_builder_model_model:
@@ -89,6 +107,8 @@ class website_form_model(models.Model):
                             # Do not fail on malformed forms.
                             continue
                         definition_record = definition_model.browse(int(property_origins[definition_record]))
+                        if not definition_record.exists():
+                            continue
                         properties_definitions = definition_record[definition_record_field]
                         for property_definition in properties_definitions:
                             if ((
@@ -147,6 +167,53 @@ class website_form_model_fields(models.Model):
         self._cr.execute('ALTER TABLE ir_model_fields '
                          ' ALTER COLUMN website_form_blacklisted SET DEFAULT true')
 
+    @api.ondelete(at_uninstall=False)
+    def _check_if_used_in_website_form(self):
+        """Prevent field deletion if used in a website form."""
+        if not self:
+            return
+
+        fields_by_model = defaultdict(list)
+        for field in self:
+            fields_by_model[field.model].append(field.name)
+
+        def _form_domain(field_name):
+            return expression.OR([
+                [(field_name, 'ilike', f'data-model_name="{model}"')]
+                for model in fields_by_model
+            ])
+
+        def _check(source_html, display_name):
+            arch_parsed = html.fromstring(source_html)
+            for model, fnames in fields_by_model.items():
+                for fname in fnames:
+                    xpath = f'//form[@data-model_name="{model}"]//*[@name="{fname}"]'
+                    if arch_parsed.xpath(xpath):
+                        raise ValidationError(self.env._(
+                            "The field '%(field)s' cannot be deleted because it is referenced in a website view.\n"
+                            "Model: %(model)s\n"
+                            "View: %(view)s",
+                            field=fname,
+                            model=model,
+                            view=display_name,
+                        ))
+
+        # Scan `ir.ui.view.arch_db` (always first in `_get_html_fields`) plus
+        # stored HTML columns where a `<form>` can still exist in the database:
+        # - sanitization disabled (`sanitize=False`, e.g. blog.post.content);
+        # - forms allowed (`sanitize_form=False`, e.g. product.template.website_description);
+        # - `sanitize_overridable=True`: users in `base.group_sanitize_override`
+        #   bypass `html_sanitize`, so `<form>` may be stored even when
+        #   `sanitize` and `sanitize_form` are True (e.g. event.sponsor.website_description).
+        # Other HTML fields strip `<form>` on every write and need not be scanned.
+        for model_name, field_name in self.env['website']._get_html_fields():
+            field = self.env[model_name]._fields[field_name]
+            if field.type == 'html' and field.sanitize and field.sanitize_form and not field.sanitize_overridable:
+                continue
+            records = self.env[model_name].sudo().with_context(active_test=False).search(_form_domain(field_name))
+            for record in records:
+                _check(record[field_name], record.display_name)
+
     @api.model
     def formbuilder_whitelist(self, model, fields):
         """
@@ -173,7 +240,7 @@ class website_form_model_fields(models.Model):
         self.env.cr.execute(
             "UPDATE ir_model_fields"
             " SET website_form_blacklisted=false"
-            " WHERE model=%s AND name in %s", (model, tuple(fields)))
+            " WHERE model=%s AND name in %s AND website_form_blacklisted", (model, tuple(fields)))
         return True
 
     website_form_blacklisted = fields.Boolean(

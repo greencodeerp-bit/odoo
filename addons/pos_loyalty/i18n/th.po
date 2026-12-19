@@ -1,29 +1,34 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* pos_loyalty
-# 
+# * pos_loyalty
+#
 # Translators:
 # Wil Odoo, 2024
-# 
+#
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
+# Nusara Boonma <nuboo@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-07 20:36+0000\n"
-"PO-Revision-Date: 2024-09-25 09:41+0000\n"
-"Last-Translator: Wil Odoo, 2024\n"
-"Language-Team: Thai (https://app.transifex.com/odoo/teams/41243/th/)\n"
+"POT-Creation-Date: 2026-03-20 18:37+0000\n"
+"PO-Revision-Date: 2026-12-03 03:37+0000\n"
+"Last-Translator: Nusara Boonma <nuboo@odoo.com>\n"
+"Language-Team: Thai <https://translate.odoo.com/projects/odoo-18/pos_loyalty/"
+"th/>\n"
+"Language: th\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Language: th\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: pos_loyalty
 #: model:ir.model.fields,help:pos_loyalty.field_pos_order_line__reward_identifier_code
 msgid ""
 "\n"
-"        Technical field used to link multiple reward lines from the same reward together.\n"
+"        Technical field used to link multiple reward lines from the same "
+"reward together.\n"
 "    "
 msgstr ""
 "\n"
@@ -50,7 +55,7 @@ msgstr "15% สำหรับการสั่งซื้อของคุ�
 #. odoo-javascript
 #: code:addons/pos_loyalty/static/src/overrides/models/pos_order.js:0
 msgid "A better global discount is already applied."
-msgstr "มีการใช้ส่วนลดสากลที่ดีกว่าอยู่แล้ว"
+msgstr "มีการใช้ส่วนลดรวมที่ดีกว่าอยู่แล้ว"
 
 #. module: pos_loyalty
 #. odoo-javascript
@@ -70,8 +75,8 @@ msgid ""
 "A technical field used as an alternative to the promo code. This is "
 "automatically generated when the promo code is changed."
 msgstr ""
-"ข้อมูลทางเทคนิคที่ใช้เป็นทางเลือกแทนรหัสโปรโมชัน "
-"สิ่งนี้จะถูกสร้างขึ้นโดยอัตโนมัติเมื่อรหัสโปรโมชั่นมีการเปลี่ยนแปลง"
+"ข้อมูลทางเทคนิคที่ใช้เป็นทางเลือกแทนรหัสโปรโมชัน สิ่งนี้จะถูกสร้างขึ้นโดยอัตโนมัติเมื่อรหัสโปรโมชั่นมีกา"
+"รเปลี่ยนแปลง"
 
 #. module: pos_loyalty
 #: model:ir.model.fields,field_description:pos_loyalty.field_res_partner__loyalty_card_count
@@ -286,6 +291,11 @@ msgid "Is Reward Line"
 msgstr "เป็นรายการรางวัล"
 
 #. module: pos_loyalty
+#: model:ir.model,name:pos_loyalty.model_account_move_line
+msgid "Journal Item"
+msgstr "รายการสมุดรายวัน"
+
+#. module: pos_loyalty
 #: model:ir.model,name:pos_loyalty.model_loyalty_mail
 msgid "Loyalty Communication"
 msgstr "การสื่อสารกับสมาชิก"
@@ -439,8 +449,7 @@ msgid ""
 "Refunding a top up or reward product for an eWallet or gift card program is "
 "not allowed."
 msgstr ""
-"ไม่อนุญาตให้คืนเงินโดยการเติมเงินหรือสินค้ารางวัลสำหรับ eWallet "
-"หรือโปรแกรมบัตรของขวัญ"
+"ไม่อนุญาตให้คืนเงินโดยการเติมเงินหรือสินค้ารางวัลสำหรับ eWallet หรือโปรแกรมบัตรของขวัญ"
 
 #. module: pos_loyalty
 #. odoo-javascript
@@ -495,8 +504,7 @@ msgid ""
 "Some coupons are invalid. The applied coupons have been updated. Please "
 "check the order."
 msgstr ""
-"คูปองบางรายการไม่ถูกต้อง คูปองที่ใช้ได้รับการอัปเดตแล้ว "
-"กรุณาตรวจสอบคำสั่งซื้อ"
+"คูปองบางรายการไม่ถูกต้อง คูปองที่ใช้ได้รับการอัปเดตแล้ว กรุณาตรวจสอบคำสั่งซื้อ"
 
 #. module: pos_loyalty
 #. odoo-javascript
@@ -548,7 +556,8 @@ msgstr "คูปองที่ใช้ในการรับรางวั
 #. odoo-python
 #: code:addons/pos_loyalty/models/pos_order.py:0
 msgid ""
-"The following codes already exist in the database, perhaps they were already sold?\n"
+"The following codes already exist in the database, perhaps they were already "
+"sold?\n"
 "%s"
 msgstr ""
 "รหัสต่อไปนี้มีอยู่แล้วในฐานข้อมูล ในบางกรณี อาจมีการขายไปแล้ว?\n"
@@ -560,8 +569,7 @@ msgid ""
 "The report action to be executed when creating a coupon/gift card/loyalty "
 "card in the PoS."
 msgstr ""
-"การดำเนินการรายงานที่จะดำเนินการเมื่อสร้างคูปอง/บัตรของขวัญ/บัตรสะสมคะแนนใน "
-"PoS"
+"การดำเนินการรายงานที่จะดำเนินการเมื่อสร้างคูปอง/บัตรของขวัญ/บัตรสะสมคะแนนใน PoS"
 
 #. module: pos_loyalty
 #. odoo-javascript
@@ -570,8 +578,7 @@ msgid ""
 "The reward \"%s\" contain an error in its domain, your domain must be "
 "compatible with the PoS client"
 msgstr ""
-"รางวัล \"%s\" มีข้อผิดพลาดในโดเมน โดเมนของคุณจะต้องเข้ากันได้กับ PoS "
-"ของลูกค้า"
+"รางวัล \"%s\" มีข้อผิดพลาดในโดเมน โดเมนของคุณจะต้องเข้ากันได้กับ PoS ของลูกค้า"
 
 #. module: pos_loyalty
 #: model:ir.model.fields,help:pos_loyalty.field_pos_order_line__reward_id
@@ -609,8 +616,7 @@ msgid ""
 "There is no email template on the gift card program and your pos is set to "
 "print them."
 msgstr ""
-"ไม่มีเทมเพลตอีเมลในโปรแกรมบัตรของขวัญ และ POS "
-"ของคุณได้รับการตั้งค่าให้พิมพ์ออกมา"
+"ไม่มีเทมเพลตอีเมลในโปรแกรมบัตรของขวัญ และ POS ของคุณได้รับการตั้งค่าให้พิมพ์ออกมา"
 
 #. module: pos_loyalty
 #. odoo-python
@@ -619,8 +625,7 @@ msgid ""
 "There is no print report on the gift card program and your pos is set to "
 "print them."
 msgstr ""
-"ไม่มีรายงานที่ถูกพิมพ์ในโปรแกรมบัตรของขวัญ และ POS "
-"ของคุณได้รับการตั้งค่าให้พิมพ์ออกมา"
+"ไม่มีรายงานที่ถูกพิมพ์ในโปรแกรมบัตรของขวัญ และ POS ของคุณได้รับการตั้งค่าให้พิมพ์ออกมา"
 
 #. module: pos_loyalty
 #: model:ir.model.fields,help:pos_loyalty.field_loyalty_rule__valid_product_ids
@@ -683,8 +688,7 @@ msgstr ""
 msgid ""
 "To continue, make the following reward products available in Point of Sale."
 msgstr ""
-"หากต้องการดำเนินการต่อ "
-"โปรดทำให้รางวัลสินค้าต่อไปนี้พร้อมใช้งานในการขายหน้าร้าน"
+"หากต้องการดำเนินการต่อ โปรดทำให้รางวัลสินค้าต่อไปนี้พร้อมใช้งานในการขายหน้าร้าน"
 
 #. module: pos_loyalty
 #: model:ir.model.fields,field_description:pos_loyalty.field_barcode_rule__type

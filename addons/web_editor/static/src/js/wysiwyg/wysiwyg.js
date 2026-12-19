@@ -405,10 +405,19 @@ export class Wysiwyg extends Component {
         }
 
         const getYoutubeVideoElement = async (url) => {
-            const { embed_url: src } = await this._serviceRpc(
-                '/web_editor/video_url/data',
-                { video_url: url },
-            );
+            const parsedUrl = new URL(url);
+            const urlParams = parsedUrl.searchParams;
+            const autoplay = urlParams.get("autoplay") === "1";
+            const loop = urlParams.get("loop") === "1";
+            const hide_controls = urlParams.get("controls") === "0";
+            const hide_fullscreen = urlParams.get("fs") === "0";
+            const { embed_url: src } = await this._serviceRpc("/web_editor/video_url/data", {
+                video_url: url,
+                autoplay,
+                loop,
+                hide_controls,
+                hide_fullscreen,
+            });
             const [savedVideo] = VideoSelector.createElements([{src}]);
             savedVideo.classList.add(...VideoSelector.mediaSpecificClasses);
             return savedVideo;
@@ -687,11 +696,10 @@ export class Wysiwyg extends Component {
 
             if ($target.is(this.customizableLinksSelector)
                     && $target.is('a')
-                    && $target[0].isContentEditable
+                    && ($target[0].isContentEditable || ($target.attr("data-mimetype") && !$target[0].dataset.mimetype.startsWith("image")))
                     && !$target.attr('data-oe-model')
                     && !$target.find('> [data-oe-model]').length
-                    && !$target[0].closest('.o_extra_menu_items')
-                    && $target[0].isContentEditable) {
+                    && !$target[0].closest('.o_extra_menu_items')) {
                 if (ev.ctrlKey || ev.metaKey) {
                     window.open($target[0].href, '_blank');
                 }
@@ -1347,6 +1355,10 @@ export class Wysiwyg extends Component {
                         node.classList.remove(...this.odooEditor.options.renderingClasses);
                     }
                     const html = $(fieldNodeClone).html();
+                    // Prevent recording unnecessary mutations (especially in the header,
+                    // where multiple observers are used to synchronize desktop and mobile views)
+                    // while clearing the uncommitted draft.
+                    this.odooEditor.observerUnactive("undo_redo_header");
                     this.odooEditor.withoutRollback(() => {
                         for (const node of $nodes) {
                             if (node.classList.contains('o_translation_without_style')) {
@@ -1364,6 +1376,7 @@ export class Wysiwyg extends Component {
                             }
                         }
                     });
+                    this.odooEditor.observerActive("undo_redo_header");
                     this._observeOdooFieldChanges();
                 });
                 observer.observe(field, observerOptions);
@@ -1740,6 +1753,7 @@ export class Wysiwyg extends Component {
             ...this.options.mediaModalParams,
             ...params,
             noVideos: !this.options.allowCommandVideo || params.noVideos,
+            validateUrl: this.options.validateUrl,
         });
     }
     // todo: test me
@@ -1827,7 +1841,13 @@ export class Wysiwyg extends Component {
                     this.mutex.exec(() => {
                         // TODO In master use a trigger parameter
                         const event = $.Event("image_changed", {_complete: resolve});
-                        $element.trigger(event);
+                        const events = $._data($element[0], "events");
+                        const hasListener = events && events["image_changed"];
+                        if (hasListener && hasListener.length) {
+                            $element.trigger(event);
+                        } else {
+                            resolve();
+                        }
                     });
                 });
             }
@@ -1998,6 +2018,9 @@ export class Wysiwyg extends Component {
         if (!options.snippets) {
             $toolbar.find('#justify, #media-insert').remove();
         }
+        if (!user.isInternalUser) {
+            $toolbar.find('#chatgpt').remove();
+        }
         $toolbar.find('#image-fullscreen').click(() => {
             if (!this.lastMediaClicked?.src) {
                 return;
@@ -2162,7 +2185,9 @@ export class Wysiwyg extends Component {
         return backgroundGradient || $(targetElement).css(colorType === "text" ? 'color' : 'backgroundColor');
     }
     onColorpaletteDropdownHide(ev) {
-        return !(ev.clickEvent && ev.clickEvent.__isColorpickerClick);
+        const shouldHide = !(ev.clickEvent && this._isColorpickerClick);
+        delete this._isColorpickerClick;
+        return shouldHide;
     }
     onColorpaletteDropdownShow(colorType) {
         const selectedColor = this._getSelectedColor($, colorType);
@@ -2373,23 +2398,28 @@ export class Wysiwyg extends Component {
         // Unselect all media.
         this.$editable.find('.o_we_selected_image').removeClass('o_we_selected_image');
         if (isInMedia) {
-            this.odooEditor.automaticStepSkipStack();
-            // Select the media in the DOM.
-            const selection = this.odooEditor.document.getSelection();
-            const range = this.odooEditor.document.createRange();
-            range.selectNode(this.lastMediaClicked);
-            selection.removeAllRanges();
-            selection.addRange(range);
-            // Toggle the 'active' class on the active image tool buttons.
-            for (const button of this.toolbarEl.querySelectorAll('#image-shape div, #fa-spin')) {
-                button.classList.toggle('active', $(e.target).hasClass(button.id));
+            // Hide the toolbar if the media has a data-mimetype (e.g. attachment).
+            if ($target.attr("data-mimetype") && !$target[0].dataset.mimetype.startsWith("image")) {
+                this.odooEditor.toolbarHide();
+            } else {
+                this.odooEditor.automaticStepSkipStack();
+                // Select the media in the DOM.
+                const selection = this.odooEditor.document.getSelection();
+                const range = this.odooEditor.document.createRange();
+                range.selectNode(this.lastMediaClicked);
+                selection.removeAllRanges();
+                selection.addRange(range);
+                // Toggle the 'active' class on the active image tool buttons.
+                for (const button of this.toolbarEl.querySelectorAll('#image-shape div, #fa-spin')) {
+                    button.classList.toggle('active', $(e.target).hasClass(button.id));
+                }
+                for (const button of this.toolbarEl.querySelectorAll('#image-width div')) {
+                    button.classList.toggle('active', e.target.style.width === button.id);
+                }
+                this.toolbarEl.querySelector('#image-transform').classList.toggle('active', e.target.matches('[style*="transform"]'));
+                this._updateMediaJustifyButton();
+                this._updateFaResizeButtons();
             }
-            for (const button of this.toolbarEl.querySelectorAll('#image-width div')) {
-                button.classList.toggle('active', e.target.style.width === button.id);
-            }
-            this.toolbarEl.querySelector('#image-transform').classList.toggle('active', e.target.matches('[style*="transform"]'));
-            this._updateMediaJustifyButton();
-            this._updateFaResizeButtons();
         }
         if (isInMedia && !this.options.onDblClickEditableMedia) {
             // Handle the media/link's tooltip.
@@ -2621,7 +2651,9 @@ export class Wysiwyg extends Component {
                     }
                 },
             },
-            {
+        ];
+        if (user.isInternalUser) {
+            commands.push({
                 category: _t('AI Tools'),
                 name: _t('ChatGPT'),
                 description: _t('Generate or transform content with AI.'),
@@ -2629,8 +2661,8 @@ export class Wysiwyg extends Component {
                 priority: 1,
                 isDisabled: () => !this.odooEditor.isSelectionInBlockRoot(),
                 callback: async () => this.openChatGPTDialog(),
-            },
-        ];
+            });
+        }
         if (!editorOptions.inlineStyle) {
             commands.push(
                 {
@@ -2825,8 +2857,25 @@ export class Wysiwyg extends Component {
         const $delay_translation = $('.o_delay_translation');
         $delay_translation.removeClass('o_delay_translation');
 
-        $('.o_editable')
-            .removeClass('o_editable o_is_inline_editable o_editable_date_field_linked o_editable_date_field_format_changed');
+        const editorClassesToStrip = [
+            'o_editable',
+            'o_is_inline_editable',
+            'o_editable_date_field_linked',
+            'o_editable_date_field_format_changed',
+        ];
+
+        const strippedEditorClasses = [];
+        for (const nodeEl of $('.o_editable').toArray()) {
+            const removedClasses = editorClassesToStrip.filter(className => nodeEl.classList.contains(className));
+            nodeEl.classList.remove(...removedClasses);
+            strippedEditorClasses.push([nodeEl, removedClasses]);
+        }
+
+        const restoreEditorClasses = () => {
+            strippedEditorClasses.forEach(([nodeEl, removedClasses]) => {
+                nodeEl.classList.add(...removedClasses);
+            });
+        };
 
         const saveElementFuncName = this.options.enableTranslation
             ? '_saveTranslationElement'
@@ -2894,9 +2943,16 @@ export class Wysiwyg extends Component {
                 });
             });
         });
-        return Promise.all(proms).then(function () {
-            window.onbeforeunload = null;
-        });
+        return Promise.allSettled(proms)
+            .then( function (results) {
+                const rejectedResult = results.find((result) => result.status === "rejected");
+                if (rejectedResult) {
+                    restoreEditorClasses();
+                    throw rejectedResult.reason || new Error("One or more saves have been rejected");
+                } else {
+                    window.onbeforeunload = null;
+                }
+            })
     }
     // TODO unused => remove or reuse as it should be
     _attachTooltips() {
@@ -3005,7 +3061,10 @@ export class Wysiwyg extends Component {
             if (
                 isVisible &&
                 (
-                    (this.options.autohideToolbar && !this.odooEditor.document.getSelection().isCollapsed) ||
+                    (this.options.autohideToolbar &&
+                        !this.odooEditor.document.getSelection().isCollapsed &&
+                        !(this.linkPopover.$target.attr("data-mimetype") &&
+                            this.linkPopover.$target[0].dataset.mimetype.startsWith("image"))) ||
                     !selectionInLink
                 )
             ) {
@@ -3035,6 +3094,9 @@ export class Wysiwyg extends Component {
                 this._pendingBlur = false;
             }
             this._shouldDelayBlur = false;
+        }
+        if (e.target.closest(".o_colorpicker_widget")) {
+            this._isColorpickerClick = true;
         }
     }
     _onBlur() {
@@ -3716,17 +3778,24 @@ export class Wysiwyg extends Component {
         // Modifying an image always creates a copy of the original, even if
         // it was modified previously, as the other modified image may be used
         // elsewhere if the snippet was duplicated or was saved as a custom one.
-        newAttachmentSrc = await this._serviceRpc(
-            `/web_editor/modify_image/${encodeURIComponent(el.dataset.originalId)}`,
-            {
-                res_model: resModel,
-                res_id: parseInt(resId),
-                data: (isBackground ? el.dataset.bgSrc : el.getAttribute('src')).split(',')[1],
-                alt_data: altData,
-                mimetype: (isBackground ? el.dataset.mimetype : el.getAttribute('src').split(":")[1].split(";")[0]),
-                name: (el.dataset.fileName ? el.dataset.fileName : null),
-            },
-        );
+        let attachmentNotFound = false;
+        try {
+            newAttachmentSrc = await this._serviceRpc(
+                `/web_editor/modify_image/${encodeURIComponent(el.dataset.originalId)}`,
+                {
+                    res_model: resModel,
+                    res_id: parseInt(resId),
+                    data: (isBackground ? el.dataset.bgSrc : el.getAttribute('src')).split(',')[1],
+                    alt_data: altData,
+                    mimetype: (isBackground ? el.dataset.mimetype : el.getAttribute('src').split(":")[1].split(";")[0]),
+                    name: (el.dataset.fileName ? el.dataset.fileName : null),
+                },
+            );
+        } catch {
+            // On RPC failure, set a placeholder image source with a flag.
+            newAttachmentSrc = "/html_editor/static/src/img/placeholder_thumbnail.png";
+            attachmentNotFound = true;
+        }
         el.classList.remove('o_modified_image_to_save');
         if (isBackground) {
             const parts = weUtils.backgroundImageCssToParts($(el).css('background-image'));
@@ -3735,9 +3804,16 @@ export class Wysiwyg extends Component {
             $(el).css('background-image', combined);
             delete el.dataset.bgSrc;
         } else {
-            el.setAttribute('src', newAttachmentSrc);
+            let targetEl = el;
+            if (attachmentNotFound) {
+                // Reset image to a clean state if a placeholder is returned.
+                targetEl = document.createElement("img");
+                el.insertAdjacentElement("afterend", targetEl);
+                el.remove();
+            }
+            targetEl.src = newAttachmentSrc;
             // Also update carousel thumbnail.
-            weUtils.forwardToThumbnail(el);
+            weUtils.forwardToThumbnail(targetEl);
         }
     }
 

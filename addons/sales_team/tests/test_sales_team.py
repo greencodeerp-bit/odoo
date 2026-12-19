@@ -3,6 +3,7 @@
 
 from odoo import exceptions
 from odoo.tests import tagged, users
+from odoo.addons.mail.tests.common import mail_new_test_user
 
 from odoo.addons.sales_team.tests.common import SalesTeamCommon, TestSalesCommon, TestSalesMC
 
@@ -58,6 +59,26 @@ class TestDefaultTeam(TestSalesCommon):
             'user_id': cls.user_sales_manager.id,
             'sequence': 3,
         })
+
+    def test_default_team_active_check(self):
+        """
+        _get_default_team_id should not return an archived team,
+        even when `archive_test` is False.
+        """
+        user = self.env.user
+        company_id = user.company_id.id
+        archived_team = self.env['crm.team'].create({
+            'name': "Archived Team",
+            'company_id': company_id,
+            'sequence': -1,
+            'user_id': user.id,
+            'member_ids': [4, user.id],
+            'active': False,
+            })
+
+        crm_team = self.env['crm.team']
+        result = crm_team.with_context(active_test=False)._get_default_team_id(user_id=user.id)
+        self.assertNotEqual(result, archived_team)
 
     def test_default_team_fallback(self):
         """ Test fallbacks when computing default team without any memberships:
@@ -148,6 +169,7 @@ class TestDefaultTeam(TestSalesCommon):
                 'SalesTeam: default taken into account when no member / responsible'
             )
 
+
 class TestMultiCompany(TestSalesMC):
     """Tests to check multi company management with sales team and their
     members. """
@@ -164,7 +186,7 @@ class TestMultiCompany(TestSalesMC):
         team_c2.write({'member_ids': [(4, self.env.user.id)]})
         self.assertEqual(team_c2.member_ids, self.env.user)
 
-        # cannot add someone from another company
+        # cannot add someone from another company (when user allowed only in c1 and team is in c2)
         with self.assertRaises(exceptions.UserError):
             team_c2.write({'member_ids': [(4, self.user_sales_salesman.id)]})
 
@@ -174,9 +196,24 @@ class TestMultiCompany(TestSalesMC):
         team_c2.write({'member_ids': [(4, self.user_sales_salesman.id)]})
         self.assertEqual(team_c2.member_ids, self.user_sales_salesman)
 
-        # cannot change company as it breaks memberships mc check
+        # cannot change team company if its users aren't allowed in the new company
         with self.assertRaises(exceptions.UserError):
             team_c2.write({'company_id': self.company_2.id})
+
+        # a user allowed in multiple companies can be added to a team of any of these companies
+        team_c2.write({'member_ids': [(5, 0)]})
+        team_c2.write({'company_id': self.company_2.id})
+        c1, c2 = self.company_main, self.company_2
+        with self.with_user('admin'):  # user_sales_manager can't create user
+            user_c1_c2 = mail_new_test_user(
+                self.env,
+                login=f"Test_user_default_to_c{c1.id}_allowed_c{'c'.join(map(str, [c1.id, c2.id]))}",
+                company_id=c1.id,
+                company_ids=[(4, company.id) for company in c1 + c2]
+            )
+        user_c1_c2 = user_c1_c2.with_env(self.env)
+        team_c2.write({'member_ids': [(4, user_c1_c2.id)]})
+        self.assertIn(user_c1_c2, team_c2.member_ids)
 
     @users('user_sales_manager')
     def test_team_memberships(self):

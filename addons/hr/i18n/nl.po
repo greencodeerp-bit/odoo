@@ -6,21 +6,23 @@
 # Wil Odoo, 2025
 # Manon Rondou, 2025
 # Erwin van der Ploeg <erwin@odooexperts.nl>, 2025
-# "Manon Rondou (ronm)" <ronm@odoo.com>, 2025.
+# "Manon Rondou (ronm)" <ronm@odoo.com>, 2025, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
+# Bren Driesen <brdri@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-19 20:36+0000\n"
-"PO-Revision-Date: 2025-08-19 22:20+0000\n"
-"Last-Translator: \"Manon Rondou (ronm)\" <ronm@odoo.com>\n"
+"POT-Creation-Date: 2026-10-24 17:37+0000\n"
+"PO-Revision-Date: 2026-12-18 15:33+0000\n"
+"Last-Translator: Bren Driesen <brdri@odoo.com>\n"
 "Language-Team: Dutch <https://translate.odoo.com/projects/odoo-18/hr/nl/>\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_res_company__hr_presence_control_email_amount
@@ -59,7 +61,7 @@ msgstr "1 sollicitatiegesprek op locatie"
 #: model_terms:hr.job,job_details:hr.job_marketing
 #: model_terms:hr.job,job_details:hr.job_trainee
 msgid "1 Phone Call"
-msgstr "1 telefoontje"
+msgstr "1 telefoongesprek"
 
 #. module: hr
 #: model_terms:hr.job,website_description:hr.job_ceo
@@ -70,7 +72,7 @@ msgstr "1 telefoontje"
 #: model_terms:hr.job,website_description:hr.job_marketing
 #: model_terms:hr.job,website_description:hr.job_trainee
 msgid "12 days / year, including <br>6 of your choice."
-msgstr "12 dagen per jaar, waarvan <br>6 naar keuze."
+msgstr "12 dagen / jaar, waarvan <br>6 naar keuze."
 
 #. module: hr
 #: model_terms:hr.job,job_details:hr.job_ceo
@@ -81,7 +83,7 @@ msgstr "12 dagen per jaar, waarvan <br>6 naar keuze."
 #: model_terms:hr.job,job_details:hr.job_marketing
 #: model_terms:hr.job,job_details:hr.job_trainee
 msgid "2 open days"
-msgstr "2 open dagen"
+msgstr "2 dagen"
 
 #. module: hr
 #: model_terms:hr.job,job_details:hr.job_ceo
@@ -106,8 +108,12 @@ msgstr ""
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.hr_department_view_kanban
-msgid "<i class=\"fa fa-building-o\" role=\"img\" aria-label=\"Company\" title=\"Company\"/>"
-msgstr "<i class=\"fa fa-building-o\" role=\"img\" aria-label=\"Bedrijf\" title=\"Bedrijf\"/>"
+msgid ""
+"<i class=\"fa fa-building-o\" role=\"img\" aria-label=\"Company\" "
+"title=\"Company\"/>"
+msgstr ""
+"<i class=\"fa fa-building-o\" role=\"img\" aria-label=\"Bedrijf\" "
+"title=\"Bedrijf\"/>"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.hr_employee_public_view_kanban
@@ -154,15 +160,16 @@ msgstr ""
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.hr_departure_wizard_view_form
 msgid ""
-"<span class=\"o_form_label o_hr_form_label cursor-default\">Detailed "
-"Reason</span>"
+"<span class=\"o_form_label o_hr_form_label cursor-default\">Detailed Reason</"
+"span>"
 msgstr ""
 "<span class=\"o_form_label o_hr_form_label cursor-default\">Gedetailleerde "
 "reden</span>"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.hr_departure_wizard_view_form
-msgid "<span class=\"o_form_label o_hr_form_label cursor-default\">HR Info</span>"
+msgid ""
+"<span class=\"o_form_label o_hr_form_label cursor-default\">HR Info</span>"
 msgstr ""
 "<span class=\"o_form_label o_hr_form_label cursor-default\">HR-info</span>"
 
@@ -250,7 +257,7 @@ msgstr "<span>nieuwe werknemers</span>"
 #: model_terms:hr.job,website_description:hr.job_marketing
 #: model_terms:hr.job,website_description:hr.job_trainee
 msgid "A full-time position <br>Attractive salary package."
-msgstr "Een fulltime functie, <br>Aantrekkelijk salarispakket."
+msgstr "Een fulltime functie <br>Aantrekkelijk salarispakket."
 
 #. module: hr
 #: model:ir.model.constraint,message:hr.constraint_hr_employee_user_uniq
@@ -293,9 +300,7 @@ msgstr "Actie gevraagd"
 #: model_terms:digest.tip,tip_description:hr.digest_tip_hr_0
 msgid ""
 "Activate Remote Work to let Employees specify where they are working from."
-msgstr ""
-"Activeer Werken op afstand om medewerkers te laten aangeven waarvandaan ze "
-"werken."
+msgstr "Activeer Telewerk om medewerkers te laten aangeven waar ze werken."
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_department__active
@@ -335,7 +340,7 @@ msgstr "Activiteitsfase"
 #: model:ir.model.fields,field_description:hr.field_hr_department__activity_type_icon
 #: model:ir.model.fields,field_description:hr.field_hr_employee__activity_type_icon
 msgid "Activity Type Icon"
-msgstr "Activiteitensoort icoon"
+msgstr "Activiteitstype icoon"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_tree
@@ -353,7 +358,8 @@ msgid ""
 "Activity plans are used to assign a list of activities in just a few clicks\n"
 "                    (e.g. \"Onboarding\", \"Offboarding\", ...)"
 msgstr ""
-"Activiteitenplannen worden gebruikt om een lijst met activiteiten toe te wijzen in slechts een paar klikken\n"
+"Activiteitenplannen worden gebruikt om een lijst met activiteiten toe te "
+"wijzen in slechts een paar klikken\n"
 "                    (bijv. 'Onboarding', 'Offboarding', ...)"
 
 #. module: hr
@@ -452,7 +458,7 @@ msgstr "Sta werknemers toe om hun eigen gegevens bij te werken."
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
 msgid "Application Settings"
-msgstr "Applicatie instellingen"
+msgstr "Applicatie-instellingen"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.hr_departure_wizard_view_form
@@ -462,7 +468,7 @@ msgstr "Toepassen"
 #. module: hr
 #: model:hr.contract.type,name:hr.contract_type_apprenticeship
 msgid "Apprenticeship"
-msgstr "Leerlingschap"
+msgstr "Leerovereenkomst"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.hr_employee_public_view_form
@@ -503,21 +509,33 @@ msgstr "Gearchiveerd"
 #: model_terms:hr.job,website_description:hr.job_marketing
 #: model_terms:hr.job,website_description:hr.job_trainee
 msgid ""
-"As an employee of our company, you will <b>collaborate with each department to create and deploy\n"
-"                                disruptive products.</b> Come work at a growing company that offers great benefits with opportunities to\n"
-"                                moving forward and learn alongside accomplished leaders. We're seeking an experienced and outstanding member of staff.\n"
+"As an employee of our company, you will <b>collaborate with each department "
+"to create and deploy\n"
+"                                disruptive products.</b> Come work at a "
+"growing company that offers great benefits with opportunities to\n"
+"                                moving forward and learn alongside "
+"accomplished leaders. We're seeking an experienced and outstanding member of "
+"staff.\n"
 "                                <br><br>\n"
-"                                This position is both <b>creative and rigorous</b> by nature you need to think outside the box.\n"
-"                                We expect the candidate to be proactive and have a \"get it done\" spirit. To be successful,\n"
+"                                This position is both <b>creative and "
+"rigorous</b> by nature you need to think outside the box.\n"
+"                                We expect the candidate to be proactive and "
+"have a \"get it done\" spirit. To be successful,\n"
 "                                you will have solid solving problem skills."
 msgstr ""
-"Als werknemer van ons bedrijf <b>werk je samen met elke afdeling om ontwrichtende producten te maken\n"
-"                                  en in te zetten.</b> Kom werken bij een groeiend bedrijf dat grote voordelen biedt met kansen om\n"
-"                                  vooruit te gaan en te leren samen met ervaren leiders. We zoeken een ervaren en uitmuntend personeelslid.\n"
+"Als werknemer van ons bedrijf <b>werk je samen met elke afdeling om "
+"ontwrichtende producten te maken\n"
+"                                  en in te zetten.</b> Kom werken bij een "
+"groeiend bedrijf dat grote voordelen biedt met kansen om\n"
+"                                  vooruit te gaan en te leren samen met "
+"ervaren leiders. We zoeken een ervaren en uitmuntend personeelslid.\n"
 "                                  <br><br>\n"
-"                                  Deze positie is zowel <b>creatief als rigoureus</b> van aard; je moet buiten de gebaande paden denken.\n"
-"                                 We verwachten van de sollicitant dat hij proactief is en een \"get it done\" -mentaliteit heeft. Succesvol zijn,\n"
-"                                 je beschikt over solide probleemoplossende vaardigheden."
+"                                  Deze positie is zowel <b>creatief als "
+"rigoureus</b> van aard; je moet buiten de gebaande paden denken.\n"
+"                                 We verwachten van de sollicitant dat hij "
+"proactief is en een \"get it done\" -mentaliteit heeft. Succesvol zijn,\n"
+"                                 je beschikt over solide probleemoplossende "
+"vaardigheden."
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_mail_activity_plan_template__responsible_type
@@ -632,7 +650,7 @@ msgstr "Bachelordiploma of hoger"
 #: model:ir.model.fields,field_description:hr.field_hr_employee__barcode
 #: model:ir.model.fields,field_description:hr.field_res_users__barcode
 msgid "Badge ID"
-msgstr "Badge ID"
+msgstr "Badge-ID"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__bank_account_id
@@ -729,7 +747,7 @@ msgstr "Algemeen directeur"
 #. module: hr
 #: model:hr.job,name:hr.job_cto
 msgid "Chief Technical Officer"
-msgstr "Technische directeur"
+msgstr "Technisch directeur"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_department__child_ids
@@ -1048,25 +1066,35 @@ msgstr ""
 #. module: hr
 #: model_terms:hr.job,description:hr.job_ceo
 msgid ""
-"Demonstration of different Odoo services for each client and convincing the client about functionality of the application.\n"
+"Demonstration of different Odoo services for each client and convincing the "
+"client about functionality of the application.\n"
 "The candidate should have excellent communication skills.\n"
 "Relationship building and influencing skills\n"
 "Expertise in New Client Acquisition (NCAs) and Relationship Management.\n"
 "Gathering market and customer information.\n"
-"Coordinating with the sales and support team for adopting different strategies\n"
-"Reviewing progress and identifying opportunities and new areas for development.\n"
-"Building strong relationships with clients / customers for business growth profitability.\n"
-"Keep regular interaction with key clients for better extraction and expansion."
+"Coordinating with the sales and support team for adopting different "
+"strategies\n"
+"Reviewing progress and identifying opportunities and new areas for "
+"development.\n"
+"Building strong relationships with clients / customers for business growth "
+"profitability.\n"
+"Keep regular interaction with key clients for better extraction and "
+"expansion."
 msgstr ""
-"Demonstratie van de verschillende Odoo-diensten voor elke klant en de klant overtuigen van de functionaliteit van de applicatie. \n"
+"Demonstratie van de verschillende Odoo-diensten voor elke klant en de klant "
+"overtuigen van de functionaliteit van de applicatie. \n"
 "De kandidaat moet uitstekende communicatievaardigheden. \n"
 "Het bouwen van relaties en invloedvaardigheden. \n"
 "Expertise in Acquisitie van nieuwe klanten en relatiebeheer. \n"
 "Verzamelen van informatie over de markt en de klant. \n"
-"Coordinatie met sales en support team voor het goedkeuren van verschillende strategieën.\n"
-"Herzien van vooruitgang en identificeren van verkoopkansen en nieuwe ontwikkelingsmogelijkheden. \n"
-"Opbouwen van sterke relaties met klanten in het kader van de groei van activiteiten en rendabiliteit. \n"
-"Regelmatige interactie met belangrijke klanten behouden voor een betere extractie en expansie."
+"Coordinatie met sales en support team voor het goedkeuren van verschillende "
+"strategieën.\n"
+"Herzien van vooruitgang en identificeren van verkoopkansen en nieuwe "
+"ontwikkelingsmogelijkheden. \n"
+"Opbouwen van sterke relaties met klanten in het kader van de groei van "
+"activiteiten en rendabiliteit. \n"
+"Regelmatige interactie met belangrijke klanten behouden voor een betere "
+"extractie en expansie."
 
 #. module: hr
 #. odoo-javascript
@@ -1189,7 +1217,7 @@ msgstr "Chatkanaal"
 #: model:ir.model.fields,field_description:hr.field_hr_job__display_name
 #: model:ir.model.fields,field_description:hr.field_hr_work_location__display_name
 msgid "Display Name"
-msgstr "Schermnaam"
+msgstr "Weergavenaam"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.res_config_settings_view_form
@@ -1209,7 +1237,7 @@ msgstr "Gescheiden"
 #. module: hr
 #: model:ir.model.fields.selection,name:hr.selection__hr_employee__certificate__doctor
 msgid "Doctor"
-msgstr "Dokter"
+msgstr "Doctor"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__driving_license
@@ -1226,16 +1254,22 @@ msgstr "Rijbewijs"
 #: model_terms:hr.job,website_description:hr.job_trainee
 msgid ""
 "Each employee has a chance to see the impact of his work.\n"
-"                            You can make a real contribution to the success of the company.\n"
+"                            You can make a real contribution to the success "
+"of the company.\n"
 "                            <br>\n"
-"                            Several activities are often organized all over the year, such as weekly\n"
-"                            sports sessions, team building events, monthly drink, and much more."
+"                            Several activities are often organized all over "
+"the year, such as weekly\n"
+"                            sports sessions, team building events, monthly "
+"drink, and much more."
 msgstr ""
 "Elke werknemer heeft de kans om de impact van zijn werk te zien.\n"
-"                            Je kunt een echte bijdrage leveren aan het succes van het bedrijf.\n"
+"                            Je kunt een echte bijdrage leveren aan het "
+"succes van het bedrijf.\n"
 "                           <br>\n"
-"                            Het hele jaar door worden er vaak verschillende activiteiten georganiseerd, zoals wekelijkse\n"
-"                            sportsessies, teambuildingevenementen, maandelijkse borrels en nog veel meer."
+"                            Het hele jaar door worden er vaak verschillende "
+"activiteiten georganiseerd, zoals wekelijkse\n"
+"                            sportsessies, teambuildingevenementen, "
+"maandelijkse borrels en nog veel meer."
 
 #. module: hr
 #: model_terms:hr.job,website_description:hr.job_ceo
@@ -1291,7 +1325,7 @@ msgstr "Noodgeval"
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
 #: model_terms:ir.ui.view,arch_db:hr.view_users_simple_form_inherit_hr
 msgid "Employee"
-msgstr "Werknemer"
+msgstr "Bediende"
 
 #. module: hr
 #: model:ir.model,name:hr.model_hr_employee_category
@@ -1301,7 +1335,7 @@ msgstr "Categorie werknemer"
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_res_users__employee_count
 msgid "Employee Count"
-msgstr "Werknemer aantal"
+msgstr "Aantal werknemers"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_res_config_settings__hr_employee_self_edit
@@ -1327,7 +1361,7 @@ msgstr "Naam werknemer"
 #. module: hr
 #: model:ir.actions.act_window,name:hr.mail_activity_plan_action
 msgid "Employee Plans"
-msgstr "Plannen Werknemer"
+msgstr "Werknemerplannen"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_res_company__employee_properties_definition
@@ -1339,7 +1373,7 @@ msgstr "Eigenschappen werknemer"
 #: model:ir.model.fields,field_description:hr.field_res_users__category_ids
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_category_form
 msgid "Employee Tags"
-msgstr "Werknemertags"
+msgstr "Werknemerlabels"
 
 #. module: hr
 #. odoo-javascript
@@ -1373,6 +1407,11 @@ msgstr "Bankrekeningnummer werknemer"
 #: model:ir.model.fields,field_description:hr.field_res_users__employee_country_id
 msgid "Employee's Country"
 msgstr "Werknemer zijn land"
+
+#. module: hr
+#: model:ir.model.fields,field_description:hr.field_res_users__employee_country_code
+msgid "Employee's Country Code"
+msgstr "Landcode van werknemer"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.hr_employee_public_view_kanban
@@ -1421,7 +1460,13 @@ msgstr "Aantal werknemers"
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_category_list
 msgid "Employees Tags"
-msgstr "Werknemertags"
+msgstr "Werknemerlabels"
+
+#. module: hr
+#. odoo-python
+#: code:addons/hr/models/hr_employee.py:0
+msgid "Employees profile"
+msgstr "Werknemersprofiel"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_job__contract_type_id
@@ -1449,13 +1494,13 @@ msgstr "Verrijk werknemers hun profielen met vaardigheden en CV's"
 #: model_terms:hr.job,website_description:hr.job_marketing
 #: model_terms:hr.job,website_description:hr.job_trainee
 msgid "Expand your knowledge of various business industries"
-msgstr "Vergroot je kennis van verschillende bedrijfssectoren"
+msgstr "Vergroot je kennis van verschillende sectoren"
 
 #. module: hr
 #: model:ir.model.fields,help:hr.field_hr_job__expected_employees
 msgid ""
 "Expected number of employees for this job position after new recruitment."
-msgstr "Verwachte aantal werknemers voor deze functie na de nieuwe werving."
+msgstr "Verwachte aantal werknemers voor deze functie na nieuwe werving."
 
 #. module: hr
 #: model_terms:hr.job,website_description:hr.job_ceo
@@ -1549,7 +1594,7 @@ msgstr "Freelancer"
 #: model_terms:hr.job,website_description:hr.job_marketing
 #: model_terms:hr.job,website_description:hr.job_trainee
 msgid "Fruit, coffee and <br>snacks provided."
-msgstr "Fruit, koffie en <br>snacks zijn aanwezig."
+msgstr "Fruit, koffie en <br>snacks worden voorzien."
 
 #. module: hr
 #: model:hr.contract.type,name:hr.contract_type_full_time
@@ -1591,7 +1636,7 @@ msgstr "Ervaring in Google Adwords"
 #. module: hr
 #: model:ir.model.fields.selection,name:hr.selection__hr_employee__certificate__graduate
 msgid "Graduate"
-msgstr "Gediplomeerd"
+msgstr "Graduaat"
 
 #. module: hr
 #: model_terms:hr.job,website_description:hr.job_ceo
@@ -1653,7 +1698,7 @@ msgstr "Heeft bericht"
 #: model_terms:hr.job,website_description:hr.job_marketing
 #: model_terms:hr.job,website_description:hr.job_trainee
 msgid "Highly creative and autonomous"
-msgstr "Zeer creatief en autonoom"
+msgstr "Zeer creatief en zelfstandig"
 
 #. module: hr
 #: model:ir.model.fields.selection,name:hr.selection__hr_employee__work_location_type__home
@@ -1661,25 +1706,25 @@ msgstr "Zeer creatief en autonoom"
 #: model:ir.model.fields.selection,name:hr.selection__hr_employee_public__work_location_type__home
 #: model:ir.model.fields.selection,name:hr.selection__hr_work_location__location_type__home
 msgid "Home"
-msgstr "Startpagina"
+msgstr "Thuis"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__distance_home_work
 #: model:ir.model.fields,field_description:hr.field_res_users__distance_home_work
 msgid "Home-Work Distance"
-msgstr "Afstand thuiswerk"
+msgstr "Woon-werkafstand"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__km_home_work
 #: model:ir.model.fields,field_description:hr.field_res_users__km_home_work
 msgid "Home-Work Distance in Km"
-msgstr "Afstand thuis-werk in km"
+msgstr "Woon-werkafstan in km"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__distance_home_work_unit
 #: model:ir.model.fields,field_description:hr.field_res_users__distance_home_work_unit
 msgid "Home-Work Distance unit"
-msgstr "Eenheid afstand thuis-werk"
+msgstr "Eenheid woon-werkafstand"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__hr_icon_display
@@ -1687,7 +1732,7 @@ msgstr "Eenheid afstand thuis-werk"
 #: model:ir.model.fields,field_description:hr.field_hr_employee_public__hr_icon_display
 #: model:ir.model.fields,field_description:hr.field_resource_resource__hr_icon_display
 msgid "Hr Icon Display"
-msgstr "HR-pictogramweergave"
+msgstr "HR-icoonweergave"
 
 #. module: hr
 #: model:ir.model,name:hr.model_hr_manager_department_report
@@ -1710,7 +1755,7 @@ msgstr "Personeelszaken"
 #. module: hr
 #: model:hr.job,name:hr.job_hrm
 msgid "Human Resources Manager"
-msgstr "Personeelsbeheer manager"
+msgstr "HR-manager"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_contract_type__id
@@ -1734,7 +1779,7 @@ msgstr "Kopie identiteitskaart"
 #: model:ir.model.fields,help:hr.field_hr_employee__barcode
 #: model:ir.model.fields,help:hr.field_res_users__barcode
 msgid "ID used for employee identification."
-msgstr "ID gebruikt voor werknemer identificatie."
+msgstr "ID gebruikt voor de identificatie van werknemers."
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__im_status
@@ -1759,7 +1804,7 @@ msgstr "Icoon om uitzondering op activiteit aan te geven."
 #: model:ir.model.fields,field_description:hr.field_hr_employee__identification_id
 #: model:ir.model.fields,field_description:hr.field_res_users__identification_id
 msgid "Identification No"
-msgstr "Identificatienr."
+msgstr "Identificatienummer"
 
 #. module: hr
 #: model:ir.model.fields,help:hr.field_hr_department__message_needaction
@@ -1838,7 +1883,7 @@ msgstr "Interim"
 #. module: hr
 #: model:hr.contract.type,name:hr.contract_type_part_time
 msgid "Intern"
-msgstr "Stage"
+msgstr "Stagiair"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__is_flexible
@@ -1984,7 +2029,7 @@ msgstr "Te late activiteiten"
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_tree
 msgid "Launch Plan"
-msgstr "Lanceer plan"
+msgstr "Plan opstellen"
 
 #. module: hr
 #: model_terms:hr.job,website_description:hr.job_ceo
@@ -2031,8 +2076,8 @@ msgid ""
 "Lorem Ipsum is simply dummy text of the printing and typesetting industry. "
 "Lorem Ipsum has been the industry's standard dummy text ever since the "
 "1500s, when an unknown printer took a galley of type and scrambled it to "
-"make a type specimen book. It has survived not only five centuries, but also"
-" the leap into electronic typesetting, remaining essentially unchanged. It "
+"make a type specimen book. It has survived not only five centuries, but also "
+"the leap into electronic typesetting, remaining essentially unchanged. It "
 "was popularised in the 1960s with the release of Letraset sheets containing "
 "Lorem Ipsum passages, and more recently with desktop publishing software "
 "like Aldus PageMaker including versions of Lorem Ipsum."
@@ -2043,8 +2088,8 @@ msgstr ""
 "proefdrukboek te maken. Het heeft niet alleen vijf eeuwen overleefd, maar "
 "ook de sprong naar de elektronische letterzetting, die hoofdzakelijk "
 "onveranderd is gebleven. Het werd gepopulariseerd in de jaren 1960 met de "
-"release van de Letraset bladen die passages van de Lorem Ipsum bevat en meer"
-" recentelijk de software voor desktop publishing zoals Aldus PageMaker die "
+"release van de Letraset bladen die passages van de Lorem Ipsum bevat en meer "
+"recentelijk de software voor desktop publishing zoals Aldus PageMaker die "
 "versies van de Lorem Ipsum bevat."
 
 #. module: hr
@@ -2090,7 +2135,7 @@ msgstr "Burgerlijke staat"
 #. module: hr
 #: model:hr.job,name:hr.job_marketing
 msgid "Marketing and Community Manager"
-msgstr "Marketing en communicatie manager"
+msgstr "Marketing- en communicatiemanager"
 
 #. module: hr
 #. odoo-python
@@ -2280,8 +2325,7 @@ msgstr "Geen labels gevonden! Maak er één aan"
 #: model_terms:hr.job,website_description:hr.job_trainee
 msgid "No dumb managers, no stupid tools to use, no rigid working hours"
 msgstr ""
-"Geen domme managers, geen domme tools om te gebruiken, geen rigide "
-"werktijden"
+"Geen domme managers, geen domme tools om te gebruiken, geen rigide werktijden"
 
 #. module: hr
 #: model_terms:hr.job,website_description:hr.job_ceo
@@ -2333,7 +2377,7 @@ msgstr "Aantal werknemers"
 #. module: hr
 #: model:ir.model.fields,help:hr.field_hr_job__no_of_employee
 msgid "Number of employees currently occupying this job position."
-msgstr "Huidig aantal werknemers welke deze functie bekleden."
+msgstr "Aantal werknemers die momenteel deze functie bekleden."
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_department__message_has_error_counter
@@ -2378,16 +2422,16 @@ msgstr "Functionaris: Beheer alle werknemers"
 #. odoo-python
 #: code:addons/hr/models/mail_activity_plan_template.py:0
 msgid ""
-"Oops! It seems there is a problem with your team structure."
-"                        We found a circular reporting loop and no one in "
-"that loop is linked to a user.                        Please double-check "
-"that everyone reports to the correct manager."
+"Oops! It seems there is a problem with your team "
+"structure.                        We found a circular reporting loop and no "
+"one in that loop is linked to a user.                        Please double-"
+"check that everyone reports to the correct manager."
 msgstr ""
-"Oeps! Het lijkt erop dat er een probleem is met je teamstructuur."
-"                        We hebben een cirkelvormige rapportagelus gevonden "
-"en niemand in die lus is gekoppeld aan een gebruiker."
-"                        Controleer nogmaals of iedereen aan de juiste "
-"manager rapporteert."
+"Oeps! Het lijkt erop dat er een probleem is met je "
+"teamstructuur.                        We hebben een cirkelvormige "
+"rapportagelus gevonden en niemand in die lus is gekoppeld aan een "
+"gebruiker.                        Controleer nogmaals of iedereen aan de "
+"juiste manager rapporteert."
 
 #. module: hr
 #. odoo-javascript
@@ -2447,19 +2491,19 @@ msgstr "PIN"
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
 msgid "PIN Code"
-msgstr "PIN code"
+msgstr "Pincode"
 
 #. module: hr
 #: model:ir.model.fields,help:hr.field_hr_employee__pin
 #: model:ir.model.fields,help:hr.field_res_users__pin
 msgid ""
-"PIN used to Check In/Out in the Kiosk Mode of the Attendance application (if"
-" enabled in Configuration) and to change the cashier in the Point of Sale "
+"PIN used to Check In/Out in the Kiosk Mode of the Attendance application (if "
+"enabled in Configuration) and to change the cashier in the Point of Sale "
 "application."
 msgstr ""
 "Pincode die wordt gebruikt om in/uit te checken in de Kiosk-modus van de "
-"Aanwezigheidstoepassing (indien ingeschakeld in Configuratie) en om de "
-"caissière te wijzigen in de Kassa-toepassing."
+"Aanwezigheid-app (indien ingeschakeld in Configuratie) en om de caissière te "
+"wijzigen in de Kassa-app."
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_department__parent_id
@@ -2613,12 +2657,15 @@ msgid ""
 "Policy to post a message on the document using the mailgateway.\n"
 "- everyone: everyone can post\n"
 "- partners: only authenticated partners\n"
-"- followers: only followers of the related document or members of following channels\n"
+"- followers: only followers of the related document or members of following "
+"channels\n"
 msgstr ""
-"Beleid om een bericht te versturen bij een document door gebruik te maken van de mail gateway.\n"
+"Beleid om een bericht te versturen bij een document door gebruik te maken "
+"van de mail gateway.\n"
 "-iedereen: iedereen mag posten\n"
 "-partners: alleen geautoriseerde partners\n"
-"-volgers: alleen volgers van een bijbehorend document of leden van gevolgde kanalen\n"
+"-volgers: alleen volgers van een bijbehorend document of leden van gevolgde "
+"kanalen\n"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.res_config_settings_view_form
@@ -2650,7 +2697,7 @@ msgstr "Aanwezigheidsrapportagescherm, e-mail- en IP-adrescontrole."
 #: model:ir.model.fields.selection,name:hr.selection__hr_employee_public__hr_icon_display__presence_present
 #: model:ir.model.fields.selection,name:hr.selection__hr_employee_public__hr_presence_state__present
 msgid "Present"
-msgstr "Huidig"
+msgstr "Aanwezig"
 
 #. module: hr
 #: model:ir.actions.report,name:hr.hr_employee_print_badge
@@ -2662,7 +2709,7 @@ msgstr "Badge afdrukken"
 #: model_terms:ir.ui.view,arch_db:hr.res_users_view_form_profile
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
 msgid "Private Address"
-msgstr "Privé adres"
+msgstr "Privéadres"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__private_car_plate
@@ -2678,7 +2725,7 @@ msgstr "Privé plaats"
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
 msgid "Private Contact"
-msgstr "Privé contact"
+msgstr "Privécontactgegevens"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__private_country_id
@@ -2696,7 +2743,7 @@ msgstr "Privé e-mail"
 #: model_terms:ir.ui.view,arch_db:hr.res_users_view_form_profile
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
 msgid "Private Information"
-msgstr "Privé informatie"
+msgstr "Privé-informatie"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__private_phone
@@ -2758,8 +2805,8 @@ msgstr "Kwalificeer de behoeften van de klant"
 #: model_terms:ir.actions.act_window,help:hr.hr_employee_public_action
 #: model_terms:ir.actions.act_window,help:hr.open_view_employee_list_my
 msgid ""
-"Quickly find all the information you need for your employees such as contact"
-" data, job position, availability, etc."
+"Quickly find all the information you need for your employees such as contact "
+"data, job position, availability, etc."
 msgstr ""
 "Vind snel alle informatie die je nodig hebt voor je werknemers, zoals "
 "contactgegevens, functies, beschikbaarheden, enz."
@@ -2852,13 +2899,12 @@ msgstr "Gerelateerde werknemers op basis van hun privéadres"
 #. module: hr
 #: model:ir.model.fields,help:hr.field_resource_resource__user_id
 msgid "Related user name for the resource to manage its access."
-msgstr ""
-"Gekoppelde gebruikersnaam voor de resource om zijn toegang te beheren."
+msgstr "Gekoppelde gebruikersnaam voor de resource om zijn toegang te beheren."
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_res_config_settings__module_hr_homeworking
 msgid "Remote Work"
-msgstr "Op afstand werken"
+msgstr "Telewerk"
 
 #. module: hr
 #: model:ir.ui.menu,name:hr.hr_menu_hr_reports
@@ -2924,7 +2970,7 @@ msgstr "Verantwoordelijke gebruiker"
 #. module: hr
 #: model:hr.departure.reason,name:hr.departure_retired
 msgid "Retired"
-msgstr "Met pensioen"
+msgstr "Gepensioneerd"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__sinid
@@ -3015,7 +3061,7 @@ msgstr "Gebruiker delen"
 #: model:ir.model.fields,field_description:hr.field_hr_employee_public__show_hr_icon_display
 #: model:ir.model.fields,field_description:hr.field_resource_resource__show_hr_icon_display
 msgid "Show Hr Icon Display"
-msgstr "Toon hr-pictogramweergave"
+msgstr "Toon hr-icoonweergave"
 
 #. module: hr
 #. odoo-javascript
@@ -3066,7 +3112,7 @@ msgstr "Sportactiviteit"
 #: model:ir.model.fields,field_description:hr.field_hr_employee__spouse_birthdate
 #: model:ir.model.fields,field_description:hr.field_res_users__spouse_birthdate
 msgid "Spouse Birthdate"
-msgstr "Geboortedatum contact"
+msgstr "Geboortedatum echtgenoot"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__spouse_complete_name
@@ -3141,7 +3187,7 @@ msgid ""
 "                    expenses, timesheets, time off, recruitment, etc."
 msgstr ""
 "Medewerkers structureren per afdeling en een overzicht hebben van bijv.\n"
-"                    declaraties, urenstaten, verlof, werving, enz."
+"                    onkosten, urenstaten, verlof, werving, enz."
 
 #. module: hr
 #: model:hr.contract.type,name:hr.contract_type_student
@@ -3199,25 +3245,26 @@ msgid "Temporary"
 msgstr "Tijdelijk"
 
 #. module: hr
-#. odoo-python
-#: code:addons/hr/models/hr_employee.py:0
-msgid ""
-"The Badge ID must be alphanumeric without any accents and no longer than 18 "
-"characters."
-msgstr ""
-"De badge-ID moet alfanumeriek zijn, zonder accenten en niet langer dan 18 "
-"tekens."
-
-#. module: hr
 #: model:ir.model.constraint,message:hr.constraint_hr_employee_barcode_uniq
 msgid ""
 "The Badge ID must be unique, this one is already assigned to another "
 "employee."
 msgstr ""
-"De badge ID moet uniek zijn, deze is al toegewezen aan de andere werknemer."
+"De badge-ID moet uniek zijn, deze is al toegewezen aan de andere werknemer."
+
+#. module: hr
+#. odoo-python
+#: code:addons/hr/models/hr_employee.py:0
+msgid ""
+"The Badge ID must contain only printable ASCII characters, without spaces, "
+"and be no longer than 18 characters."
+msgstr ""
+"De badge-ID mag alleen afdrukbare ASCII-tekens bevatten, zonder spaties, en "
+"mag niet langer zijn dan 18 tekens."
 
 #. module: hr
 #: model:ir.model.fields,help:hr.field_hr_employee__company_country_code
+#: model:ir.model.fields,help:hr.field_res_users__employee_country_code
 msgid ""
 "The ISO country code in two chars. \n"
 "You can use this field for quick search."
@@ -3228,15 +3275,23 @@ msgstr ""
 #. module: hr
 #: model_terms:hr.job,description:hr.job_marketing
 msgid ""
-"The Marketing Manager defines the mid- to long-term marketing strategy for his covered market segments in the World.\n"
-"              He develops and monitors the annual budget in collaboration with Sales.\n"
-"              He defines the products and customers portfolio according to the marketing plan.\n"
-"              This mission requires strong collaboration with Technical Service and Sales."
+"The Marketing Manager defines the mid- to long-term marketing strategy for "
+"his covered market segments in the World.\n"
+"              He develops and monitors the annual budget in collaboration "
+"with Sales.\n"
+"              He defines the products and customers portfolio according to "
+"the marketing plan.\n"
+"              This mission requires strong collaboration with Technical "
+"Service and Sales."
 msgstr ""
-"De Marketing Manager bepaalt de marketingstrategie op middellange tot lange termijn voor de marktsegmenten in de wereld die hij behandelt. \n"
-"Hij ontwikkelt en controleert het jaarlijkse budget in samenwerking met de verkoopafdeling. \n"
-"Hij bepaalt de producten- en klantenportefeuille in overeenstemming met het marketingplan. \n"
-"Deze missie vereist een sterke samenwerking met de Technische dienst en de verkoopafdeling."
+"De Marketing Manager bepaalt de marketingstrategie op middellange tot lange "
+"termijn voor de marktsegmenten in de wereld die hij behandelt. \n"
+"Hij ontwikkelt en controleert het jaarlijkse budget in samenwerking met de "
+"verkoopafdeling. \n"
+"Hij bepaalt de producten- en klantenportefeuille in overeenstemming met het "
+"marketingplan. \n"
+"Deze missie vereist een sterke samenwerking met de Technische dienst en de "
+"verkoopafdeling."
 
 #. module: hr
 #. odoo-python
@@ -3317,7 +3372,7 @@ msgstr "De werkvergunning van %(employee)s verloopt op %(date)s."
 #. module: hr
 #: model:hr.contract.type,name:hr.contract_type_thesis
 msgid "Thesis"
-msgstr "Scriptie"
+msgstr "Thesisstudent"
 
 #. module: hr
 #. odoo-python
@@ -3341,8 +3396,8 @@ msgstr ""
 #: code:addons/hr/static/src/views/hr_graph_controller.xml:0
 #: code:addons/hr/static/src/views/hr_pivot_controller.xml:0
 msgid ""
-"This report gives you an overview of your employees based on the measures of"
-" your choice."
+"This report gives you an overview of your employees based on the measures of "
+"your choice."
 msgstr ""
 "Dit rapport geeft je een overzicht van je medewerkers op basis van de door "
 "jou gekozen maatregelen."
@@ -3351,8 +3406,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:hr.res_config_settings_view_form
 msgid "This setting block is utilized to manage the frontend design."
 msgstr ""
-"Dit instellingsblok wordt gebruikt om het ontwerp van de voorkant te "
-"beheren."
+"Dit instellingsblok wordt gebruikt om het ontwerp van de voorkant te beheren."
 
 #. module: hr
 #. odoo-python
@@ -3377,13 +3431,12 @@ msgstr "Tip: Waar is Bryan?"
 #. odoo-python
 #: code:addons/hr/models/hr_employee.py:0
 msgid ""
-"To avoid multi company issues (losing the access to your previous contracts,"
-" leaves, ...), you should create another employee in the new company "
-"instead."
+"To avoid multi company issues (losing the access to your previous contracts, "
+"leaves, ...), you should create another employee in the new company instead."
 msgstr ""
 "Om problemen met meerdere bedrijven te vermijden (de toegang tot je vorige "
-"contracten verliezen, vertrekken, ...), moet je in plaats daarvan een andere"
-" werknemer in het nieuwe bedrijf creëren."
+"contracten verliezen, vertrekken, ...), moet je in plaats daarvan een andere "
+"werknemer in het nieuwe bedrijf creëren."
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_filter
@@ -3440,7 +3493,7 @@ msgstr "Ongelezen berichten"
 #. module: hr
 #: model_terms:ir.actions.act_window,help:hr.open_view_categ_form
 msgid "Use tags to categorize your Employees."
-msgstr "Gebruik tags om je werknemers te categoriseren."
+msgstr "Gebruik labels om je werknemers te categoriseren."
 
 #. module: hr
 #: model:ir.model,name:hr.model_res_users
@@ -3489,7 +3542,7 @@ msgstr "Vervaldatum visum"
 #: model:ir.model.fields,field_description:hr.field_hr_employee__visa_no
 #: model:ir.model.fields,field_description:hr.field_res_users__visa_no
 msgid "Visa No"
-msgstr "Visum nr."
+msgstr "Visumnummer"
 
 #. module: hr
 #. odoo-python
@@ -3509,10 +3562,13 @@ msgstr ""
 #: model_terms:hr.job,description:hr.job_developer
 msgid ""
 "We are currently looking for someone like that to join our Web team.\n"
-"                Someone who can snap out of coding and perform analysis or meet clients to explain the technical possibilities that can meet their needs."
+"                Someone who can snap out of coding and perform analysis or "
+"meet clients to explain the technical possibilities that can meet their "
+"needs."
 msgstr ""
 "We zijn momenteel op zoek naar iemand die ons Webteam wilt versterken. \n"
-"Iemand die codes kan begrijpen en analyseren of klanten kan ontmoeten om de technische mogelijkheden uit te leggen die aan hun behoeften kunnen voldoen."
+"Iemand die codes kan begrijpen en analyseren of klanten kan ontmoeten om de "
+"technische mogelijkheden uit te leggen die aan hun behoeften kunnen voldoen."
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_department__website_message_ids
@@ -3665,7 +3721,7 @@ msgstr "Vervaldatum werkvergunning"
 #: model:ir.model.fields,field_description:hr.field_hr_employee__permit_no
 #: model:ir.model.fields,field_description:hr.field_res_users__permit_no
 msgid "Work Permit No"
-msgstr "Werkvergunning nr."
+msgstr "Werkvergunningsnummer"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_hr_employee__work_permit_scheduled_activity
@@ -3698,6 +3754,16 @@ msgstr "Werktijden"
 
 #. module: hr
 #. odoo-python
+#: code:addons/hr/models/hr_employee.py:0
+msgid ""
+"You are not allowed to access \"Employee\" (hr.employee) records.\n"
+"We can redirect you to the public employee list."
+msgstr ""
+"Je hebt geen toegang tot \"Werknemer\" (hr.employee) records.\n"
+"We kunnen je doorverwijzen naar de openbare werknemerslijst."
+
+#. module: hr
+#. odoo-python
 #: code:addons/hr/models/res_users.py:0
 msgid ""
 "You are not allowed to create an employee because the user does not have "
@@ -3710,8 +3776,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/hr/models/res_users.py:0
 msgid ""
-"You are only allowed to update your preferences. Please contact a HR officer"
-" to update other information."
+"You are only allowed to update your preferences. Please contact a HR officer "
+"to update other information."
 msgstr ""
 "Je mag alleen je voorkeuren aanpassen. Neem contact op met een HR-"
 "functionaris om andere informatie bij te werken."
@@ -3738,42 +3804,74 @@ msgstr "Je hebt geen toegang tot dit document."
 #. module: hr
 #: model_terms:hr.job,description:hr.job_trainee
 msgid ""
-"You participate to the update of our tutorial tools and pre-sales tools after the launch of a new version of Odoo. Indeed, any new version of the software brings significant improvements in terms of functionalities, ergonomics and configuration.\n"
-"You will have to become familiar with the existing tools (books, class supports, Odoo presentation’s slides, commercial tools),\n"
-"to participate to the update of those tools in order to make them appropriate for the new version of the software and, for sure,\n"
+"You participate to the update of our tutorial tools and pre-sales tools "
+"after the launch of a new version of Odoo. Indeed, any new version of the "
+"software brings significant improvements in terms of functionalities, "
+"ergonomics and configuration.\n"
+"You will have to become familiar with the existing tools (books, class "
+"supports, Odoo presentation’s slides, commercial tools),\n"
+"to participate to the update of those tools in order to make them "
+"appropriate for the new version of the software and, for sure,\n"
 "to suggest improvements in order to cover the new domains of the software.\n"
-"You join the Implementation Assistance department. This team of 3 people go with Odoo’s clients in the set up of the software. Your role will be\n"
-"to animate webinars in order to show the different functionalities of the software.\n"
+"You join the Implementation Assistance department. This team of 3 people go "
+"with Odoo’s clients in the set up of the software. Your role will be\n"
+"to animate webinars in order to show the different functionalities of the "
+"software.\n"
 "to be involved in the support of the customers and\n"
 "to answer to their questions.\n"
 "You help the support manager to set up new support services by\n"
 "being involved in the treatment of new cases,\n"
 "contributing to the set up of a new politic,\n"
-"being involved into satisfaction surveys in order to have a better knowledge of how the support given is seen by the customers."
+"being involved into satisfaction surveys in order to have a better knowledge "
+"of how the support given is seen by the customers."
 msgstr ""
-"Je werkt mee aan de update van onze tutorial toos en pre-sales tools na de lancering van de nieuwe versie van Odoo. Elke nieuwe versie van de software brengt inderdaad aanzienlijke verbeteringen met zich mee op het gebied van functies, ergonomie en configuratie. \n"
-"Je zal vertrouwd moeten raken met de bestaande tools (boeken, klassenondersteuningen, Odoo-presentaties, commerciële tools),\n"
-"om deel te nemen aan de update van deze tools om ze geschikt te maken voor de nieuwe versie van de software en, zeker, \n"
-"om verbeteringen voor te stellen om de nieuwe domeinen van de software te dekken. \n"
-"Je komt terecht in de afdeling Implementation Assistance. Dit team van 3 personen gaat met de klanten van Odoo mee in het opzetten van de software. Je rol zal zijn om\n"
-"webinars te animeren om de verschillende functies van de software te laten zien.\n"
+"Je werkt mee aan de update van onze tutorial toos en pre-sales tools na de "
+"lancering van de nieuwe versie van Odoo. Elke nieuwe versie van de software "
+"brengt inderdaad aanzienlijke verbeteringen met zich mee op het gebied van "
+"functies, ergonomie en configuratie. \n"
+"Je zal vertrouwd moeten raken met de bestaande tools (boeken, "
+"klassenondersteuningen, Odoo-presentaties, commerciële tools),\n"
+"om deel te nemen aan de update van deze tools om ze geschikt te maken voor "
+"de nieuwe versie van de software en, zeker, \n"
+"om verbeteringen voor te stellen om de nieuwe domeinen van de software te "
+"dekken. \n"
+"Je komt terecht in de afdeling Implementation Assistance. Dit team van 3 "
+"personen gaat met de klanten van Odoo mee in het opzetten van de software. "
+"Je rol zal zijn om\n"
+"webinars te animeren om de verschillende functies van de software te laten "
+"zien.\n"
 "betrokken te zijn in de ondersteuning van de klanten en \n"
 "om hun vragen te beantwoorden. \n"
 "Je helpt de supportmanager bij het opzetten van nieuwe supportdiensten\n"
 "door betrokken te zijn in de behandeling van nieuwe gevallen, \n"
 "door bij te dragen aan het opzetten van een nieuw beleid,\n"
-"door betrokken te zijn bij tevredenheidsenquêtes om beter te weten hoe de ondersteuning door de klanten wordt ervaren."
+"door betrokken te zijn bij tevredenheidsenquêtes om beter te weten hoe de "
+"ondersteuning door de klanten wordt ervaren."
 
 #. module: hr
 #: model_terms:hr.job,description:hr.job_cto
 msgid ""
-"You will take part in the consulting services we provide to our partners and customers: design, analysis, development, testing, project management, support/coaching. You will work autonomously as well as coordinate and supervise small distributed development teams for some projects. Optionally, you will deliver Odoo training sessions to partners and customers (8-10 people/session). You will report to the Head of Professional Services and work closely with all developers and consultants.\n"
+"You will take part in the consulting services we provide to our partners and "
+"customers: design, analysis, development, testing, project management, "
+"support/coaching. You will work autonomously as well as coordinate and "
+"supervise small distributed development teams for some projects. Optionally, "
+"you will deliver Odoo training sessions to partners and customers (8-10 "
+"people/session). You will report to the Head of Professional Services and "
+"work closely with all developers and consultants.\n"
 "\n"
-"The job is located in Grand-Rosière (1367), Belgium (between Louvain-La-Neuve and Namur)."
+"The job is located in Grand-Rosière (1367), Belgium (between Louvain-La-"
+"Neuve and Namur)."
 msgstr ""
-"Je neemt deel aan de consultancydiensten die we aan onze partners en klanten verstrekken: design, analyse, ontwikkeling, testen, projectbeheer, support/coaching. Je werkt zelfstandig en je coordineert en superviseert kleine gedistribueerde ontwikkelteams voor bepaalde projecten. Desgewenst geef je Odoo-trainingssessies aan partners en klanten (8-10 personen/sessie). Je rapporteert aan de Head of Professional Services en je werkt samen met alle ontwikkelaars en consultants. \n"
+"Je neemt deel aan de consultancydiensten die we aan onze partners en klanten "
+"verstrekken: design, analyse, ontwikkeling, testen, projectbeheer, support/"
+"coaching. Je werkt zelfstandig en je coordineert en superviseert kleine "
+"gedistribueerde ontwikkelteams voor bepaalde projecten. Desgewenst geef je "
+"Odoo-trainingssessies aan partners en klanten (8-10 personen/sessie). Je "
+"rapporteert aan de Head of Professional Services en je werkt samen met alle "
+"ontwikkelaars en consultants. \n"
 "\n"
-"De functie bevindt zich in Grand-Rosière (1367), België (tussen Louvain-la-Neuve en Namur)."
+"De functie bevindt zich in Grand-Rosière (1367), België (tussen Louvain-la-"
+"Neuve en Namur)."
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.res_users_view_form_profile
@@ -3843,3 +3941,10 @@ msgstr "beperkt tot werknemers"
 #: model:ir.model.fields,field_description:hr.field_hr_employee__work_permit_name
 msgid "work_permit_name"
 msgstr "work_permit_name"
+
+#~ msgid ""
+#~ "The Badge ID must be alphanumeric without any accents and no longer than "
+#~ "18 characters."
+#~ msgstr ""
+#~ "De badge-ID moet alfanumeriek zijn, zonder accenten en niet langer dan 18 "
+#~ "tekens."

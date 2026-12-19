@@ -10,11 +10,17 @@ class PurchaseOrder(models.Model):
     @api.depends('order_line.move_dest_ids.repair_id')
     def _compute_repair_count(self):
         for purchase in self:
-            purchase.repair_count = len(purchase.order_line.move_dest_ids.repair_id)
+            purchase.repair_count = len(purchase._get_linked_repair_orders())
+
+    def _get_linked_repair_orders(self):
+        return (
+            self.order_line.move_dest_ids.repair_id |
+            self.order_line.move_ids.move_dest_ids.repair_id
+        )
 
     def action_view_repair_orders(self):
         self.ensure_one()
-        repair_ids = self.order_line.move_dest_ids.repair_id
+        repair_ids = self._get_linked_repair_orders()
         action = {
             'type': 'ir.actions.act_window',
             'res_model': 'repair.order',
@@ -24,6 +30,6 @@ class PurchaseOrder(models.Model):
             action['res_id'] = repair_ids.id
         elif self.repair_count > 1:
             action['name'] = _("Repair Source of %s", self.name)
-            action['views'] = [[False, 'list']]
+            action['views'] = [[False, 'list'], [False, 'form']]
             action['domain'] = [('id', 'in', repair_ids.ids)]
         return action

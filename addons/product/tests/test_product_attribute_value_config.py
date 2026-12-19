@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
-import time
+from unittest.mock import patch
 
 from odoo.exceptions import UserError, ValidationError
 from odoo.fields import Command
@@ -28,6 +28,7 @@ class TestProductAttributeValueCommon(BaseCommon):
             cls.hdd_attribute,
             cls.size_attribute,
             cls.extras_attribute,
+            cls.operating_system_attribute,
         ) = cls.env['product.attribute'].create([{
             'name': 'Memory',
             'sequence': 1,
@@ -107,6 +108,21 @@ class TestProductAttributeValueCommon(BaseCommon):
                     'sequence': 2,
                 }),
             ],
+        }, {
+            'name': "Operating System",
+            'sequence': 6,
+            'display_type': 'multi',
+            'create_variant': 'no_variant',
+            'value_ids': [
+                Command.create({
+                    'name': "Linux",
+                    'sequence': 1,
+                }),
+                Command.create({
+                    'name': "Windows",
+                    'sequence': 2,
+                }),
+            ],
         }])
 
         cls.ssd_256, cls.ssd_512 = cls.ssd_attribute.value_ids
@@ -114,6 +130,7 @@ class TestProductAttributeValueCommon(BaseCommon):
         cls.hdd_1, cls.hdd_2, cls.hdd_4 = cls.hdd_attribute.value_ids
         cls.size_m, cls.size_l, cls.size_xl = cls.size_attribute.value_ids
         cls.extra_cpu, cls.extra_ram = cls.extras_attribute.value_ids
+        cls.linux_operating_system, cls.windows_operating_system = cls.operating_system_attribute.value_ids
 
         cls.COMPUTER_SSD_PTAL_VALUES = {
             'product_tmpl_id': cls.computer.id,
@@ -134,6 +151,11 @@ class TestProductAttributeValueCommon(BaseCommon):
             'product_tmpl_id': cls.computer.id,
             'attribute_id': cls.extras_attribute.id,
             'value_ids': [Command.set([cls.extra_cpu.id, cls.extra_ram.id])],
+        }
+        cls.COMPUTER_OPERATING_SYSTEM_VALUES = {
+            'product_tmpl_id': cls.computer.id,
+            'attribute_id': cls.operating_system_attribute.id,
+            'value_ids': [Command.set([cls.windows_operating_system.id, cls.linux_operating_system.id])],
         }
 
         cls._add_computer_attribute_lines()
@@ -156,11 +178,13 @@ class TestProductAttributeValueCommon(BaseCommon):
             cls.computer_ram_attribute_lines,
             cls.computer_hdd_attribute_lines,
             cls.computer_extras_attribute_lines,
+            cls.computer_operating_system_lines,
         ) = cls.env['product.template.attribute.line'].create([
             cls.COMPUTER_SSD_PTAL_VALUES,
             cls.COMPUTER_RAM_PTAL_VALUES,
             cls.COMPUTER_HDD_PTAL_VALUES,
             cls.COMPUTER_EXTRAS_PTAL_VALUES,
+            cls.COMPUTER_OPERATING_SYSTEM_VALUES,
         ])
 
         # Setup extra prices
@@ -581,11 +605,24 @@ class TestProductAttributeValueConfig(TestProductAttributeValueCommon):
                 value = ptal.product_template_value_ids[2]
             combination += value
 
-        started_at = time.time()
-        self.assertEqual(product_template._get_first_possible_combination(), combination)
-        elapsed = time.time() - started_at
-        # It should be about instantaneous, 0.5 to avoid false positives
-        self.assertLess(elapsed, 0.5)
+        self._assert_combination_checked_once(combination, product_template._get_first_possible_combination)
+
+    def _assert_combination_checked_once(self, expected, find_combination, *args):
+        ProductTemplate = self.env.registry["product.template"]
+        check_combination = ProductTemplate._is_combination_possible
+
+        def check_once(*check_args, **check_kwargs):
+            self.assertEqual(is_combination_possible.call_count, 1)
+            return check_combination(*check_args, **check_kwargs)
+
+        with patch.object(
+            ProductTemplate,
+            "_is_combination_possible",
+            autospec=True,
+            side_effect=check_once,
+        ) as is_combination_possible:
+            self.assertEqual(find_combination(*args), expected)
+        self.assertEqual(is_combination_possible.call_count, 1)
 
     @mute_logger('odoo.models.unlink')
     def test_get_closest_possible_combinations(self):
@@ -662,12 +699,40 @@ class TestProductAttributeValueConfig(TestProductAttributeValueCommon):
         for ptal in product_template.attribute_line_ids:
             combination += ptal.product_template_value_ids[5]
 
-        started_at = time.time()
-        self.assertEqual(product_template._get_closest_possible_combination(combination), combination)
-        elapsed = time.time() - started_at
-        # It should take around 10ms, but to avoid false positives we check an
-        # higher value. Before the fix it would take hours.
-        self.assertLess(elapsed, 0.5)
+        self._assert_combination_checked_once(
+            combination,
+            product_template._get_closest_possible_combination,
+            combination,
+        )
+
+    def test_complete_inverse_exclusions(self):
+        """Every exclusion holds in both directions, whatever the order of the keys."""
+        exclusions = {
+            1: [6, 8],      # 50 kW excludes 84 kWh and Extension
+            2: [4],         # 100 kW excludes 28 kWh
+            3: [4, 5, 6],   # 150 kW excludes 28, 50.4 and 84 kWh
+            4: [],
+            5: [8],         # 50.4 kWh excludes Extension
+            6: [],
+            7: [],
+            8: [],
+        }
+        result = self.env['product.template']._complete_inverse_exclusions(exclusions)
+        self.assertEqual({key: sorted(value) for key, value in result.items()}, {
+            1: [6, 8],
+            2: [4],
+            3: [4, 5, 6],
+            4: [2, 3],
+            5: [3, 8],
+            6: [1, 3],
+            7: [],
+            8: [1, 5],
+        })
+        self.assertEqual(exclusions[5], [8], "The given exclusions must not be modified")
+
+        # exclusions defined from both sides
+        result = self.env['product.template']._complete_inverse_exclusions({1: [2], 2: [1, 3], 3: []})
+        self.assertEqual({key: sorted(value) for key, value in result.items()}, {1: [2], 2: [1, 3], 3: [2]})
 
     @mute_logger('odoo.models.unlink')
     def test_clear_caches(self):
@@ -768,6 +833,41 @@ class TestProductAttributeValueConfig(TestProductAttributeValueCommon):
         product.action_unarchive()
         self.assertTrue(product.active, 'The product should be unarchived.')
         self.assertEqual(product_attribut.number_related_products, 0, 'The product attribute must not have an associated product')
+
+    @mute_logger('odoo.models.unlink')
+    def test_unlink_line_with_unused_archived_value_keeps_template_and_variant(self):
+        attribute = self.env['product.attribute'].create({
+            'name': 'PA',
+            'create_variant': 'always',
+            'value_ids': [Command.create({'name': 'old'}), Command.create({'name': 'new'})],
+        })
+        value_old, value_new = attribute.value_ids
+        template = self.env['product.template'].create({
+            'name': 'P1',
+            'attribute_line_ids': [Command.create({
+                'attribute_id': attribute.id,
+                'value_ids': [Command.set((value_old + value_new).ids)],
+            })],
+        })
+        line = template.attribute_line_ids
+        ptav_old = line.product_template_value_ids.filtered(
+            lambda ptav: ptav.product_attribute_value_id == value_old
+        )
+        # A reference on the value makes it archived instead of deleted.
+        custom_value = self.env['product.attribute.custom.value'].create({
+            'custom_product_template_attribute_value_id': ptav_old.id,
+        })
+        line.value_ids = [Command.unlink(value_old.id)]
+        custom_value.unlink()
+        self.assertFalse(ptav_old.ptav_active)
+        self.assertFalse(ptav_old.with_context(active_test=False).ptav_product_variant_ids)
+        variant = template.product_variant_id
+
+        template.attribute_line_ids = [Command.delete(line.id)]
+
+        self.assertFalse(line.exists())
+        self.assertEqual(template.product_variant_id, variant)
+        self.assertFalse(variant.product_template_attribute_value_ids)
 
     def test_copy_extra_prices_of_product_attribute_values(self):
         """

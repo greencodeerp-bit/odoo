@@ -3,18 +3,20 @@
 # * stock
 #
 # Translators:
-# Ryoko Tsuda <ryoko@quartile.co>, 2024, 2025.
+# Ryoko Tsuda <ryoko@quartile.co>, 2024, 2025, 2026.
 # Yoshi Tashiro (Quartile) <tashiro@roomsfor.hk>, 2024
 # Sayaka.qrtl, 2025
 # Wil Odoo, 2025
 # Junko Augias, 2025
-# Yoshi Tashiro <tashiro@quartile.co>, 2025.
+# Yoshi Tashiro <tashiro@quartile.co>, 2025, 2026.
+# "Junko Augias (juau)" <juau@odoo.com>, 2025, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-08-29 18:37+0000\n"
-"PO-Revision-Date: 2025-09-01 21:17+0000\n"
+"POT-Creation-Date: 2026-04-10 18:37+0000\n"
+"PO-Revision-Date: 2026-12-16 04:38+0000\n"
 "Last-Translator: Ryoko Tsuda <ryoko@quartile.co>\n"
 "Language-Team: Japanese <https://translate.odoo.com/projects/odoo-18/stock/"
 "ja/>\n"
@@ -23,7 +25,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock
 #. odoo-python
@@ -36,7 +38,7 @@ msgid ""
 msgstr ""
 "\n"
 "\n"
-"転送%(transfer_list)s:プロダクト%(product_list)sのロット/シリアル番号を指定す"
+"移動%(transfer_list)s:プロダクト%(product_list)sのロット/シリアル番号を指定す"
 "る必要があります。"
 
 #. module: stock
@@ -48,6 +50,16 @@ msgid ""
 msgstr ""
 "\n"
 "(%(serial_number)s)はロケーション%(location)sに存在します"
+
+#. module: stock
+#. odoo-python
+#: code:addons/stock/models/stock_move.py:0
+msgid ""
+"\n"
+"Package: %s"
+msgstr ""
+"\n"
+"梱包:%s"
 
 #. module: stock
 #. odoo-python
@@ -83,20 +95,20 @@ msgid ""
 " * Done: The transfer has been processed.\n"
 " * Cancelled: The transfer has been cancelled."
 msgstr ""
-"*ドラフト:転送はまだ確認されていません。引当は適用されません。 \n"
-"*別の操作を待機中:この転送は、準備が整う前に別の操作を待機しています。 \n"
-"*待機中:転送は一部のプロダクトの利用可能在庫を待っています。 \n"
-"(a)配送ポリシーは'できるだけ早く'です。プロダクトを引当てすることはできませ"
-"ん。 \n"
+"*下書き:移動はまだ確認されていません。引当は適用されません。 \n"
+"*別の操作を待機中:この移動は、準備が整う前に別の操作を待機しています。 \n"
+"*待機中:移動は一部のプロダクトの利用可能在庫を待っています。 \n"
+"(a)配送ポリシーは'できるだけ早く'です。プロダクトを引当てすることはできません"
+"。 \n"
 "(b)配送ポリシーは'すべてのプロダクトの準備ができたら'です。すべてのプロダクト"
 "を引当てできるわけではありません。 \n"
-"*準備完了:転送を処理する準備ができています。 \n"
+"*準備完了:移動を処理する準備ができています。 \n"
 "(a)配送ポリシーは'できるだけ早く'です。少なくとも1つのプロダクトが引当されて"
 "います。 \n"
 "(b)配送ポリシーは'すべてのプロダクトの準備ができたら'です。すべてのプロダクト"
 "が引当されています。 \n"
-"*完了:転送は処理されました。 \n"
-"*キャンセル済み:転送はキャンセルされました。"
+"*完了:移動は処理されました。 \n"
+"*キャンセル済み:移動はキャンセルされました。"
 
 #. module: stock
 #. odoo-python
@@ -267,7 +279,7 @@ msgid ""
 "%s: Nothing to split. Fill the quantities you want in a new transfer in the "
 "done quantities"
 msgstr ""
-"%s:  分割するものはありません。新しい転送に必要な数量を完了数量に記入して下さ"
+"%s:  分割するものはありません。新しい移動に必要な数量を完了数量に記入して下さ"
 "い。"
 
 #. module: stock
@@ -278,7 +290,7 @@ msgstr "'在庫棚卸シート'"
 #. module: stock
 #: model:ir.actions.report,print_report_name:stock.action_report_delivery
 msgid "'Delivery Slip - %s - %s' % (object.partner_id.name or '', object.name)"
-msgstr "'配送伝票 - %s - %s' % (object.partner_id.name or '', object.name)"
+msgstr "'納品伝票 - %s - %s' % (object.partner_id.name or '', object.name)"
 
 #. module: stock
 #: model:ir.actions.report,print_report_name:stock.action_report_location_barcode
@@ -350,7 +362,7 @@ msgstr ""
 "*他の移動まち: この前にリンクされた在庫移動が完了する必要があります。\n"
 "* 在庫待ち: 在庫移動は確認されましたがプロダクトが引当できません。\n"
 "* 在庫利用可能: 在庫移動のプロダクトは引当済です。\n"
-"* 完了: プロダクトが転送され、転送が検証されました。"
+"* 完了: プロダクトが移動され、移動が検証されました。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_location__usage
@@ -427,46 +439,9 @@ msgid "1 Week"
 msgstr "1週間"
 
 #. module: stock
-#: model_terms:ir.ui.view,arch_db:stock.report_package_barcode
-msgid "12.0"
-msgstr "12.0"
-
-#. module: stock
-#: model_terms:ir.ui.view,arch_db:stock.report_generic_barcode
-msgid "1234567890"
-msgstr "1234567890"
-
-#. module: stock
-#: model_terms:ir.ui.view,arch_db:stock.report_lot_label
-msgid "12345678901"
-msgstr "12345678901"
-
-#. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_picking_type__product_label_format__2x7xprice
 msgid "2 x 7 with price"
 msgstr "2 x 7 価格あり"
-
-#. module: stock
-#: model_terms:ir.ui.view,arch_db:stock.report_package_barcode
-msgid "2021-9-01"
-msgstr "2021-9-01"
-
-#. module: stock
-#: model_terms:ir.ui.view,arch_db:stock.report_package_barcode_small
-msgid "2023-01-01"
-msgstr "2023-01-01"
-
-#. module: stock
-#: model_terms:ir.ui.view,arch_db:stock.report_picking
-msgid "2023-09-24"
-msgstr "2023-09-24"
-
-#. module: stock
-#: model_terms:ir.ui.view,arch_db:stock.report_delivery_document
-#: model_terms:ir.ui.view,arch_db:stock.report_package_barcode
-#: model_terms:ir.ui.view,arch_db:stock.report_picking
-msgid "3.00"
-msgstr "3.00"
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__lot_label_layout__print_format__4x12
@@ -495,11 +470,6 @@ msgid "4 x 7 with price"
 msgstr "4 x 7 価格あり"
 
 #. module: stock
-#: model_terms:ir.ui.view,arch_db:stock.report_package_barcode
-msgid "54326786758"
-msgstr "54326786758"
-
-#. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.stock_warn_insufficient_qty_form_view
 msgid ""
 "<br/>\n"
@@ -521,8 +491,7 @@ msgstr ""
 msgid ""
 "<br>A need is created in <b>%s</b> and a rule will be triggered to fulfill "
 "it."
-msgstr ""
-"<br>ニーズは<b>%sで</b>作成され、それを満たすために規則がトリガーされます。"
+msgstr "<br>ニーズは<b>%sで</b>作成され、それを満たすためにルールがトリガーされます。"
 
 #. module: stock
 #. odoo-python
@@ -532,7 +501,7 @@ msgid ""
 "to bring the missing quantity in this location."
 msgstr ""
 "<br>プロダクト在庫が <b>%s</b>でない場合、この場所の不足数量を補うために、あ"
-"る規則がトリガされます。"
+"るルールがトリガされます。"
 
 #. module: stock
 #. odoo-python
@@ -591,8 +560,8 @@ msgid ""
 msgstr ""
 "<div style=\"margin: 0px; padding: 0px;\">\n"
 "    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
-"        <t t-out=\"object.partner_id.name or ''\">Brandon Freeman</t>様、<br/"
-"><br/>\n"
+"        <t t-out=\"object.partner_id.name or ''\">Brandon Freeman</t>様"
+"、<br/><br/>\n"
 "        お客様のご注文が発送されました。\n"
 "        <t t-if=\"hasattr(object, 'carrier_tracking_ref') and "
 "object.carrier_tracking_ref\">\n"
@@ -602,8 +571,8 @@ msgstr ""
 "                <t t-set=\"multiple_carrier_tracking\" t-"
 "value=\"object.get_multiple_carrier_tracking()\"/>\n"
 "                <t t-if=\"multiple_carrier_tracking\">\n"
-"                    <t t-foreach=\"multiple_carrier_tracking\" t-"
-"as=\"line\">\n"
+"                    <t t-foreach=\"multiple_carrier_tracking\" t-as=\"line\">"
+"\n"
 "                        <br/><a t-att-href=\"line[1]\" target=\"_blank\" t-"
 "out=\"line[0] or ''\"/>\n"
 "                    </t>\n"
@@ -619,7 +588,7 @@ msgstr ""
 "            </strong>\n"
 "        </t>\n"
 "        <br/><br/>\n"
-"       詳細は添付の配送オーダーをご確認下さい。<br/><br/>\n"
+"       詳細は添付の出荷オーダーをご確認下さい。<br/><br/>\n"
 "        宜しくお願い致します。\n"
 "        <t t-if=\"user.signature\" data-o-mail-quote-container=\"1\">\n"
 "            <br/>\n"
@@ -644,9 +613,8 @@ msgid ""
 "                                All products could not be reserved. Click on "
 "the \"Check Availability\" button to try to reserve products."
 msgstr ""
-"<i class=\"fa fa-exclamation-triangle\"/>1すべての商品を引当できませんでし"
-"た。 '在庫を確認' ボタンをクリックして、プロダクトの引当を試みてください。</"
-"i>"
+"<i class=\"fa fa-exclamation-triangle\"/>1すべての商品を引当できませんでした"
+"。 '在庫を確認' ボタンをクリックして、プロダクトの引当を試みてください。</i>"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.stock_picking_type_kanban
@@ -722,7 +690,7 @@ msgstr "<span class=\"o_stat_text\">移動</span>"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_form
 msgid "<span class=\"o_stat_text\">Next Transfer</span>"
-msgstr "<span class=\"o_stat_text\">次の転送</span>"
+msgstr "<span class=\"o_stat_text\">次の移動</span>"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.product_form_view_procurement_button
@@ -750,7 +718,7 @@ msgstr "<span class=\"o_stat_text\">プロダクト移動</span>"
 #: model_terms:ir.ui.view,arch_db:stock.product_form_view_procurement_button
 #: model_terms:ir.ui.view,arch_db:stock.product_template_form_view_procurement_button
 msgid "<span class=\"o_stat_text\">Putaway Rules</span>"
-msgstr "<span class=\"o_stat_text\">入庫規則</span>"
+msgstr "<span class=\"o_stat_text\">入庫ルール</span>"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_warehouse
@@ -772,7 +740,7 @@ msgstr "<span class=\"o_stat_text\">トレーサビリティ</span>"
 #: model_terms:ir.ui.view,arch_db:stock.report_delivery_document
 #: model_terms:ir.ui.view,arch_db:stock.report_picking
 msgid "<span><strong>Delivery Address:</strong></span>"
-msgstr "<span><strong>配送先住所:</strong></span>"
+msgstr "<span><strong>配送先:</strong></span>"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.report_return_slip
@@ -831,7 +799,7 @@ msgstr "<strong>配送</strong>"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.report_picking
 msgid "<strong>Delivery address</strong>"
-msgstr "<strong>配送先住所</strong>"
+msgstr "<strong>配送先</strong>"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.stock_inventory_conflict_form_view
@@ -887,7 +855,7 @@ msgstr "<strong>梱包タイプ:</strong>"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.report_picking
 msgid "<strong>Product Barcode</strong>"
-msgstr "<strong>製品バーコード</strong>"
+msgstr "<strong>プロダクトバーコード</strong>"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.report_delivery_document
@@ -976,14 +944,14 @@ msgstr "バーコードは１つの梱包タイプに対して１つのみ割り
 #. module: stock
 #: model:ir.model.constraint,message:stock.constraint_stock_warehouse_orderpoint_product_location_check
 msgid "A replenishment rule already exists for this product on this location."
-msgstr "このロケーションのこのプロダクトについて補充規則が既に存在します。"
+msgstr "このロケーションのこのプロダクトについて補充ルールが既に存在します。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_product_product__is_storable
 #: model:ir.model.fields,help:stock.field_product_template__is_storable
 #: model:ir.model.fields,help:stock.field_stock_move__is_storable
 msgid "A storable product is a product for which you manage stock."
-msgstr "在庫可能プロダクトは、在庫を管理するプロダクトです。"
+msgstr "在庫可能品は、在庫を管理する対象となるプロダクトのことです。"
 
 #. module: stock
 #: model:res.groups,name:stock.group_warning_stock
@@ -1020,7 +988,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:stock.field_stock_warehouse__active
 #: model:ir.model.fields,field_description:stock.field_stock_warehouse_orderpoint__active
 msgid "Active"
-msgstr "アクティブ"
+msgstr "有効"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_lot__activity_ids
@@ -1032,7 +1000,7 @@ msgstr "活動"
 #: model:ir.model.fields,field_description:stock.field_stock_lot__activity_exception_decoration
 #: model:ir.model.fields,field_description:stock.field_stock_picking__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr "例外活動文字装飾"
+msgstr "例外の活動を示す装飾"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_lot__activity_state
@@ -1044,7 +1012,7 @@ msgstr "活動状態"
 #: model:ir.model.fields,field_description:stock.field_stock_lot__activity_type_icon
 #: model:ir.model.fields,field_description:stock.field_stock_picking__activity_type_icon
 msgid "Activity Type Icon"
-msgstr "活動種別アイコン"
+msgstr "活動タイプアイコン"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.stock_picking_view_activity
@@ -1123,7 +1091,7 @@ msgstr "明細追加: %s"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
 msgid "Add quality checks to your transfer operations"
-msgstr "転送オペレーションに品質検査を追加"
+msgstr "移動オペレーションに品質検査を追加"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_form
@@ -1147,7 +1115,7 @@ msgstr "住所"
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_rule__partner_address_id
 msgid "Address where goods should be delivered. Optional."
-msgstr "製品の配送先住所。オプション。"
+msgstr "製品の配送先。オプション。"
 
 #. module: stock
 #: model:ir.ui.menu,name:stock.menu_stock_adjustments
@@ -1167,7 +1135,7 @@ msgstr "高度なスケジューリング"
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_move__procure_method__make_to_order
 msgid "Advanced: Apply Procurement Rules"
-msgstr "高度：調達規則の適用"
+msgstr "高度：調達ルールの適用"
 
 #. module: stock
 #. odoo-python
@@ -1200,7 +1168,7 @@ msgstr "全プロダクト"
 #. module: stock
 #: model:ir.actions.act_window,name:stock.stock_picking_action_picking_type
 msgid "All Transfers"
-msgstr "全ての転送"
+msgstr "全ての移動"
 
 #. module: stock
 #. odoo-javascript
@@ -1340,8 +1308,7 @@ msgstr "全てに適用"
 msgid ""
 "Apply specific route for the replenishment instead of product's default "
 "routes."
-msgstr ""
-"プロダクトのデフォルトルートの代わりに、補充に特定のルートを適用します。"
+msgstr "プロダクトのデフォルトルートの代わりに、補充に特定のルートを適用します。"
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__res_company__annual_inventory_month__4
@@ -1367,7 +1334,7 @@ msgstr "アーカイブ済"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_form
 msgid "Are you sure you want to cancel this transfer?"
-msgstr "この転送を本当に取消しますか？"
+msgstr "この移動を本当に取消しますか？"
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_picking__move_type__direct
@@ -1397,7 +1364,7 @@ msgstr "全て割当"
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_picking__owner_id
 msgid "Assign Owner"
-msgstr "オーナーを割当"
+msgstr "所有者を割当"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_internal_search
@@ -1445,7 +1412,7 @@ msgstr "自動"
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_picking_type__auto_print_delivery_slip
 msgid "Auto Print Delivery Slip"
-msgstr "配送伝票の自動印刷"
+msgstr "納品伝票の自動印刷"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_picking_type__auto_print_lot_labels
@@ -1583,7 +1550,7 @@ msgstr "バーコードデモ"
 #. module: stock
 #: model:ir.ui.menu,name:stock.menu_wms_barcode_nomenclature_all
 msgid "Barcode Nomenclatures"
-msgstr "バーコード表現規則"
+msgstr "バーコード表現ルール"
 
 #. module: stock
 #: model:ir.model,name:stock.model_barcode_rule
@@ -1603,7 +1570,7 @@ msgstr "バーコードが有効なEAN"
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_res_config_settings__module_stock_picking_batch
 msgid "Batch, Wave & Cluster Transfers"
-msgstr "バッチ、ウェーブ、クラスタ転送"
+msgstr "バッチ、ウェーブ、クラスタ移動"
 
 #. module: stock
 #. odoo-python
@@ -1681,8 +1648,8 @@ msgstr ""
 msgid ""
 "By unchecking the active field, you may hide a location without deleting it."
 msgstr ""
-"アクティブな項目のチェックを外すことで、ロケーションを削除することなしに非表"
-"示にできます。"
+"有効な項目のチェックを外すことで、ロケーションを削除することなしに非表示にで"
+"きます。"
 
 #. module: stock
 #. odoo-python
@@ -1791,10 +1758,10 @@ msgid ""
 "legislation of the country in which the client is located."
 msgstr ""
 "一部の国では、国内法に従い、請求書の金額に対して源泉徴収が適用されます。源泉"
-"徴収は、クライアントが税務当局に支払うことになります。いかなる場合において"
-"も、My Company（Chicago）は、その国の法律に関連する費用に関与することはできま"
-"せん。従って、請求書の金額は、その全額がMy Company (Chicago)に対するものであ"
-"り、顧客が所在する国の法律に関連する費用は含まれません。"
+"徴収は、クライアントが税務当局に支払うことになります。いかなる場合においても"
+"、My Company（Chicago）は、その国の法律に関連する費用に関与することはできませ"
+"ん。従って、請求書の金額は、その全額がMy Company (Chicago)に対するものであり"
+"、顧客が所在する国の法律に関連する費用は含まれません。"
 
 #. module: stock
 #: model:ir.actions.act_window,name:stock.action_change_product_quantity
@@ -1808,8 +1775,7 @@ msgstr "プロダクト数量変更"
 msgid ""
 "Changing the Lot/Serial number for move lines with different products is not "
 "allowed."
-msgstr ""
-"移動明細のロット/シリアル番号を異なるプロダクトで変更することはできません。"
+msgstr "移動明細のロット/シリアル番号を異なるプロダクトで変更することはできません。"
 
 #. module: stock
 #. odoo-python
@@ -1822,8 +1788,8 @@ msgid ""
 "Changing the company of this record is forbidden at this point, you should "
 "rather archive it and create a new one."
 msgstr ""
-"この時点でこのレコードの会社を変更することは禁止されています。むしろアーカイ"
-"ブして新しいレコードを作成する必要があります。"
+"この時点でこのレコードの会社を変更することは禁止されています。むしろ"
+"アーカイブして新しいレコードを作成する必要があります。"
 
 #. module: stock
 #. odoo-python
@@ -1837,7 +1803,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/stock/models/stock_move_line.py:0
 msgid "Changing the product is only allowed in 'Draft' state."
-msgstr "製品の変更は、'ドラフト'状態でのみ許可されます。"
+msgstr "製品の変更は、'下書き'状態でのみ許可されます。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_res_config_settings__barcode_separator
@@ -2084,7 +2050,7 @@ msgstr "移動を予約するタイミングを計算する"
 #. module: stock
 #: model:ir.model,name:stock.model_res_config_settings
 msgid "Config Settings"
-msgstr "コンフィグ設定"
+msgstr "構成設定"
 
 #. module: stock
 #: model:ir.ui.menu,name:stock.menu_stock_config_settings
@@ -2134,8 +2100,8 @@ msgid ""
 "replenishment, set to 0 for just-in-time.\n"
 "The value depends on the type of the route (Buy or Manufacture)"
 msgstr ""
-"ジャスト・イン・タイムの場合は0に設定し、プロダクト補充時に先の日にちのプロダ"
-"クト予測を検討します。\n"
+"ジャスト・イン・タイムの場合は0に設定し、プロダクト補充時に先の日付の"
+"プロダクト予測を検討します。\n"
 "値はルートのタイプ（購買または製造）に依存します。"
 
 #. module: stock
@@ -2175,7 +2141,7 @@ msgstr "内容"
 #: model_terms:ir.ui.view,arch_db:stock.inventory_warning_reset_view
 #: model_terms:ir.ui.view,arch_db:stock.inventory_warning_set_view
 msgid "Continue"
-msgstr "次へ進む"
+msgstr "続行"
 
 #. module: stock
 #. odoo-javascript
@@ -2224,7 +2190,7 @@ msgstr "ピッキングのバックオーダー件数"
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_picking_type__count_picking_draft
 msgid "Count Picking Draft"
-msgstr "ピッキングのドラフト件数"
+msgstr "ピッキングの下書き件数"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_picking_type__count_picking_late
@@ -2434,8 +2400,7 @@ msgstr "作成日"
 msgid ""
 "Creating a new warehouse will automatically activate the Storage Locations "
 "setting"
-msgstr ""
-"新しい倉庫を作成すると、自動的に保管ロケーションの設定が有効になります。"
+msgstr "新しい倉庫を作成すると、自動的に保管ロケーションの設定が有効になります。"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_picking__date
@@ -2504,15 +2469,15 @@ msgid ""
 "Otherwise, this includes goods stored in any Stock Location with 'internal' "
 "type."
 msgstr ""
-"現在の製品の数量。\n"
+"現在のプロダクトの数量。\n"
 "単一の在庫ロケーションとの関連では、これには、このロケーションに保管されてい"
 "る製品またはその子が含まれます。\n"
 "単一の倉庫のコンテキストでは、この倉庫の在庫ロケーションに保管されている製品"
 "またはその子品が含まれます。\n"
 "このショップの倉庫の保管ロケーションに保管されているか、またはその子のいずれ"
 "かに保管されています。\n"
-"それ以外の場合は、「内部」タイプの在庫ロケーションに保管されているロケーショ"
-"ンが含まれます。"
+"それ以外の場合は、「内部」タイプの在庫ロケーションに保管されている"
+"ロケーションが含まれます。"
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__product_label_layout__move_quantity__custom
@@ -2602,7 +2567,7 @@ msgstr "DEMO_UOM"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
 msgid "DHL Connector"
-msgstr ""
+msgstr "DHLコネクタ"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_res_config_settings__module_delivery_dhl
@@ -2645,7 +2610,7 @@ msgstr "補充が行われるべき日付。"
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking__date_done
 msgid "Date at which the transfer has been processed or cancelled."
-msgstr "転送が処理または取消された日"
+msgstr "移動が処理または取消された日"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_location__next_inventory_date
@@ -2655,7 +2620,7 @@ msgstr "周期スケジュールを元に次回予定されている棚卸日"
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_picking__date_done
 msgid "Date of Transfer"
-msgstr "転送日"
+msgstr "移動日"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_location__last_inventory_date
@@ -2687,8 +2652,8 @@ msgid ""
 "        If greater than the last day of a month, then the last day of the "
 "month will be selected instead."
 msgstr ""
-"年次棚卸を行う月の日。ゼロまたは負の場合は、代わりに月の初日が選択されま"
-"す。\n"
+"年次棚卸を行う月の日。ゼロまたは負の場合は、代わりに月の初日が選択されます"
+"。\n"
 "　月の最終日よりも大きい場合は、その月の最終日が選択されます。"
 
 #. module: stock
@@ -2791,8 +2756,8 @@ msgid ""
 "Define a minimum stock rule so that Odoo automatically creates requests for "
 "quotations or confirmed manufacturing orders to resupply your stock."
 msgstr ""
-"最小在庫規則を定義して、在庫を補充するための見積依頼または製造オーダのドラフ"
-"トをOdooが自動的に作成するようにします。"
+"最小在庫規則を定義して、在庫を補充するための見積依頼または製造オーダの下書き"
+"をOdooが自動的に作成するようにします。"
 
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_warehouse_form
@@ -2831,9 +2796,9 @@ msgid ""
 "setting)."
 msgstr ""
 "このロケーション用にプロダクトを取り出す厳密なロケーション（棚）、ロットなど"
-"を提案するのに使用されるデフォルトの方法を定義します。この方法はプロダクトカ"
-"テゴリレベルで強制することができ、ここで何も設定されていない場合、親ロケー"
-"ションでフォールバックが行われます。\n"
+"を提案するのに使用されるデフォルトの方法を定義します。この方法は"
+"プロダクトカテゴリレベルで強制することができ、ここで何も設定されていない場合"
+"、親ロケーションでフォールバックが行われます。\n"
 "\n"
 "FIFO：最初にストックされたプロダクト/ロットが最初に移動されます。\n"
 "LIFO：最後にストックされたプロダクト/ロットが最初に移動されます。\n"
@@ -2905,13 +2870,13 @@ msgstr "出荷"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_form
 msgid "Delivery Address"
-msgstr "配送先住所"
+msgstr "配送先"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_lot_report__delivery_date
 #: model_terms:ir.ui.view,arch_db:stock.search_customer_lot_filter
 msgid "Delivery Date"
-msgstr "配送日"
+msgstr "納品予定日"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_res_config_settings__module_delivery
@@ -2934,7 +2899,7 @@ msgstr "配送ルート"
 #: model:ir.actions.report,name:stock.action_report_delivery
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_type_form
 msgid "Delivery Slip"
-msgstr "配送伝票"
+msgstr "納品伝票"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_procurement_group__move_type
@@ -2952,19 +2917,18 @@ msgstr "配送日"
 msgid ""
 "Delivery lead time, in days. It's the number of days, promised to the "
 "customer, between the confirmation of the sales order and the delivery."
-msgstr ""
-"納期(日数)。これは、受注の確認から納品までの、顧客に約束された日数です。"
+msgstr "納期(日数)。これは、受注の確認から納品までの、顧客に約束された日数です。"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_lot__delivery_count
 msgid "Delivery order count"
-msgstr "配送オーダカウント"
+msgstr "出荷オーダカウント"
 
 #. module: stock
 #. odoo-python
 #: code:addons/stock/models/stock_lot.py:0
 msgid "Delivery orders of %s"
-msgstr "以下の配送オーダ：%s"
+msgstr "以下の出荷オーダ：%s"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_move__product_uom_qty
@@ -3012,8 +2976,8 @@ msgid ""
 "of the product: whether it will be bought, manufactured, replenished on "
 "order, etc."
 msgstr ""
-"インストールされているモジュールに応じて、製品のルートを定義できます。つま"
-"り、購入、製造、注文時に補充するかどうかなどです。"
+"インストールされているモジュールに応じて、製品のルートを定義できます。つまり"
+"、購入、製造、注文時に補充するかどうかなどです。"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_lot__note
@@ -3026,12 +2990,12 @@ msgstr "説明"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_template_property_form
 msgid "Description for Delivery Orders"
-msgstr "配送オーダ用説明"
+msgstr "出荷オーダ用説明"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_template_property_form
 msgid "Description for Internal Transfers"
-msgstr "内部転送用説明"
+msgstr "内部移動用説明"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_template_property_form
@@ -3047,7 +3011,7 @@ msgstr "ピッキングの説明"
 #: model:ir.model.fields,field_description:stock.field_product_product__description_pickingout
 #: model:ir.model.fields,field_description:stock.field_product_template__description_pickingout
 msgid "Description on Delivery Orders"
-msgstr "配送オーダ用説明"
+msgstr "出荷オーダ用説明"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_product_product__description_picking
@@ -3064,7 +3028,7 @@ msgstr "入荷用説明"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.report_delivery_document
 msgid "Description on transfer"
-msgstr "転送の説明"
+msgstr "移動の説明"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_move_line__description_picking
@@ -3089,7 +3053,7 @@ msgstr "移動先梱包IDドメイン"
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_move__partner_id
 msgid "Destination Address "
-msgstr "配送先住所"
+msgstr "配送先 "
 
 #. module: stock
 #. odoo-python
@@ -3125,12 +3089,12 @@ msgstr "移動先移動"
 #: model_terms:ir.ui.view,arch_db:stock.stock_move_line_view_search
 #: model_terms:ir.ui.view,arch_db:stock.view_move_line_form
 msgid "Destination Package"
-msgstr "先梱包"
+msgstr "宛先梱包"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.message_body
 msgid "Destination Package:"
-msgstr "先梱包："
+msgstr "宛先梱包："
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_package_destination__location_dest_id
@@ -3216,7 +3180,7 @@ msgstr "インポートロットを表示"
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_res_config_settings__group_lot_on_delivery_slip
 msgid "Display Lots & Serial Numbers on Delivery Slips"
-msgstr "ロット/シリアル番号を配送伝票に表示"
+msgstr "ロット/シリアル番号を納品伝票に表示"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_lot_label_layout__display_name
@@ -3272,7 +3236,7 @@ msgstr "表示名"
 #. module: stock
 #: model:res.groups,name:stock.group_lot_on_delivery_slip
 msgid "Display Serial & Lot Number in Delivery Slips"
-msgstr "配送伝票にシリアル/ロット番号表示"
+msgstr "納品伝票にシリアル/ロット番号表示"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.package_level_tree_view_picking
@@ -3324,7 +3288,7 @@ msgstr "完了パッケージング数量"
 #: model_terms:ir.ui.view,arch_db:stock.report_picking
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_internal_search
 msgid "Draft"
-msgstr "ドラフト"
+msgstr "下書き"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_internal_search
@@ -3424,8 +3388,7 @@ msgstr ""
 "Odooバーコードアプリでペースの速い体験をお楽しみください。それは非常に速く、"
 "安定したインターネット接続がなくても機能します。在庫調整、バッチピッキング、"
 "ロットまたはパレットの移動、在庫不足チェックなど、すべてのフローをサポートし"
-"ます。'アプリ'メニューに移動して、バーコードインターフェイスをアクティブにし"
-"ます。"
+"ます。'アプリ'メニューに移動して、バーコードインターフェイスを有効にします。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_product_product__tracking
@@ -3447,10 +3410,10 @@ msgid ""
 "            location to the Stock location. Each report can be performed on\n"
 "            physical, partner or virtual locations."
 msgstr ""
-"Odooのすべての在庫オペレーションは、プロダクトをあるロケーションから別のロ"
-"ケーションに移動します。\n"
-" たとえば、仕入先からプロダクトを受け取った場合、Odooはプロダクトを仕入先のロ"
-"ケーションから在庫のロケーションに移動します。\n"
+"Odooのすべての在庫オペレーションは、プロダクトをあるロケーションから別の"
+"ロケーションに移動します。\n"
+" たとえば、仕入先からプロダクトを受け取った場合、Odooはプロダクトを仕入先の"
+"ロケーションから在庫のロケーションに移動します。\n"
 "各レポートは、物理的、パートナーまたは仮想のロケーションにて実行できます。"
 
 #. module: stock
@@ -3707,7 +3670,7 @@ msgstr "予測在庫"
 #: model:ir.model.fields,field_description:stock.field_product_template__virtual_available
 #: model:ir.model.fields,field_description:stock.field_stock_move__availability
 msgid "Forecasted Quantity"
-msgstr "見通し数量"
+msgstr "予測数量"
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__report_stock_quantity__state__in
@@ -3770,7 +3733,7 @@ msgstr "自由に使用できる数量"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.product_product_stock_tree
 msgid "Free to Use"
-msgstr "引当なし"
+msgstr "利用可能"
 
 #. module: stock
 #. odoo-javascript
@@ -3787,7 +3750,7 @@ msgstr "移動元"
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_move_line__owner_id
 msgid "From Owner"
-msgstr "オーナーから"
+msgstr "所有者から"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_location__complete_name
@@ -4000,7 +3963,7 @@ msgstr "履歴"
 #. odoo-javascript
 #: code:addons/stock/static/src/views/search/stock_orderpoint_search_panel.xml:0
 msgid "Horizon"
-msgstr "水平"
+msgstr "計画期間"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__reservation_method
@@ -4078,8 +4041,8 @@ msgid ""
 "the client."
 msgstr ""
 "支払期日から 60日以上経過しても支払いが未納の場合、My Company (Chicago) は債"
-"権回収会社に依頼する権利を有します。弁護士費用は全てお客様のご負担となりま"
-"す。"
+"権回収会社に依頼する権利を有します。弁護士費用は全てお客様のご負担となります"
+"。"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
@@ -4111,13 +4074,12 @@ msgstr "チェックした場合は、新しいメッセージに注意が必要
 #: model:ir.model.fields,help:stock.field_stock_scrap__message_has_error
 #: model:ir.model.fields,help:stock.field_stock_scrap__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
-msgstr "チェックした場合は、一部のメッセージに配信エラーが発生されました。"
+msgstr "チェックされている場合、一部のメッセージで送信エラーが発生しています。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_move__propagate_cancel
 msgid "If checked, when this move is cancelled, cancel the linked move too"
-msgstr ""
-"チェックした場合、この移動が取り消される際に、関連する移動も取り消されます。"
+msgstr "チェックした場合、この移動が取り消される際に、関連する移動も取り消されます。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_move_line__result_package_id
@@ -4130,8 +4092,8 @@ msgid ""
 "If the UoM of a lot is not 'units', the lot will be considered as a unit and "
 "only one label will be printed for this lot."
 msgstr ""
-"ロットの単位が'units'でない場合、そのロットは1単位とみなされ、そのロットのラ"
-"ベルは1枚のみ印刷されます。"
+"ロットの単位が'units'でない場合、そのロットは1単位とみなされ、そのロットの"
+"ラベルは1枚のみ印刷されます。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_warehouse_orderpoint__active
@@ -4139,8 +4101,8 @@ msgid ""
 "If the active field is set to False, it will allow you to hide the "
 "orderpoint without removing it."
 msgstr ""
-"アクティブな項目がFalseにセットされている場合は、発注点を削除することなく非表"
-"示にできます。"
+"有効化フィールドをFalseに設定すると、補充ルールを削除せずに非表示にすることが"
+"できます。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_route__active
@@ -4148,8 +4110,8 @@ msgid ""
 "If the active field is set to False, it will allow you to hide the route "
 "without removing it."
 msgstr ""
-"このアクティブ項目をFalseに設定すると、ルートは削除することなく非表示にするこ"
-"とができます。"
+"この有効項目をFalseに設定すると、ルートは削除することなく非表示にすることがで"
+"きます。"
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_storage_category__allow_new_product__empty
@@ -4168,7 +4130,7 @@ msgid ""
 "of a picking when it is validated."
 msgstr ""
 "このチェックボックスにチェックを入れると、Odooはピッキングが認証されると自動"
-"的に配送伝票を印刷します。"
+"的に納品伝票を印刷します。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking_type__auto_print_lot_labels
@@ -4263,8 +4225,8 @@ msgid ""
 "If this is checked only, it will suppose you want to create new Lots/Serial "
 "Numbers, so you can provide them in a text field. "
 msgstr ""
-"これがチェックされている場合は、新しいロット/シリアルナンバーを作成して、テキ"
-"ストフィールドに入力することができます。"
+"これがチェックされている場合は、新しいロット/シリアルナンバーを作成して、"
+"テキストフィールドに入力することができます。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_move_line__picking_type_use_existing_lots
@@ -4275,9 +4237,9 @@ msgid ""
 "can also decide to not put lots in this operation type.  This means it will "
 "create stock with no lot or not put a restriction on the lot taken. "
 msgstr ""
-"これをチェックすると、ロット/シリアル番号を選択できるようになります。このオペ"
-"レーションタイプにロットを入れないこともできます。これは、ロットなしで在庫を"
-"作成するか、取得するロットに制限を設けないことを意味します。"
+"これをチェックすると、ロット/シリアル番号を選択できるようになります。この"
+"オペレーションタイプにロットを入れないこともできます。これは、ロットなしで在"
+"庫を作成するか、取得するロットに制限を設けないことを意味します。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking__return_id
@@ -4313,7 +4275,7 @@ msgstr "チェックを外すと、削除せずに規則を非表示にするこ
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_backorder_confirmation_line__backorder_confirmation_id
 msgid "Immediate Transfer"
-msgstr "今すぐ転送"
+msgstr "今すぐ移動"
 
 #. module: stock
 #. odoo-javascript
@@ -4347,7 +4309,7 @@ msgstr "在庫あり"
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_warehouse__in_type_id
 msgid "In Type"
-msgstr "入荷タイプ"
+msgstr "入庫タイプ"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_move__date_deadline
@@ -4358,10 +4320,10 @@ msgid ""
 "        In case of incoming flow, validate the transfer before this date in "
 "order to have these products in stock at the date promised by the supplier"
 msgstr ""
-"出荷フローの場合は、この期日までに転送を検証し、顧客に約束の期日に配送できる"
+"出荷フローの場合は、この期日までに移動を検証し、顧客に約束の期日に配送できる"
 "ようにします。\n"
 "       入荷フローがある場合、仕入先が約束した期日にこれらのプロダクトを在庫し"
-"ておくために、この期日までに転送を検証して下さい。"
+"ておくために、この期日までに移動を検証して下さい。"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.quant_package_search_view
@@ -4399,7 +4361,7 @@ msgstr "入荷日"
 #. odoo-javascript
 #: code:addons/stock/static/src/stock_forecasted/forecasted_details.xml:0
 msgid "Incoming Draft Transfer"
-msgstr "ドラフト入荷予定"
+msgstr "下書き入荷予定"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_location__incoming_move_line_ids
@@ -4416,8 +4378,8 @@ msgstr "入荷"
 #: code:addons/stock/static/src/client_actions/multi_print.js:0
 msgid "Incorrect type of action submitted as a report, skipping action"
 msgstr ""
-"レポートとして提出されたアクションのタイプが正しくないため、アクションがス"
-"キップされます。"
+"レポートとして提出されたアクションのタイプが正しくないため、アクションが"
+"スキップされます。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_quant__inventory_diff_quantity
@@ -4490,7 +4452,7 @@ msgstr "内部参照"
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_picking_type__code__internal
 msgid "Internal Transfer"
-msgstr "内部転送"
+msgstr "内部移動"
 
 #. module: stock
 #. odoo-python
@@ -4498,7 +4460,7 @@ msgstr "内部転送"
 #: model:ir.actions.act_window,name:stock.action_picking_tree_internal
 #: model:stock.picking.type,name:stock.picking_type_internal
 msgid "Internal Transfers"
-msgstr "内部転送"
+msgstr "内部移動"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_res_company__internal_transit_location_id
@@ -4629,7 +4591,7 @@ msgstr "在庫ロケーション"
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_location__usage__inventory
 msgid "Inventory Loss"
-msgstr "在庫ロス"
+msgstr "在庫損失"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.product_template_search_view_inherit_stock
@@ -4645,7 +4607,7 @@ msgstr "手持在庫"
 #. module: stock
 #: model:ir.actions.act_window,name:stock.stock_picking_type_action
 msgid "Inventory Overview"
-msgstr "在庫管理概要"
+msgstr "在庫の概要"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_quant__inventory_quantity_set
@@ -4850,17 +4812,17 @@ msgstr "ノートパソコン"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.stock_move_line_view_search
 msgid "Last 12 Months"
-msgstr "過去12か月"
+msgstr "直近12か月"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.stock_move_line_view_search
 msgid "Last 3 Months"
-msgstr "過去3か月"
+msgstr "直近3か月"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.stock_move_line_view_search
 msgid "Last 30 Days"
-msgstr "過去30日間"
+msgstr "直近30日"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_quant__last_count_date
@@ -4997,7 +4959,7 @@ msgstr "遅延"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_internal_search
 msgid "Late Activities"
-msgstr "遅れた活動"
+msgstr "期限超過の活動"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_internal_search
@@ -5292,7 +5254,7 @@ msgstr "ロット/シリアル番号"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
 msgid "Lots & Serial numbers will appear on the delivery slip"
-msgstr "配送伝票にロット/シリアル番号が表示されます"
+msgstr "納品伝票にロット/シリアル番号が表示されます"
 
 #. module: stock
 #: model:ir.actions.act_window,name:stock.action_production_lot_form
@@ -5513,7 +5475,7 @@ msgstr "最小在庫規則"
 #: model:ir.model.fields,field_description:stock.field_stock_return_picking_line__move_id
 #: model:ir.model.fields,field_description:stock.field_stock_scrap__move_ids
 msgid "Move"
-msgstr "仕訳"
+msgstr "移動"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_stock_move_operations
@@ -5586,8 +5548,8 @@ msgid ""
 "one big picking."
 msgstr ""
 "このオーダポイントを介して作成された移動は、この調達グループに配置されます。"
-"何も指定されていない場合、在庫規則によって生成された動きは1つの大きなピッキン"
-"グにグループ化されます。"
+"何も指定されていない場合、在庫規則によって生成された動きは1つの大きな"
+"ピッキングにグループ化されます。"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_res_config_settings__group_stock_adv_location
@@ -5639,7 +5601,7 @@ msgstr "自分のカウント"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_internal_search
 msgid "My Transfers"
-msgstr "自分の転送"
+msgstr "自分の移動"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_product_removal__name
@@ -5717,7 +5679,7 @@ msgstr "新規手持在庫数"
 #. module: stock
 #: model:ir.actions.act_window,name:stock.action_picking_form
 msgid "New Transfer"
-msgstr "新規転送"
+msgstr "新規移動"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_lot__activity_calendar_event_id
@@ -5752,7 +5714,7 @@ msgstr "次回見込"
 #. odoo-python
 #: code:addons/stock/models/stock_picking.py:0
 msgid "Next Transfers"
-msgstr "次の転送"
+msgstr "次の移動"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_quant__inventory_date
@@ -5762,7 +5724,7 @@ msgstr "次回の手持在庫数量を数える計画日"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.exception_on_picking
 msgid "Next transfer(s) impacted:"
-msgstr "影響を受ける次の転送(複数):"
+msgstr "影響を受ける次の移動(複数):"
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_putaway_rule__sublocation__no
@@ -5773,7 +5735,7 @@ msgstr "いいえ"
 #. odoo-python
 #: code:addons/stock/report/report_stock_reception.py:0
 msgid "No %s selected or a delivery order selected"
-msgstr "%sが選択されていないか、または配送オーダが選択されています。"
+msgstr "%sが選択されていないか、または出荷オーダが選択されています。"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_backorder_confirmation
@@ -5823,7 +5785,7 @@ msgstr "このロットでは操作は行われません。"
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_get_picking_type_operations
 msgid "No operations found. Let's create a transfer!"
-msgstr "オペレーションがみつかりません。転送を作成しましょう！"
+msgstr "オペレーションがみつかりません。移動を作成しましょう！"
 
 #. module: stock
 #. odoo-python
@@ -5843,8 +5805,8 @@ msgid ""
 "No products to return (only lines in Done state and not fully returned yet "
 "can be returned)."
 msgstr ""
-"返品する製品はありません(返品できるのは、完了状態で完全には返品されていないラ"
-"インのみです)。"
+"返品する製品はありません(返品できるのは、完了状態で完全には返品されていない"
+"ラインのみです)。"
 
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_putaway_tree
@@ -5868,8 +5830,8 @@ msgid ""
 "No rule has been found to replenish \"%(product)s\" in \"%(location)s\".\n"
 "Verify the routes configuration on the product."
 msgstr ""
-"\"%(product)s\"に\"%(location)s\"を補充する規則は見つかりませんでした。プロダ"
-"クトのルート構成を確認します。"
+"\"%(product)s\"に\"%(location)s\"を補充する規則は見つかりませんでした。"
+"プロダクトのルート構成を確認します。"
 
 #. module: stock
 #. odoo-python
@@ -5891,7 +5853,7 @@ msgstr "表示する在庫なし"
 #: model_terms:ir.actions.act_window,help:stock.action_picking_type_list
 #: model_terms:ir.ui.view,arch_db:stock.help_message_template
 msgid "No transfer found. Let's create one!"
-msgstr "転送が見つかりません。作ってみましょう!"
+msgstr "移動が見つかりません。作ってみましょう!"
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_move__priority__0
@@ -5911,7 +5873,7 @@ msgstr "利用不可"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.stock_reorder_report_search
 msgid "Not Snoozed"
-msgstr "一時停止されていない"
+msgstr "一時保留なし"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_form
@@ -5921,7 +5883,7 @@ msgstr "メモ"
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_picking__note
 msgid "Notes"
-msgstr "ノート"
+msgstr "メモ"
 
 #. module: stock
 #. odoo-python
@@ -5970,7 +5932,7 @@ msgstr "過去12か月の間に入庫した在庫移動の数"
 #: model:ir.model.fields,help:stock.field_stock_picking__message_needaction_counter
 #: model:ir.model.fields,help:stock.field_stock_scrap__message_needaction_counter
 msgid "Number of messages requiring action"
-msgstr "アクションを必要とするメッセージの数"
+msgstr "対応が必要なメッセージ数"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_lot__message_has_error_counter
@@ -6008,10 +5970,10 @@ msgid ""
 msgstr ""
 "OdooはデフォルトでPDFプレビューを開きます。すぐに印刷したい場合（企業版ユーザ"
 "のみ）、\n"
-"                                       バーコードオペレータと同じローカルネッ"
-"トワーク上にあるコンピュータにIoTアプリをインストールし、\n"
-"                                        レポートのルーティングを設定しま"
-"す。\n"
+"                                       バーコードオペレータと同じ"
+"ローカルネットワーク上にあるコンピュータにIoTアプリをインストールし、\n"
+"                                        レポートのルーティングを設定します"
+"。\n"
 "                                        <br/>"
 
 #. module: stock
@@ -6050,7 +6012,7 @@ msgstr "手持在庫数"
 msgid ""
 "On hand quantity which hasn't been reserved on a transfer, in the default "
 "unit of measure of the product"
-msgstr "転送で引当されていない手持数量、プロダクトのデフォルトの数量単位"
+msgstr "移動で引当されていない手持数量、プロダクトのデフォルトの数量単位"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.product_template_kanban_stock_view
@@ -6152,8 +6114,7 @@ msgstr "梱包なしのオペレーション"
 msgid ""
 "Optimize your transfers by grouping operations together and assigning jobs "
 "to workers"
-msgstr ""
-"オペレーションをグループ化し、作業者に業務を割当てて運送を最適化します。"
+msgstr "オペレーションをグループ化し、作業者に業務を割当てて運送を最適化します。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_move__partner_id
@@ -6224,7 +6185,7 @@ msgstr "注文済"
 #: model:ir.model.fields,field_description:stock.field_stock_orderpoint_snooze__orderpoint_ids
 #: model:ir.model.fields,field_description:stock.field_stock_replenishment_info__orderpoint_id
 msgid "Orderpoint"
-msgstr "オーダポイント"
+msgstr "補充ルール"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_move_form
@@ -6267,15 +6228,15 @@ msgid ""
 "without prior warning in the event of late payment."
 msgstr ""
 "当社の請求書は、請求書または注文書のいずれかに別の支払期限が記載されていない"
-"限り、21営業日以内に支払われるものとします。支払期日までにお支払いがない場"
-"合、当社 (Chicago) は、残額の10%に相当する固定金利の支払いを要求する権利を留"
-"保します。当社 (Chicago) は、支払いが遅延した場合、事前の警告なしにサービスの"
-"提供を停止する権限を有します。"
+"限り、21営業日以内に支払われるものとします。支払期日までにお支払いがない場合"
+"、当社 (Chicago) は、残額の10%に相当する固定金利の支払いを要求する権利を留保"
+"します。当社 (Chicago) は、支払いが遅延した場合、事前の警告なしにサービスの提"
+"供を停止する権限を有します。"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_warehouse__out_type_id
 msgid "Out Type"
-msgstr "出荷タイプ"
+msgstr "出庫タイプ"
 
 #. module: stock
 #. odoo-javascript
@@ -6291,7 +6252,7 @@ msgstr "出荷予定"
 #. odoo-javascript
 #: code:addons/stock/static/src/stock_forecasted/forecasted_details.xml:0
 msgid "Outgoing Draft Transfer"
-msgstr "ドラフト出荷予定"
+msgstr "下書き出荷予定"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_location__outgoing_move_line_ids
@@ -6328,12 +6289,12 @@ msgstr "概要"
 #: model_terms:ir.ui.view,arch_db:stock.stock_move_line_view_search
 #: model_terms:ir.ui.view,arch_db:stock.view_move_line_form
 msgid "Owner"
-msgstr "オーナー"
+msgstr "所有者"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_move__restrict_partner_id
 msgid "Owner "
-msgstr "オーナー"
+msgstr "所有者"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.message_body
@@ -6466,7 +6427,7 @@ msgstr "梱包参照"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_quant_package_form
 msgid "Package Transfers"
-msgstr "梱包転送"
+msgstr "梱包移動"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_product_packaging__package_type_id
@@ -6536,7 +6497,7 @@ msgid ""
 "                Once created, the whole package can be moved at once, or "
 "products can be unpacked and moved as single units again."
 msgstr ""
-"パッケージは通常、転送(パック操作中)を介して作成され、さまざまな製品を含める"
+"パッケージは通常、移動(パック操作中)を介して作成され、さまざまな製品を含める"
 "ことができます。作成したら、パッケージ全体を一度に移動することも、製品を開梱"
 "して1つのユニットとして再度移動することもできます。"
 
@@ -6740,7 +6701,7 @@ msgstr "少なくとも1つ、ゼロではない量を指定してください�
 #. odoo-javascript
 #: code:addons/stock/static/src/widgets/stock_rescheduling_popover.xml:0
 msgid "Preceding operations"
-msgstr "先行操作"
+msgstr "先行オペレーション"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_product_replenish__route_id
@@ -6765,8 +6726,8 @@ msgid ""
 "Press the \"New\" button to define the quantity for a product in your stock "
 "or import quantities from a spreadsheet via the Actions menu"
 msgstr ""
-"\"新規\" ボタンをクリックして在庫のプロダクトの数量を定義するか、または \"ア"
-"クション\" メニューからスプレッドシートから数量をインポートします。"
+"\"新規\" ボタンをクリックして在庫のプロダクトの数量を定義するか、または "
+"\"アクション\" メニューからスプレッドシートから数量をインポートします。"
 
 #. module: stock
 #. odoo-javascript
@@ -6803,7 +6764,7 @@ msgstr "ラベル印刷"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_type_form
 msgid "Print label as:"
-msgstr "ラベルを以下として印刷:"
+msgstr "ラベルの印刷形式:"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_type_form
@@ -6976,7 +6937,7 @@ msgstr "プロダクトロットのフィルタ"
 #. module: stock
 #: model:ir.model,name:stock.model_stock_move_line
 msgid "Product Moves (Stock Move Line)"
-msgstr "プロダクトの移動(在庫移動ライン)"
+msgstr "プロダクト移動(在庫移動明細行)"
 
 #. module: stock
 #: model:ir.model,name:stock.model_product_packaging
@@ -7137,7 +7098,7 @@ msgstr "プロダクトの在庫可用性ステータス"
 msgid ""
 "Products will be reserved first for the transfers with the highest "
 "priorities."
-msgstr "プロダクトは、最も優先度の高い転送のために最初に引当されます。"
+msgstr "プロダクトは、最も優先度の高い移動のために最初に引当されます。"
 
 #. module: stock
 #. odoo-python
@@ -7274,7 +7235,7 @@ msgstr "品質管理ロケーション"
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_warehouse__qc_type_id
 msgid "Quality Control Type"
-msgstr "数量コントトールタイプ"
+msgstr "品質管理タイプ"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_res_config_settings__module_quality_control_worksheet
@@ -7290,7 +7251,7 @@ msgstr "品質ワークシート"
 #: model:ir.model.fields,field_description:stock.field_stock_warn_insufficient_qty__quant_ids
 #: model:ir.model.fields,field_description:stock.field_stock_warn_insufficient_qty_scrap__quant_ids
 msgid "Quant"
-msgstr "Quant"
+msgstr "在庫数量"
 
 #. module: stock
 #. odoo-python
@@ -7423,12 +7384,13 @@ msgid ""
 "Otherwise, this includes goods arriving to any Stock Location with "
 "'internal' type."
 msgstr ""
-"計画された入荷製品の数量。\n"
-"単一の在庫場所のコンテキストでは、これには、この場所またはその子のいずれかに"
-"到着する製品が含まれます。\n"
-"単一の倉庫の場合、これには、この倉庫またはその子の在庫場所に到着する製品が含"
-"まれます。\n"
-"それ以外の場合、これには'内部'タイプの在庫場所に到着する製品が含まれます。"
+"予定されている入庫プロダクトの数量。\n"
+"単一の在庫ロケーションのコンテキストでは、このロケーション、またはその子"
+"ロケーションに入庫予定の商品が含まれます。\n"
+"単一の倉庫のコンテキストでは、この倉庫の在庫ロケーション、またはその子"
+"ロケーションに入庫予定の商品が含まれます。\n"
+"それ以外の場合、タイプが '内部'のすべての在庫ロケーションに入庫予定の商品が含"
+"まれます。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_product_product__outgoing_qty
@@ -7901,8 +7863,8 @@ msgid ""
 "orders 2 pallets of 1000 units each and you only have 1600 in stock, then "
 "1600 will be reserved"
 msgstr ""
-"全パッケージング引当：部分パッケージングを引当しません。顧客が1000単位を2パ"
-"レット注文し、在庫が1600あった場合、1000のみが引き当てられます。\n"
+"全パッケージング引当：部分パッケージングを引当しません。顧客が1000単位を2"
+"パレット注文し、在庫が1600あった場合、1000のみが引き当てられます。\n"
 "部分パッケージング引当：部分パッケージング引当を許可します。顧客が1000単位を2"
 "パレットオーダし、在庫が1600あった場合、1,600が引当てられます。"
 
@@ -8048,11 +8010,11 @@ msgid ""
 "        Disposable boxes aren't reused, when scanning a disposable box in "
 "the barcode application, the contained products are added to the transfer."
 msgstr ""
-"再利用可能箱はバッチピッキングに使用され、その後空にして再利用されます。バー"
-"コードアプリケーションで、再利用可能箱をスキャンすると、この箱内のプロダクト"
-"が追加されます。\n"
+"再利用可能箱はバッチピッキングに使用され、その後空にして再利用されます。"
+"バーコードアプリケーションで、再利用可能箱をスキャンすると、この箱内の"
+"プロダクトが追加されます。\n"
 "使い捨て箱は再利用されず、バーコードアプリケーションで使い捨て箱をスキャンす"
-"ると、含まれている製品が転送に追加されます。"
+"ると、含まれている製品が移動に追加されます。"
 
 #. module: stock
 #: model:ir.actions.server,name:stock.action_revert_inventory_adjustment
@@ -8105,8 +8067,7 @@ msgstr "この製品でルートを選択できます"
 msgid ""
 "Routes will be created automatically to resupply this warehouse from the "
 "warehouses ticked"
-msgstr ""
-"チェックされた倉庫からこの倉庫に補給するためのルートが自動的に作成されます"
+msgstr "チェックされた倉庫からこの倉庫に補給するためのルートが自動的に作成されます"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_replenishment_info__warehouseinfo_ids
@@ -8190,7 +8151,7 @@ msgstr "SSCC:"
 #. module: stock
 #: model_terms:res.company,invoice_terms_html:stock.res_company_1
 msgid "STANDARD TERMS AND CONDITIONS OF SALE"
-msgstr "標準的な販売条件"
+msgstr "販売に関する標準取引条件"
 
 #. module: stock
 #. odoo-javascript
@@ -8347,9 +8308,9 @@ msgid ""
 "Selecting \"Blocking Message\" will throw an exception with the message and "
 "block the flow. The Message has to be written in the next field."
 msgstr ""
-"警告オプションを選択するとユーザにメッセージを通知します。メッセージをブロッ"
-"クを選択するとメッセージとともに例外が発生しその流れがブロックされます。メッ"
-"セージは次の項目で記述する必要があります。"
+"警告オプションを選択するとユーザにメッセージを通知します。メッセージを"
+"ブロックを選択するとメッセージとともに例外が発生しその流れがブロックされます"
+"。メッセージは次の項目で記述する必要があります。"
 
 #. module: stock
 #. odoo-python
@@ -8392,7 +8353,7 @@ msgstr "設定が有効な場合、オーダが配送された際に顧客に送
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_res_config_settings__barcode_separator
 msgid "Separator"
-msgstr "セパレータ"
+msgstr "区切り文字"
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__res_company__annual_inventory_month__9
@@ -8569,7 +8530,7 @@ msgstr "運送"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
 msgid "Shipping"
-msgstr "出荷"
+msgstr "配送"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
@@ -8580,7 +8541,7 @@ msgstr "配送コネクター"
 #: model:ir.model.fields,field_description:stock.field_stock_picking__move_type
 #: model:ir.model.fields,field_description:stock.field_stock_picking_type__move_type
 msgid "Shipping Policy"
-msgstr "配送ポリシー"
+msgstr "出荷方針"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_quant_package__shipping_weight
@@ -8595,8 +8556,8 @@ msgid ""
 "customer. Apply shipping connector from delivery methods."
 msgstr ""
 "配送コネクターを使用すると、正確な配送コストを計算し、配送ラベルを印刷し、倉"
-"庫での配送業者のピッキングを要求して顧客に配送できます。配送方法から配送コネ"
-"クターを適用します。"
+"庫での配送業者のピッキングを要求して顧客に配送できます。配送方法から配送"
+"コネクターを適用します。"
 
 #. module: stock
 #: model:mail.template,name:stock.mail_template_data_delivery_confirmation
@@ -8686,7 +8647,7 @@ msgstr "検証時に入荷レポートを表示"
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_backorder_confirmation__show_transfers
 msgid "Show Transfers"
-msgstr "転送を表示"
+msgstr "移動を表示"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_internal_search
@@ -8752,7 +8713,7 @@ msgstr "一時停止日"
 #. module: stock
 #: model:ir.model,name:stock.model_stock_orderpoint_snooze
 msgid "Snooze Orderpoint"
-msgstr "オーダポイント一時停止"
+msgstr "補充ルールを一時停止"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_orderpoint_snooze__predefined_date
@@ -8774,7 +8735,7 @@ msgstr ""
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_move_line__origin
 msgid "Source"
-msgstr "情報源"
+msgstr "参照元"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_move__origin
@@ -8782,7 +8743,7 @@ msgstr "情報源"
 #: model:ir.model.fields,field_description:stock.field_stock_scrap__origin
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_internal_search
 msgid "Source Document"
-msgstr "参照元"
+msgstr "参照元ドキュメント"
 
 #. module: stock
 #. odoo-python
@@ -8849,7 +8810,7 @@ msgstr "Starshipitコネクタ"
 #: model:ir.model.fields,field_description:stock.field_report_stock_quantity__state
 #: model:ir.model.fields,field_description:stock.field_stock_package_level__state
 msgid "State"
-msgstr "都道府県・州"
+msgstr "状態"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_move__state
@@ -8872,7 +8833,7 @@ msgid ""
 "Planned: Future activities."
 msgstr ""
 "活動に基づくステータス\n"
-"遅延: 期限が既に過ぎています\n"
+"期限超過：期限日がすでに過ぎています\n"
 "今日: 活動日は今日です\n"
 "予定: 将来の活動。"
 
@@ -8986,7 +8947,7 @@ msgstr "在庫補充レポート"
 #. module: stock
 #: model:ir.model,name:stock.model_stock_request_count
 msgid "Stock Request an Inventory Count"
-msgstr "棚卸数在庫要求"
+msgstr "在庫 棚卸依頼"
 
 #. module: stock
 #: model:ir.model,name:stock.model_stock_rule
@@ -9113,8 +9074,7 @@ msgstr "以下に保管"
 msgid ""
 "Store and retrieve information regarding every Lot/Serial Number (condition, "
 "product info, ...)."
-msgstr ""
-"ロット/シリアル番号ごとの情報(状態、プロダクト情報など)を保存し、取得します。"
+msgstr "ロット/シリアル番号ごとの情報(状態、プロダクト情報など)を保存し、取得します。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_res_config_settings__group_stock_multi_locations
@@ -9185,22 +9145,21 @@ msgid ""
 "available, the system will try to find a  rule to bring the products in the "
 "source location."
 msgstr ""
-"在庫から取得:プロダクトは、移動元ロケーションの利用可能な在庫から取得されま"
-"す。\n"
+"在庫から取得:プロダクトは、移動元ロケーションの利用可能な在庫から取得されます"
+"。\n"
 "別の規則をトリガーする:システムは、プロダクトを移動元ロケーションに持ってくる"
 "ための在庫規則を見つけようとします。利用可能な在庫は無視されます。\n"
 "在庫から取得、利用できない場合は、別の規則をトリガーします:プロダクトは、移動"
-"元ロケーションの利用可能な在庫から取得されます。利用可能な在庫がない場合、シ"
-"ステムは、移動元ロケーションにプロダクトを持ち込むための規則を見つけようとし"
-"ます。"
+"元ロケーションの利用可能な在庫から取得されます。利用可能な在庫がない場合、"
+"システムは、移動元ロケーションにプロダクトを持ち込むための規則を見つけようと"
+"します。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking__show_allocation
 msgid ""
 "Technical Field used to decide whether the button \"Allocation\" should be "
 "displayed."
-msgstr ""
-"”割り当て”ボタンを表示するかどうかを決定するために使用される技術フィールド。"
+msgstr "”割り当て”ボタンを表示するかどうかを決定するために使用される技術フィールド。"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_warehouse
@@ -9213,8 +9172,8 @@ msgid ""
 "Technical field used to compute whether the button \"Check Availability\" "
 "should be displayed."
 msgstr ""
-" \"在庫を確認\" ボタンを表示するかどうかを計算するために使用される技術フィー"
-"ルド。"
+" \"在庫を確認\" ボタンを表示するかどうかを計算するために使用される技術"
+"フィールド。"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_change_product_qty__product_tmpl_id
@@ -9228,8 +9187,8 @@ msgid ""
 "The %s location is required by the Inventory app and cannot be deleted, but "
 "you can archive it."
 msgstr ""
-"この%s位置情報は在庫アプリで必要なもので、削除することはできませんが、アーカ"
-"イブすることはできます。"
+"この%s位置情報は在庫アプリで必要なもので、削除することはできませんが、"
+"アーカイブすることはできます。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_rule__auto
@@ -9254,8 +9213,8 @@ msgid ""
 "The Picking Operations report has been deleted so you cannot print at this "
 "time unless the report is restored."
 msgstr ""
-"ピッキングオペレーションレポートが削除されたため、レポートが復元されない限"
-"り、現時点では印刷できません。"
+"ピッキングオペレーションレポートが削除されたため、レポートが復元されない限り"
+"、現時点では印刷できません。"
 
 #. module: stock
 #. odoo-python
@@ -9273,10 +9232,10 @@ msgstr ""
 "シリアル番号(%(serial_number)s)はすでに以下の場所で使用されています:%"
 "(location_list)s\n"
 "\n"
-"これは予測していたことですか？例えば、配送オペレーションが、対応する入荷オペ"
-"レーションが検証される前に検証された場合、これが発生する可能性があります。こ"
-"の場合、全てのステップが完了すると、問題は自動的に解決されます。そうでない場"
-"合は、データの不整合を防ぐためにシリアル番号を修正する必要があります。"
+"これは予測していたことですか？例えば、配送オペレーションが、対応する入荷"
+"オペレーションが検証される前に検証された場合、これが発生する可能性があります"
+"。この場合、全てのステップが完了すると、問題は自動的に解決されます。そうでな"
+"い場合は、データの不整合を防ぐためにシリアル番号を修正する必要があります。"
 
 #. module: stock
 #. odoo-python
@@ -9339,7 +9298,7 @@ msgstr "%sでの遅延のため期日が自動的に更新されました。"
 msgid ""
 "The expected date of the created transfer will be computed based on this "
 "lead time."
-msgstr "作成された転送の予定日は、このリードタイムに基づいて計算されます。"
+msgstr "作成された移動の予定日は、このリードタイムに基づいて計算されます。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_package_type__sequence
@@ -9367,7 +9326,7 @@ msgstr "の予測在庫"
 #. odoo-python
 #: code:addons/stock/models/stock_orderpoint.py:0
 msgid "The inter-warehouse transfers have been generated"
-msgstr "倉庫間転送が発生しました。"
+msgstr "倉庫間移動が発生しました。"
 
 #. module: stock
 #. odoo-python
@@ -9404,16 +9363,16 @@ msgid ""
 "The operation brings the products to the intermediate location.But this "
 "operation is part of a chain of operations targeting the final location."
 msgstr ""
-"このオペレーションは、中間ロケーションにプロダクトを運びます。しかし、このオ"
-"ペレーションは、移動先ロケーションをターゲットとしたオペレーションの連鎖の一"
-"部です。"
+"このオペレーションは、中間ロケーションにプロダクトを運びます。しかし、この"
+"オペレーションは、移動先ロケーションをターゲットとしたオペレーションの連鎖の"
+"一部です。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_move__location_id
 msgid "The operation takes and suggests products from this location."
 msgstr ""
-"このオペレーションでは、このロケーションからプロダクトを受け取り、提案しま"
-"す。"
+"このオペレーションでは、このロケーションからプロダクトを受け取り、提案します"
+"。"
 
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.stock_picking_type_action
@@ -9427,8 +9386,8 @@ msgid ""
 msgstr ""
 "オペレーションタイプシステムにより、各在庫オペレーションに\n"
 "　　　特定のタイプを割り当て、それに応じてビューを変更することができます。\n"
-"            オペレーションタイプでは、例えば、顧客に表示する必要がある場合"
-"に、\n"
+"            オペレーションタイプでは、例えば、顧客に表示する必要がある場合に"
+"、\n"
 "　　　デフォルトで梱包が必要かどうかを指定できます。"
 
 #. module: stock
@@ -9447,8 +9406,8 @@ msgid ""
 "The parent location that includes this location. Example : The 'Dispatch "
 "Zone' is the 'Gate 1' parent location."
 msgstr ""
-"このロケーションを含む親ロケーション。 例： '発送ゾーン'は、 'ゲート1'の親ロ"
-"ケーションです。"
+"このロケーションを含む親ロケーション。 例： '発送ゾーン'は、 'ゲート1'の親"
+"ロケーションです。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_warehouse_orderpoint__qty_multiple
@@ -9456,8 +9415,8 @@ msgid ""
 "The procurement quantity will be rounded up to a multiple of this field "
 "quantity. If it is 0, it is not rounded."
 msgstr ""
-"調達数量はこのフィールド数量の倍数に切り上げられます。0の場合、丸められませ"
-"ん。"
+"調達数量はこのフィールド数量の倍数に切り上げられます。0の場合、丸められません"
+"。"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.stock_warn_insufficient_qty_form_view
@@ -9504,8 +9463,8 @@ msgid ""
 "The requested operation cannot be processed because of a programming error "
 "setting the `product_qty` field instead of the `product_uom_qty`."
 msgstr ""
-"`product_uom_qty`の代わりに` product_qty`フィールドを設定するプログラミングエ"
-"ラーのため、要求された操作は処理できません。"
+"`product_uom_qty`の代わりに` product_qty`フィールドを設定する"
+"プログラミングエラーのため、要求された操作は処理できません。"
 
 #. module: stock
 #. odoo-python
@@ -9549,13 +9508,12 @@ msgstr "この連絡先に製品を送信するときに宛先として使用さ
 #: model:ir.model.fields,help:stock.field_res_users__property_stock_supplier
 msgid ""
 "The stock location used as source when receiving goods from this contact."
-msgstr ""
-"この連絡先から商品を受け取るときに移動元として使用される在庫ロケーション。"
+msgstr "この連絡先から商品を受け取るときに移動元として使用される在庫ロケーション。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_move_line__picking_id
 msgid "The stock operation where the packing has been made"
-msgstr "梱包が行われた在庫作業"
+msgstr "梱包が行われた在庫オペレーション"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_move__rule_id
@@ -9609,8 +9567,8 @@ msgid ""
 msgstr ""
 "これにより、仕入先に顧客への配送を要求するために、プロダクトに適用する直送"
 "ルートが追加されます。 直送するプロダクトは、販売オーダが確定されると、見積依"
-"頼を生成します。これはオンデマンドフローです。要求された配送先住所は、倉庫で"
-"はなく、顧客の配送先住所になります。"
+"頼を生成します。これはオンデマンドフローです。要求された配送先は、倉庫ではな"
+"く、顧客の配送先になります。"
 
 #. module: stock
 #. odoo-python
@@ -9659,7 +9617,7 @@ msgstr ""
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_quant__owner_id
 msgid "This is the owner of the quant"
-msgstr "保管ロットのオーナー"
+msgstr "保管ロットの所有者"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_move__product_uom_qty
@@ -9677,8 +9635,7 @@ msgstr ""
 msgid ""
 "This location (if it's internal) and all its descendants filtered by "
 "type=Internal."
-msgstr ""
-"type=Internalでフィルタされたこのロケーション (内部の場合) と全ての子孫"
+msgstr "type=Internalでフィルタされたこのロケーション (内部の場合) と全ての子孫"
 
 #. module: stock
 #. odoo-python
@@ -9727,7 +9684,7 @@ msgstr ""
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_template_property_form
 msgid "This note is added to delivery orders."
-msgstr "このメモは配送オーダに追加されます。"
+msgstr "このメモは出荷オーダに追加されます。"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_template_property_form
@@ -9735,8 +9692,8 @@ msgid ""
 "This note is added to internal transfer orders (e.g. where to pick the "
 "product in the warehouse)."
 msgstr ""
-"このメモは内部転送オーダに追加されます（倉庫内のピッキング場所を指定する"
-"等）。"
+"このメモは内部移動オーダに追加されます（倉庫内のピッキング場所を指定する等）"
+"。"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_template_property_form
@@ -9754,8 +9711,8 @@ msgid ""
 "better solution could be to archive the product and create a new one instead."
 msgstr ""
 "このプロダクトは、少なくともひとつの在庫移動があります。不整合が起きる可能性"
-"があるので、プロダクトタイプの変更はお勧めできません。解決策としては、このプ"
-"ロダクトをアーカイブし、新しいプロダクトを作成する方法があります。"
+"があるので、プロダクトタイプの変更はお勧めできません。解決策としては、この"
+"プロダクトをアーカイブし、新しいプロダクトを作成する方法があります。"
 
 #. module: stock
 #. odoo-python
@@ -9771,8 +9728,7 @@ msgstr "このプロダクトの会社は、他の会社に属するものがあ
 msgid ""
 "This product's company cannot be changed as long as there are stock moves of "
 "it belonging to another company."
-msgstr ""
-"このプロダクトの会社は、他の会社に属する在庫移動がある限り変更できません。"
+msgstr "このプロダクトの会社は、他の会社に属する在庫移動がある限り変更できません。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_change_product_qty__new_quantity
@@ -9812,8 +9768,8 @@ msgid ""
 "This stock location will be used, instead of the default one, as the source "
 "location for stock moves generated by manufacturing orders."
 msgstr ""
-"この在庫場所は、製造オーダで生成される在庫移動の移動元ロケーションとして、デ"
-"フォルトの代わりに使用されます。"
+"この在庫場所は、製造オーダで生成される在庫移動の移動元ロケーションとして、"
+"デフォルトの代わりに使用されます。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_product_product__property_stock_inventory
@@ -9855,7 +9811,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/stock/models/stock_rule.py:0
 msgid "Time Horizon"
-msgstr "時間軸"
+msgstr "計画対象期間"
 
 #. module: stock
 #: model:digest.tip,name:stock.digest_tip_stock_1
@@ -9901,7 +9857,7 @@ msgstr "棚卸待ち"
 #: code:addons/stock/models/stock_picking.py:0
 #: model_terms:ir.ui.view,arch_db:stock.stock_picking_type_kanban
 msgid "To Deliver"
-msgstr "配送待ち"
+msgstr "出荷待ち"
 
 #. module: stock
 #: model:ir.actions.act_window,name:stock.action_picking_tree_graph
@@ -9910,7 +9866,7 @@ msgstr "配送待ち"
 #: model_terms:ir.ui.view,arch_db:stock.view_move_search
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_internal_search
 msgid "To Do"
-msgstr "未処理"
+msgstr "未着手"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.stock_quant_relocate_view_form
@@ -9964,7 +9920,7 @@ msgstr "入荷待ち"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.stock_reorder_report_search
 msgid "To Reorder"
-msgstr "再発注対象"
+msgstr "要再オーダ"
 
 #. module: stock
 #. odoo-javascript
@@ -9979,7 +9935,7 @@ msgstr "今日"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_internal_search
 msgid "Today Activities"
-msgstr "本日の活動"
+msgstr "今日の活動"
 
 #. module: stock
 #. odoo-python
@@ -10007,7 +9963,7 @@ msgstr "予測合計"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.product_product_stock_tree
 msgid "Total Free to Use"
-msgstr "引当なし合計"
+msgstr "使用可能数合計"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.product_product_stock_tree
@@ -10092,8 +10048,8 @@ msgid ""
 " Such dates are set automatically at lot/serial number creation based on "
 "values set on the product (in days)."
 msgstr ""
-"ロット/シリアル番号の以下の日付を追跡: 品質保持期限、払出、使用期限、アラー"
-"ト。\n"
+"ロット/シリアル番号の以下の日付を追跡: 品質保持期限、払出、使用期限、アラート"
+"。\n"
 "これらの日付は、プロダクトに設定された値(日数)に基づき、ロット番号/シリアル番"
 "号の作成時に自動的に設定されます。"
 
@@ -10104,9 +10060,9 @@ msgid ""
 "life, alert. Such dates are set automatically at lot/serial number creation "
 "based on values set on the product (in days)."
 msgstr ""
-"ロット/シリアル番号の以下の日付を追跡: 品質保持期限、払出、使用期限、アラー"
-"ト。これらの日付は、プロダクトに設定された値(日数)に基づき、ロット番号/シリア"
-"ル番号の作成時に自動的に設定されます。"
+"ロット/シリアル番号の以下の日付を追跡: 品質保持期限、払出、使用期限、アラート"
+"。これらの日付は、プロダクトに設定された値(日数)に基づき、ロット番号/シリアル"
+"番号の作成時に自動的に設定されます。"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
@@ -10148,12 +10104,12 @@ msgstr "トラッキングライン"
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_form
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_internal_search
 msgid "Transfer"
-msgstr "転送"
+msgstr "移動"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_production_lot_tree
 msgid "Transfer to"
-msgstr "以下へ転送:"
+msgstr "以下へ移動:"
 
 #. module: stock
 #. odoo-python
@@ -10166,31 +10122,31 @@ msgstr "以下へ転送:"
 #: model_terms:ir.ui.view,arch_db:stock.stock_picking_type_kanban
 #: model_terms:ir.ui.view,arch_db:stock.view_production_lot_form
 msgid "Transfers"
-msgstr "転送"
+msgstr "移動"
 
 #. module: stock
 #. odoo-python
 #: code:addons/stock/models/stock_picking.py:0
 msgid "Transfers %s: Please add some items to move."
-msgstr "転送%s:移動するアイテムをいくつか追加してください。"
+msgstr "移動%s:移動するアイテムをいくつか追加してください。"
 
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_get_picking_type_operations
 #: model_terms:ir.actions.act_window,help:stock.action_picking_type_list
 #: model_terms:ir.ui.view,arch_db:stock.help_message_template
 msgid "Transfers allow you to move products from one location to another."
-msgstr "転送を使用すると、プロダクトをある場所から別の場所に移動できます。"
+msgstr "移動を使用すると、プロダクトをある場所から別の場所に移動できます。"
 
 #. module: stock
 #: model:ir.actions.act_window,name:stock.do_view_pickings
 msgid "Transfers for Groups"
-msgstr "グループの転送"
+msgstr "グループの移動"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_internal_search
 msgid ""
 "Transfers that are late on scheduled time or one of pickings will be late"
-msgstr "予定時間に遅れる転送またはピッキングの1つが遅れます"
+msgstr "予定時間に遅れる移動またはピッキングの1つが遅れます"
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_location__usage__transit
@@ -10238,7 +10194,7 @@ msgstr "廃棄プロダクトの補充トリガー"
 #. odoo-javascript
 #: code:addons/stock/static/src/stock_forecasted/stock_forecasted.js:0
 msgid "Try to add some incoming or outgoing transfers."
-msgstr "入荷または出荷の転送を追加してみてください。"
+msgstr "入荷または出荷の移動を追加してみてください。"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_barcode_rule__type
@@ -10265,7 +10221,7 @@ msgstr "処理タイプ"
 #: model:ir.model.fields,help:stock.field_stock_lot__activity_exception_decoration
 #: model:ir.model.fields,help:stock.field_stock_picking__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr "記録上の例外活動の種類。"
+msgstr "レコード上の例外の活動タイプ。"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_res_config_settings__module_delivery_ups
@@ -10469,8 +10425,8 @@ msgid ""
 "\n"
 "To avoid this, please discard the source location change before saving."
 msgstr ""
-"この転送のロケーションを更新すると、現在割当てられている項目の予約が解除され"
-"ます。新しいロケーションで項目の引当が試みられ、以前の転送とのリンクは破棄さ"
+"この移動のロケーションを更新すると、現在割当てられている項目の予約が解除され"
+"ます。新しいロケーションで項目の引当が試みられ、以前の移動とのリンクは破棄さ"
 "れます。\n"
 "\n"
 "これを回避するには、保存する前に移動元ロケーションの変更を破棄して下さい。"
@@ -10499,8 +10455,8 @@ msgid ""
 "Use GS1 nomenclature datamatrix whenever barcodes are printed for lots and "
 "serial numbers."
 msgstr ""
-"ロット番号やシリアル番号のバーコードを印刷する場合は、GS1表現規則データマトリ"
-"クスを使用"
+"ロット番号やシリアル番号のバーコードを印刷する場合は、GS1表現規則"
+"データマトリクスを使用"
 
 #. module: stock
 #: model:res.groups,name:stock.group_reception_report
@@ -10552,7 +10508,7 @@ msgstr "棚卸の確認"
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_change_product_qty__product_variant_count
 msgid "Variant Count"
-msgstr "種別カウント"
+msgstr "バリアント数"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_location_search
@@ -10664,7 +10620,7 @@ msgstr "移動待ち"
 #. module: stock
 #: model:ir.actions.act_window,name:stock.action_picking_tree_waiting
 msgid "Waiting Transfers"
-msgstr "転送待ち"
+msgstr "移動待ち"
 
 #. module: stock
 #: model:ir.model,name:stock.model_stock_warehouse
@@ -10928,8 +10884,8 @@ msgid ""
 "When set to True the destination location of the stock.move will be the "
 "rule.Otherwise, it takes it from the picking type."
 msgstr ""
-"TRUEに設定すると、stock.moveの移動先が規則になります。そうでない場合は、ピッ"
-"キングタイプから取得します。"
+"TRUEに設定すると、stock.moveの移動先が規則になります。そうでない場合は、"
+"ピッキングタイプから取得します。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking__is_locked
@@ -10984,7 +10940,7 @@ msgid ""
 " * Always: a backorder is automatically created for the remaining products\n"
 " * Never: remaining products are cancelled"
 msgstr ""
-"転送を検証するとき：\n"
+"移動を検証するとき：\n"
 "* 確認：ユーザは残りのプロダクトについてバックオーダーを作成するかどうか選択"
 "するよう求められます。\n"
 "* 常時：残りのプロダクトに対してバックオーダーが自動的に作成されます。\n"
@@ -10994,13 +10950,13 @@ msgstr ""
 #: model:ir.model.fields,help:stock.field_stock_picking__owner_id
 msgid ""
 "When validating the transfer, the products will be assigned to this owner."
-msgstr "転送を検証すると、プロダクトはこの所有者に割り当てられます。"
+msgstr "移動を検証すると、プロダクトはこの所有者に割り当てられます。"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_move_line__owner_id
 msgid ""
 "When validating the transfer, the products will be taken from this owner."
-msgstr "転送を確認すると、プロダクトはこの所有者から取得されます。"
+msgstr "移動を確認すると、プロダクトはこの所有者から取得されます。"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_move__additional
@@ -11055,8 +11011,8 @@ msgid ""
 "You are going to pick products that are not referenced\n"
 "in this location. That leads to a negative stock."
 msgstr ""
-"このロケーションで参照されていないプロダクトを集荷しようとしています。マイナ"
-"ス在庫につながります。"
+"このロケーションで参照されていないプロダクトを集荷しようとしています。"
+"マイナス在庫につながります。"
 
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_orderpoint_replenish
@@ -11104,10 +11060,10 @@ msgid ""
 "valuate your stock or change its rounding precision to a smaller value "
 "(example: 0.00001)."
 msgstr ""
-"製品の在庫を確保するために、使用している単位よりも小さい単位を使用していま"
-"す。これにより、予約数量の丸めの問題が発生する可能性があります。在庫を評価し"
-"たり、丸めの精度を小さい値に変更したりするには、可能な限り小さい単位を使用す"
-"る必要があります(例:0.00001)。"
+"製品の在庫を確保するために、使用している単位よりも小さい単位を使用しています"
+"。これにより、予約数量の丸めの問題が発生する可能性があります。在庫を評価した"
+"り、丸めの精度を小さい値に変更したりするには、可能な限り小さい単位を使用する"
+"必要があります(例:0.00001)。"
 
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_routes_form
@@ -11119,8 +11075,8 @@ msgid ""
 "be fixed\n"
 "                on procurement or sales order."
 msgstr ""
-"ここで、倉庫を通過し、プロダクトのフローを定義する主なルートを定義できま"
-"す。\n"
+"ここで、倉庫を通過し、プロダクトのフローを定義する主なルートを定義できます"
+"。\n"
 "これらのルートは、プロダクト、プロダクトカテゴリに割り当てるか、調達または販"
 "売注文に固定することができます。"
 
@@ -11151,9 +11107,7 @@ msgstr "すでに使用されているプロダクトの在庫追跡を変更す
 #. odoo-python
 #: code:addons/stock/models/stock_orderpoint.py:0
 msgid "You can not create a snoozed orderpoint that is not manually triggered."
-msgstr ""
-"手動でトリガされていない一時停止済のオーダポイントを作成することはできませ"
-"ん。"
+msgstr "手動トリガでない補充ルールに対しては、一時保留を設定することはできません。"
 
 #. module: stock
 #. odoo-python
@@ -11167,8 +11121,7 @@ msgstr "他のオペレーションにリンクした移動を削除すること
 msgid ""
 "You can not delete product moves if the picking is done. You can only "
 "correct the done quantities."
-msgstr ""
-"ピッキングが完了済の製品移動は削除できません。完了済数量の修正のみ可能です。"
+msgstr "ピッキングが完了済の製品移動は削除できません。完了済数量の修正のみ可能です。"
 
 #. module: stock
 #. odoo-python
@@ -11215,8 +11168,8 @@ msgid ""
 "You can only snooze manual orderpoints. You should rather archive 'auto-"
 "trigger' orderpoints if you do not want them to be triggered."
 msgstr ""
-"一時停止できるのは手動オーダポイントのみです。トリガさせたくない場合は、'自動"
-"トリガ' オーダーポイントをアーカイブして下さい。"
+"一時保留できるのは手動の補充ルールのみです。「自動でトリガー」される補充"
+"ルールを無効にしたい場合は、アーカイブすることをおすすめします。"
 
 #. module: stock
 #. odoo-python
@@ -11225,8 +11178,8 @@ msgid ""
 "You can't deactivate the multi-location if you have more than once warehouse "
 "by company"
 msgstr ""
-"会社ごとに複数の倉庫がある場合、マルチロケーションを解除することはできませ"
-"ん。"
+"会社ごとに複数の倉庫がある場合、マルチロケーションを解除することはできません"
+"。"
 
 #. module: stock
 #. odoo-python
@@ -11260,15 +11213,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/stock/models/stock_move.py:0
 msgid "You cannot change a cancelled stock move, create a new line instead."
-msgstr ""
-"キャンセルされた在庫移動を変更することはできません。新しく作成して下さい。"
+msgstr "キャンセルされた在庫移動を変更することはできません。新しく作成して下さい。"
 
 #. module: stock
 #. odoo-python
 #: code:addons/stock/models/stock_picking.py:0
 msgid "You cannot change the Scheduled Date on a done or cancelled transfer."
 msgstr ""
-"転送が完了またはキャンセルされた場合、スケジュール日を変更することはできませ"
+"移動が完了またはキャンセルされた場合、スケジュール日を変更することはできませ"
 "ん。"
 
 #. module: stock
@@ -11323,8 +11275,8 @@ msgid ""
 "package through this view. Try adding them to a batch picking and pack it "
 "there."
 msgstr ""
-"このビューでは、異なる転送からの数量を同じ梱包に直接梱包することはできませ"
-"ん。バッチピッキングに追加して、そこで梱包して下さい。"
+"このビューでは、異なる移動からの数量を同じ梱包に直接梱包することはできません"
+"。バッチピッキングに追加して、そこで梱包して下さい。"
 
 #. module: stock
 #. odoo-python
@@ -11345,7 +11297,7 @@ msgid ""
 "You cannot move the same package content more than once in the same transfer "
 "or split the same package into two location."
 msgstr ""
-"同じ転送で同じ梱包内容を複数回移動したり、同じ梱包を2つの場所に分割したりする"
+"同じ移動で同じ梱包内容を複数回移動したり、同じ梱包を2つの場所に分割したりする"
 "ことはできません。"
 
 #. module: stock
@@ -11355,7 +11307,7 @@ msgid ""
 "You cannot pack products into the same package when they are from different "
 "transfers with different operation types."
 msgstr ""
-"異なるオペレーションタイプの異なる転送からのプロダクトを同梱することはできま"
+"異なるオペレーションタイプの異なる移動からのプロダクトを同梱することはできま"
 "せん。"
 
 #. module: stock
@@ -11364,8 +11316,7 @@ msgstr ""
 msgid ""
 "You cannot perform moves because their unit of measure has a different "
 "category from their product unit of measure."
-msgstr ""
-"プロダクトの数量単位と数量単位のカテゴリが異なるため、移動を実行できません。"
+msgstr "プロダクトの数量単位と数量単位のカテゴリが異なるため、移動を実行できません。"
 
 #. module: stock
 #. odoo-python
@@ -11391,15 +11342,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/stock/models/stock_move.py:0
 msgid "You cannot split a draft move. It needs to be confirmed first."
-msgstr ""
-"ドラフトの移動を分割することはできません。 最初に確認する必要があります。"
+msgstr "下書きの移動を分割することはできません。 最初に確認する必要があります。"
 
 #. module: stock
 #. odoo-python
 #: code:addons/stock/models/stock_move.py:0
 msgid "You cannot split a stock move that has been set to 'Done' or 'Cancel'."
-msgstr ""
-"'完了'または'キャンセル'に設定されている在庫移動を分割することはできません。"
+msgstr "'完了'または'キャンセル'に設定されている在庫移動を分割することはできません。"
 
 #. module: stock
 #. odoo-python
@@ -11431,11 +11380,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/stock/models/stock_picking.py:0
 msgid ""
-"You cannot validate a transfer if no quantities are reserved. To force the "
-"transfer, encode quantities."
+"You cannot validate a transfer if no quantities are reserved, or if only non-"
+"reserved moves are picked.To force the transfer, encode quantities."
 msgstr ""
-"数量が引当されていない場合、転送を検証することはできません。転送を強制するに"
-"は、数量をエンコードして下さい。"
 
 #. module: stock
 #. odoo-python
@@ -11443,8 +11390,7 @@ msgstr ""
 msgid ""
 "You can’t validate an empty transfer. Please add some products to move "
 "before proceeding."
-msgstr ""
-"空の転送は確認できません。先に進む前に転送するプロダクトを追加して下さい。"
+msgstr "空の移動は確認できません。先に進む前に移動するプロダクトを追加して下さい。"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_backorder_confirmation
@@ -11468,8 +11414,8 @@ msgid ""
 "You have product(s) in stock that have no lot/serial number. You can assign "
 "lot/serial numbers by doing an inventory adjustment."
 msgstr ""
-"ロット/シリアル番号のない製品の在庫があります。在庫調整を行うことにより、ロッ"
-"ト/シリアル番号を割り当てることができます。"
+"ロット/シリアル番号のない製品の在庫があります。在庫調整を行うことにより、"
+"ロット/シリアル番号を割り当てることができます。"
 
 #. module: stock
 #. odoo-python
@@ -11477,8 +11423,7 @@ msgstr ""
 msgid ""
 "You have to select a product unit of measure that is in the same category as "
 "the default unit of measure of the product"
-msgstr ""
-"製品のデフォルトの単位と同じカテゴリにある製品の単位を選択する必要があります"
+msgstr "製品のデフォルトの単位と同じカテゴリにある製品の単位を選択する必要があります"
 
 #. module: stock
 #. odoo-python
@@ -11498,9 +11443,7 @@ msgstr "一度に1つのピッキングのみを返却できます。"
 msgid ""
 "You need to activate storage locations to be able to do internal operation "
 "types."
-msgstr ""
-"内部オペレーションタイプを実行するため、保管場所をアクティブにする必要があり"
-"ます。"
+msgstr "内部オペレーションタイプを実行するため、保管場所を有効にする必要があります。"
 
 #. module: stock
 #. odoo-python
@@ -11527,8 +11470,7 @@ msgstr "製品%sのロット/シリアル番号を指定する必要がありま
 #. module: stock
 #: model_terms:res.company,invoice_terms_html:stock.res_company_1
 msgid "You should update this document to reflect your T&amp;C."
-msgstr ""
-"お客様のT&amp;Cを反映させるために、このドキュメントを更新する必要があります。"
+msgstr "お客様のT&amp;Cを反映させるために、このドキュメントを更新する必要があります。"
 
 #. module: stock
 #. odoo-python
@@ -11547,7 +11489,7 @@ msgid ""
 "You still have some active reordering rules on this product. Please archive "
 "or delete them first."
 msgstr ""
-"このプロダクトには、まだいくつかのアクティブな並べ替え規則があります。最初に"
+"このプロダクトには、まだいくつかの有効な並べ替え規則があります。最初に"
 "アーカイブまたは削除して下さい。"
 
 #. module: stock
@@ -11793,7 +11735,7 @@ msgstr "report_stock_quantity_graph"
 #. odoo-javascript
 #: code:addons/stock/static/src/stock_forecasted/forecasted_details.xml:0
 msgid "reserved"
-msgstr "引当済"
+msgstr "予約済"
 
 #. module: stock
 #. odoo-javascript
@@ -11854,5 +11796,35 @@ msgstr "単位"
 #: model:mail.template,subject:stock.mail_template_data_delivery_confirmation
 msgid ""
 "{{ object.company_id.name }} Delivery Order (Ref {{ object.name or 'n/a' }})"
-msgstr ""
-"{{ object.company_id.name }} 配送オーダ (Ref {{ object.name or 'n/a' }})"
+msgstr "{{ object.company_id.name }} 出荷オーダ (Ref {{ object.name or 'n/a' }})"
+
+#~ msgid "12.0"
+#~ msgstr "12.0"
+
+#~ msgid "1234567890"
+#~ msgstr "1234567890"
+
+#~ msgid "12345678901"
+#~ msgstr "12345678901"
+
+#~ msgid "2021-9-01"
+#~ msgstr "2021-9-01"
+
+#~ msgid "2023-01-01"
+#~ msgstr "2023-01-01"
+
+#~ msgid "2023-09-24"
+#~ msgstr "2023-09-24"
+
+#~ msgid "3.00"
+#~ msgstr "3.00"
+
+#~ msgid "54326786758"
+#~ msgstr "54326786758"
+
+#~ msgid ""
+#~ "You cannot validate a transfer if no quantities are reserved. To force "
+#~ "the transfer, encode quantities."
+#~ msgstr ""
+#~ "数量が引当されていない場合、転送を検証することはできません。転送を強制する"
+#~ "には、数量をエンコードして下さい。"

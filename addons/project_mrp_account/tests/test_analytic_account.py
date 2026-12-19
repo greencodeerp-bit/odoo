@@ -2,7 +2,8 @@
 
 from odoo.exceptions import ValidationError
 from odoo.tests.common import TransactionCase
-from odoo.tests import Form
+from odoo.tests import Form, tagged
+from odoo import Command
 
 
 class TestMrpAnalyticAccount(TransactionCase):
@@ -65,6 +66,14 @@ class TestMrpAnalyticAccount(TransactionCase):
 
 
 class TestAnalyticAccount(TestMrpAnalyticAccount):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.analytic_plan_1, cls.analytic_plan_2 = cls.env['account.analytic.plan'].create([
+            {'name': 'Plan 1'},
+            {'name': 'Plan 2'},
+        ])
+
     def test_mo_analytic(self):
         """Test the amount on analytic line will change when consumed qty of the
         component changed.
@@ -131,7 +140,7 @@ class TestAnalyticAccount(TestMrpAnalyticAccount):
         # Required for `workorder_ids` to be visible in the view
         self.env.user.groups_id += self.env.ref('mrp.group_mrp_routings')
         # set wc analytic account to be different from the one on the bom
-        analytic_plan = self.env['account.analytic.plan'].create({'name': 'Plan Test'})
+        analytic_plan = self.analytic_plan_1
         wc_analytic_account = self.env['account.analytic.account'].create({'name': 'wc_analytic_account', 'plan_id': analytic_plan.id})
         self.workcenter.analytic_distribution = {str(wc_analytic_account.id): 100.0}
 
@@ -205,7 +214,7 @@ class TestAnalyticAccount(TestMrpAnalyticAccount):
         self.assertEqual(len(mo.move_raw_ids.analytic_account_line_ids), 1)
 
         # Create a new analytic account
-        analytic_plan = self.env['account.analytic.plan'].create({'name': 'Plan Test'})
+        analytic_plan = self.analytic_plan_1
         new_analytic_account = self.env['account.analytic.account'].create({'name': 'test_analytic_account_2', 'plan_id': analytic_plan.id})
         new_project = self.env['project.project'].create({
             'name': 'New Project',
@@ -329,12 +338,8 @@ class TestAnalyticAccount(TestMrpAnalyticAccount):
 
     def test_cross_analytics(self):
         """ Test cross analytics on the project linked to an MO."""
-        ap1 = self.env['account.analytic.plan'].create({
-            'name': 'Plan 1',
-        })
-        ap2 = self.env['account.analytic.plan'].create({
-            'name': 'Plan 2',
-        })
+        ap1 = self.analytic_plan_1
+        ap2 = self.analytic_plan_2
         ac1 = self.env['account.analytic.account'].create({
             'name': 'Account in Plan 1',
             'plan_id': ap1.id,
@@ -442,9 +447,7 @@ class TestAnalyticAccount(TestMrpAnalyticAccount):
         self.env.user.groups_id += self.env.ref('mrp.group_mrp_routings')
         self.applicability.business_domain = 'manufacturing_order'
         self.project[f'{self.analytic_plan._column_name()}'] = False  # Remove the AA from the mandatory plan of the project
-        new_analytic_plan = self.env['account.analytic.plan'].create({
-            'name': 'New Plan',
-        })
+        new_analytic_plan = self.analytic_plan_1
         new_analytic_account = self.env['account.analytic.account'].create({
             'name': 'New Analytic Account',
             'plan_id': new_analytic_plan.id,
@@ -498,3 +501,46 @@ class TestAnalyticAccount(TestMrpAnalyticAccount):
         mo.action_confirm()
         mo.button_mark_done()
         self.assertEqual(mo.move_raw_ids.analytic_account_line_ids.category, 'manufacturing_order')
+
+
+@tagged('post_install', '-at_install')
+class TestAnalyticAccountTimesheet(TestMrpAnalyticAccount):
+    def test_analytic_account_access(self):
+        """ This test make sure that a user can scrap an order even without accounting rights """
+        if not self.env['ir.module.module'].search([('name', '=', 'timesheet_grid'), ('state', '=', 'installed')]):
+            self.skipTest("timesheet_grid is not installed, the access error won't trigger")
+
+        test_user = self.env['res.users'].create({
+            'name': 'Test MRP User',
+            'login': 'test_mrp_user',
+            'groups_id': [Command.set([
+                self.ref('mrp.group_mrp_user'),
+                self.ref('project.group_project_user'),
+                self.ref('hr_timesheet.group_hr_timesheet_approver')
+            ])],
+        })
+
+        quant = self.env['stock.quant'].with_context(inventory_mode=True).create({
+                'product_id': self.component.id,
+                'inventory_quantity': 10,
+                'location_id': self.env.ref("stock.warehouse0").lot_stock_id.id,
+            })
+        quant.action_apply_inventory()
+
+        def _create_confirmed_mo():
+            mo_form = Form(self.env['mrp.production'])
+            mo_form.product_id = self.product
+            mo_form.bom_id = self.bom
+            mo_form.product_qty = 1.0
+            mo_form.project_id = self.project
+            mo = mo_form.save()
+            mo.action_confirm()
+            return mo
+
+        _create_confirmed_mo().button_mark_done()
+        mo2 = _create_confirmed_mo()
+        self.env['stock.scrap'].with_user(test_user).create({
+            'product_id': self.component.id,
+            'scrap_qty': 1.0,
+            'production_id': mo2.id,
+        }).action_validate()

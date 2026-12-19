@@ -1,6 +1,7 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
 import json
+from urllib.parse import parse_qs, urlsplit
 
 import odoo
 from odoo.tests import tagged, users
@@ -105,6 +106,7 @@ class TestMessageController(HttpCaseWithUserDemo):
                     "id": self.attachments[0].id,
                     "filename": "File 1",
                     "name": "File 1",
+                    "res_model": self.attachments[0].res_model,
                     "size": 0,
                     "res_name": "Test channel",
                     "mimetype": "application/octet-stream",
@@ -163,6 +165,7 @@ class TestMessageController(HttpCaseWithUserDemo):
                     "id": self.attachments[0].id,
                     "filename": "File 1",
                     "name": "File 1",
+                    "res_model": self.attachments[0].res_model,
                     "size": 0,
                     "res_name": "Test channel",
                     "mimetype": "application/octet-stream",
@@ -177,6 +180,7 @@ class TestMessageController(HttpCaseWithUserDemo):
                     "id": self.attachments[1].id,
                     "filename": "File 2",
                     "name": "File 2",
+                    "res_model": self.attachments[1].res_model,
                     "size": 0,
                     "res_name": "Test channel",
                     "mimetype": "application/octet-stream",
@@ -215,6 +219,7 @@ class TestMessageController(HttpCaseWithUserDemo):
                     "name": "File 1",
                     "size": 0,
                     "res_name": "Test channel",
+                    "res_model": self.attachments[0].res_model,
                     "mimetype": "application/octet-stream",
                     "thread": {"id": self.channel.id, "model": "discuss.channel"},
                     "voice": False,
@@ -227,6 +232,7 @@ class TestMessageController(HttpCaseWithUserDemo):
                     "id": self.attachments[1].id,
                     "filename": "File 2",
                     "name": "File 2",
+                    "res_model": self.attachments[1].res_model,
                     "size": 0,
                     "res_name": "Test channel",
                     "mimetype": "application/octet-stream",
@@ -327,6 +333,7 @@ class TestMessageController(HttpCaseWithUserDemo):
             self.env["res.partner"].search_count([('email', '=', "john@test.be")]),
             "guest should not be allowed to create a partner from an email from message_post",
         )
+        self.assertEqual(0, self.env["res.partner"].search_count([('email', '=', "bob@test.be")], limit=1))
         demo = self.authenticate("demo", "demo")
         res3 = self.url_open(
             url="/mail/partner/from_email",
@@ -335,8 +342,11 @@ class TestMessageController(HttpCaseWithUserDemo):
                     "params": {
                         "thread_model": "discuss.channel",
                         "thread_id": self.channel.id,
-                        "emails": ["john@test.be"],
-                        'additional_values': {"john@test.be": {'phone': '123456789'}},
+                        "emails": ["john@test.be", "bob@test.be"],
+                        'additional_values': {
+                            "john@test.be": {'phone': '123456789'},
+                            '"bob" <bob@test.be>': {'phone': '987654321'},
+                        },
                     },
                 }
             ),
@@ -344,9 +354,13 @@ class TestMessageController(HttpCaseWithUserDemo):
         )
         self.assertEqual(res3.status_code, 200)
         self.assertEqual(
-            1,
-            self.env["res.partner"].search_count([('email', '=', "john@test.be"), ('phone', '=', "123456789")]),
-            "authenticated users can create a partner from an email",
+            2,
+            self.env["res.partner"].search_count([
+                '|',
+                '&', ('email', '=', 'john@test.be'), ('phone', '=', '123456789'),
+                '&', ('email', '=', 'bob@test.be'), ('phone', '=', '987654321'),
+            ], limit=2),
+            "authenticated users can create partners from emails",
         )
         # should not create another partner with same email
         res4 = self.url_open(
@@ -513,13 +527,16 @@ class TestMessageLinks(MailCommon, HttpCase):
             message_type='comment',
         ).id
         self.authenticate('employee', 'employee')
-        with self.subTest(channel_message=channel_message):
-            expected_url = self.base_url() + f'/odoo/action-mail.action_discuss?active_id={channel_message.res_id}&highlight_message_id={channel_message.id}'
-            res = self.url_open(f'/mail/message/{channel_message.id}')
-            self.assertEqual(res.url, expected_url)
-        with self.subTest(private_message_id=private_message_id):
-            res = self.url_open(f'/mail/message/{private_message_id}')
-            self.assertEqual(res.status_code, 404)
+        # legacy links (message_id) behave like message links
+        expected_url = self.base_url() + f'/odoo/action-mail.action_discuss?active_id={channel_message.res_id}&highlight_message_id={channel_message.id}'
+        for url in (f'/mail/message/{channel_message.id}', f'/mail/view?message_id={channel_message.id}'):
+            with self.subTest(url=url):
+                res = self.url_open(url)
+                self.assertEqual(res.url, expected_url)
+        for url in (f'/mail/message/{private_message_id}', f'/mail/view?message_id={private_message_id}'):
+            with self.subTest(url=url):
+                res = self.url_open(url)
+                self.assertEqual(res.status_code, 404)
 
     @users('employee')
     def test_message_link_by_public(self):
@@ -528,5 +545,19 @@ class TestMessageLinks(MailCommon, HttpCase):
             message_type='comment',
             subtype_xmlid='mail.mt_comment'
         )
-        res = self.url_open(f'/mail/message/{message.id}')
-        self.assertEqual(res.status_code, 200)
+        note = self.public_channel.message_post(
+            body='Public Channel Note',
+            subtype_xmlid='mail.mt_note',
+        )
+
+        # legacy links (message_id) behave like message links; without guest,
+        # public ends on login, redirected to the channel or the message link
+        for msg, expected_redirect in [
+            (message, f'/discuss/channel/{self.public_channel.id}?highlight_message_id={message.id}'),
+            (note, f'/mail/message/{note.id}'),
+        ]:
+            for url in (f'/mail/message/{msg.id}', f'/mail/view?message_id={msg.id}'):
+                with self.subTest(url=url):
+                    res_url = urlsplit(self.url_open(url).url)
+                    self.assertEqual(res_url.path, '/web/login')
+                    self.assertEqual(parse_qs(res_url.query)['redirect'], [expected_redirect])

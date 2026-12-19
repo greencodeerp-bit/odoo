@@ -1,6 +1,6 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* account
+# * account
 #
 # Translators:
 # Gautam Hingrajiya, 2024
@@ -13,20 +13,22 @@
 # Thomas Becquevort, 2025
 # Pandya Rahul <pandyarahul4u@gmail.com>, 2025
 # Ujjawal Pathak, 2025
-#
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-12 01:50+0000\n"
-"PO-Revision-Date: 2024-09-25 09:41+0000\n"
-"Last-Translator: Ujjawal Pathak, 2025\n"
-"Language-Team: Hindi (https://app.transifex.com/odoo/teams/41243/hi/)\n"
+"POT-Creation-Date: 2026-10-24 17:37+0000\n"
+"PO-Revision-Date: 2026-12-19 14:13+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"Language-Team: Hindi <https://translate.odoo.com/projects/odoo-18/account/"
+"hi/>\n"
 "Language: hi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__type
@@ -72,6 +74,16 @@ msgstr ""
 "        जैसे 180 / (1 - 10%) = 200 (कीमत शामिल नहीं है)\n"
 "        जैसे 200 * (1 - 10%) = 180 (कीमत शामिल है)\n"
 "        "
+
+#. module: account
+#. odoo-python
+#: code:addons/account/models/account_move_send.py:0
+msgid ""
+"\n"
+"Please contact your administrator."
+msgstr ""
+"\n"
+"कृपया एडमिन से संपर्क करें।"
 
 #. module: account
 #. odoo-python
@@ -205,18 +217,6 @@ msgstr "%(ref)s (%(currency_amount)s)"
 #: code:addons/account/models/account_account_tag.py:0
 msgid "%(tag)s (%(country_code)s)"
 msgstr "%(tag)s (%(country_code)s)"
-
-#. module: account
-#. odoo-python
-#: code:addons/account/models/account_tax.py:0
-msgid ""
-"%(tax_account)s (%(account_name)s) should be an account of type \"%"
-"(receivable)s\" or \"%(payable)s\" with both options \"%"
-"(allow_reconciliation)s\" and \"%(non_trade)s\" enabled."
-msgstr ""
-"आपके टैक्स खाते %(tax_account)s (%(account_name)s)  को या तो \"%(receivable)s\" "
-"या \"%(payable)s\" खाते जैसे होना चाहिए. इसमें \"%(allow_reconciliation)s\" और \"%"
-"(non_trade)s\" विकल्प चालू होने चाहिए."
 
 #. module: account
 #. odoo-python
@@ -376,19 +376,9 @@ msgid "/ if not applicable"
 msgstr "/ अगर लागू नहीं हो"
 
 #. module: account
-#: model_terms:ir.ui.view,arch_db:account.document_tax_totals_template
-msgid "1.05"
-msgstr "1.05"
-
-#. module: account
 #: model:account.payment.term,name:account.account_payment_term_30_days_end_month_the_10
 msgid "10 Days after End of Next Month"
 msgstr "अगले महीने के अंत के 10 दिन बाद"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_statement
-msgid "100.0"
-msgstr "100.0"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.report_payment_receipt_document
@@ -396,95 +386,14 @@ msgid "100.00 USD"
 msgstr "100.00 डॉलर"
 
 #. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_statement
-msgid "1000.0"
-msgstr "1000.0"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_invoice_document
-msgid "11.05"
-msgstr "11.05"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_statement
-msgid "12345"
-msgstr "12345"
-
-#. module: account
 #: model:account.payment.term,name:account.account_payment_term_15days
 msgid "15 Days"
 msgstr "15 दिन"
 
 #. module: account
-#: model:account.tax,name:account.1_purchase_tax_template
-#: model:account.tax,name:account.1_sale_tax_template
-msgid "15%"
-msgstr "15%"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_statement
-msgid "1500.0"
-msgstr "1500.0"
-
-#. module: account
 #: model:account.payment.term,name:account.account_payment_term_30days_early_discount
 msgid "2/7 Net 30"
 msgstr "2/7 कुल 30"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_invoice_document
-msgid "20.00"
-msgstr "20.00"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_invoice_document
-msgid "2021-09-19"
-msgstr "19-09-2021"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_payment_receipt_document
-msgid "2023-01-01"
-msgstr "01-01-2023`"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_payment_receipt_document
-msgid "2023-01-05"
-msgstr "05-01-2023"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_statement
-msgid "2023-08-11"
-msgstr "11-08-2023"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_statement
-msgid "2023-08-15"
-msgstr "15-08-2023"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_statement
-msgid "2023-08-31"
-msgstr "31-08-2023"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_invoice_document
-msgid "2023-09-12"
-msgstr "12-09-2023"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_invoice_document
-msgid "2023-09-25"
-msgstr "25-09-2023"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_invoice_document
-msgid "2023-10-31"
-msgstr "31-10-2023"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_invoice_document
-msgid "2024-01-01"
-msgstr "01-01-2024"
 
 #. module: account
 #: model:account.payment.term,name:account.account_payment_term_21days
@@ -502,18 +411,6 @@ msgid "25.00 USD"
 msgstr "25.00 डॉलर"
 
 #. module: account
-#: model_terms:ir.ui.view,arch_db:account.document_tax_totals_company_currency_template
-#: model_terms:ir.ui.view,arch_db:account.document_tax_totals_template
-#: model_terms:ir.ui.view,arch_db:account.report_invoice_document
-msgid "27.00"
-msgstr "27.00"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_invoice_document
-msgid "3.00"
-msgstr "3.00"
-
-#. module: account
 #: model:account.payment.term,name:account.account_payment_term_30days
 msgid "30 Days"
 msgstr "30 दिन"
@@ -529,24 +426,6 @@ msgid "30% Now, Balance 60 Days"
 msgstr "30% अभी, बचे हुए 60 दिन के बाद "
 
 #. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_invoice_document
-msgid "30.00"
-msgstr "30.00"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.document_tax_totals_company_currency_template
-#: model_terms:ir.ui.view,arch_db:account.document_tax_totals_template
-#: model_terms:ir.ui.view,arch_db:account.report_invoice_document
-msgid "31.05"
-msgstr "31.05"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.document_tax_totals_company_currency_template
-#: model_terms:ir.ui.view,arch_db:account.document_tax_totals_template
-msgid "4.05"
-msgstr "4.05"
-
-#. module: account
 #: model:account.payment.term,name:account.account_payment_term_45days
 msgid "45 Days"
 msgstr "45 दिन"
@@ -560,16 +439,6 @@ msgstr "50 डॉलर"
 #: model_terms:ir.ui.view,arch_db:account.report_payment_receipt_document
 msgid "50.00 EUR"
 msgstr "50.00 यूरो"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_statement
-msgid "534677881234"
-msgstr "534677881234"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.report_invoice_document
-msgid "9.00"
-msgstr "9.00"
 
 #. module: account
 #: model:account.payment.term,name:account.account_payment_term_90days_on_the_10th
@@ -863,14 +732,14 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:account.portal_my_details_fields
 msgid ""
 "<small class=\"form-text text-muted\">\n"
-"                    You can choose how you want us to send your invoices, "
-"and with which electronic format.\n"
-"                </small>"
+"                        You can choose how you want us to send your "
+"invoices, and with which electronic format.\n"
+"                    </small>"
 msgstr ""
 "<small class=\"form-text text-muted\">\n"
-"                    आप यह चुन सकते हैं कि हम आपको इनवॉइस किस तरीके से भेजें और किस "
-"डिजिटल फ़ॉर्मेट में भेजें.\n"
-"                </small>"
+"                        आप चुन सकते हैं कि आप चाहते हैं कि हम आपके इनवॉइस कैसे भेजें और "
+"किस इलेक्ट्रॉनिक फ़ॉर्मैट में.\n"
+"                   </small>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.portal_my_invoices
@@ -1003,14 +872,14 @@ msgid "<span class=\"o_stat_text\">Invoiced</span>"
 msgstr "<span class=\"o_stat_text\">इनवॉइस बनाया गया</span>"
 
 #. module: account
-#: model_terms:ir.ui.view,arch_db:account.view_account_journal_form
-msgid "<span class=\"o_stat_text\">Journal Entries</span>"
-msgstr "<span class=\"o_stat_text\">जनरल एंट्री</span>"
-
-#. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_payment_form
 msgid "<span class=\"o_stat_text\">Journal Entry</span>"
 msgstr "<span class=\"o_stat_text\">जनरल एंट्री</span>"
+
+#. module: account
+#: model_terms:ir.ui.view,arch_db:account.view_account_journal_form
+msgid "<span class=\"o_stat_text\">Journal Items</span>"
+msgstr "<span class=\"o_stat_text\">जर्नल आइटम</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
@@ -1782,6 +1651,16 @@ msgid "Account Chart Template"
 msgstr "अकाउंट चार्ट टेंप्लेट"
 
 #. module: account
+#. odoo-python
+#: code:addons/account/models/account_code_mapping.py:0
+msgid ""
+"Account Code Mapping cannot be accessed directly. It is designed to be used "
+"only through the Chart of Accounts."
+msgstr ""
+"अकाउंट कोड मैपिंग को सीधे ऐक्सेस नहीं किया जा सकता है. इसे केवल चार्ट ऑफ अकाउंट्स के माध्यम "
+"से उपयोग करने के लिए डिज़ाइन किया गया है।"
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_account_report_line__account_codes_formula
 msgid "Account Codes Formula Shortcut"
 msgstr "अकाउंट कोड फ़ॉर्मूला शॉर्टकट"
@@ -1869,6 +1748,11 @@ msgid "Account Mapping"
 msgstr "अकाउंट मैपिंग"
 
 #. module: account
+#: model:ir.model.fields,field_description:account.field_account_tax__account_move_line_ids
+msgid "Account Move Line"
+msgstr "अकाउंट मूव लाइन"
+
+#. module: account
 #: model:ir.model,name:account.model_account_move_reversal
 msgid "Account Move Reversal"
 msgstr "अकाउंट मूव रिवर्सल"
@@ -1938,6 +1822,11 @@ msgstr "अकाउंट रिसिएबल (पीओएस)"
 #: model:ir.model.fields,field_description:account.field_account_move_line__is_account_reconcile
 msgid "Account Reconcile"
 msgstr "अकाउंट रेकन्साइल"
+
+#. module: account
+#: model:ir.model.fields,field_description:account.field_account_tax__account_reconcile_model_line_ids
+msgid "Account Reconcile Model Line"
+msgstr "अकाउंट रिकंसाइल मॉडल लाइन"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_move_line__account_root_id
@@ -2159,7 +2048,7 @@ msgstr "अकाउंटिंग की तारीख"
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_partner_property_form
 msgid "Accounting Entries"
-msgstr ""
+msgstr "अकाउंटिंग एंट्रीज़"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
@@ -2260,11 +2149,11 @@ msgstr "अक्रूअल मूव्स"
 #. odoo-python
 #: code:addons/account/wizard/accrued_orders.py:0
 msgid ""
-"Accrual entry created on %(date)s: %(accrual_entry)s.                    And "
-"its reverse entry: %(reverse_entry)s."
+"Accrual entry created on %(date)s: %(accrual_entry)s.                And its "
+"reverse entry: %(reverse_entry)s."
 msgstr ""
-"अक्रूअल एंट्री को %(date)s को बनाया गया: %(accrual_entry)s. और इसकी रिवर्स एंट्री: %"
-"(reverse_entry)s."
+"%(date)s को अकाउंटिंग एंट्री बनाई गई: %(accrual_entry)s                  और इसकी "
+"विपरीत एंट्री: %(reverse_entry)s ।"
 
 #. module: account
 #. odoo-python
@@ -2406,7 +2295,7 @@ msgstr "जोड़ना"
 #: model:ir.actions.server,name:account.action_new_bank_setting
 #: model:ir.ui.menu,name:account.menu_action_account_bank_journal_form
 msgid "Add a Bank Account"
-msgstr ""
+msgstr "बैंक खाता जोड़ें"
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__res_company__terms_type__plain
@@ -2606,7 +2495,7 @@ msgstr "सभी "
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_journal_group_tree
 msgid "All Companies"
-msgstr ""
+msgstr "सभी कंपनियां"
 
 #. module: account
 #. odoo-python
@@ -3172,7 +3061,7 @@ msgstr "समयावधि के शुरू होने पर"
 #. odoo-javascript
 #: code:addons/account/static/src/components/mail_attachments/mail_attachments.xml:0
 msgid "Attach"
-msgstr ""
+msgstr "अटैच करें"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.account_move_send_wizard_form
@@ -3207,6 +3096,11 @@ msgstr "अटैचमेंट काउंट"
 #: model:ir.model.fields,field_description:account.field_account_payment__attachment_ids
 msgid "Attachments"
 msgstr "अटैचमेंट"
+
+#. module: account
+#: model:ir.model.fields,field_description:account.field_account_move_send_wizard__attachments_not_supported
+msgid "Attachments Not Supported"
+msgstr "अटैचमेंट सपोर्ट नहीं करता है"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_mail_mail__account_audit_log_activated
@@ -3632,6 +3526,12 @@ msgid "Bank of odoo"
 msgstr "odoo के बैंक"
 
 #. module: account
+#. odoo-python
+#: code:addons/account/models/account_move.py:0
+msgid "Bank settings"
+msgstr "बैंक सेटिंग"
+
+#. module: account
 #: model:ir.model,name:account.model_account_setup_bank_manual_config
 msgid "Bank setup manual config"
 msgstr "बैंक सेटअप मैन्युअल कॉन्फ़िगरेश"
@@ -3738,6 +3638,25 @@ msgstr "बैच पेमेंट सिक्वेंस"
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
 msgid "Batch Payments"
 msgstr "बैच पेमेंट"
+
+#. module: account
+#. odoo-python
+#: code:addons/account/wizard/account_move_send_batch_wizard.py:0
+msgid ""
+"Batch invoice sending is unavailable. Please, activate the cron to enable "
+"batch sending of invoices."
+msgstr ""
+"बैच में इनवॉइस भेजना उपलब्ध नहीं है. कृपया इनवॉइस को बैच में भेजने के लिए क्रॉन को सक्रिय करें।"
+
+#. module: account
+#. odoo-python
+#: code:addons/account/wizard/account_move_send_batch_wizard.py:0
+msgid ""
+"Batch invoice sending is unavailable. Please, contact your system "
+"administrator to activate the cron to enable batch sending of invoices."
+msgstr ""
+"बैच इनवॉइस भेजना उपलब्ध नहीं है. कृपया इनवॉइस को बैच में भेजने के लिए क्रॉन को सक्रिय करने "
+"हेतु अपने सिस्टम एडमिन से संपर्क करें।"
 
 #. module: account
 #. odoo-javascript
@@ -3917,6 +3836,12 @@ msgid ""
 msgstr ""
 "अगर आप 'चालू' वाले बॉक्स को खाली छोड़ दें, तो आप उस INCOTERM को छिपा सकते हैं जिसका "
 "आप उपयोग नहीं करेंगेय"
+
+#. module: account
+#. odoo-python
+#: code:addons/account/wizard/account_automatic_entry_wizard.py:0
+msgid "C"
+msgstr "C"
 
 #. module: account
 #. odoo-python
@@ -4323,6 +4248,8 @@ msgid ""
 "Changing your name is not allowed once invoices have been issued for your "
 "account. Please contact us directly for this operation."
 msgstr ""
+"एक बार आपके खाते के लिए इनवॉइस के जारी होने के बाद अपना नाम बदलने की अनुमति नहीं है. "
+"ऐसा करने के लिए आपके सीधे हमसे संपर्क करना होगा।"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_res_company__chart_template
@@ -4360,6 +4287,8 @@ msgid "Chart of accounts set!"
 msgstr "खातों की सूची सेट है!"
 
 #. module: account
+#. odoo-python
+#: code:addons/account/models/account_move_send.py:0
 #: model_terms:ir.ui.view,arch_db:account.report_hash_integrity
 msgid "Check"
 msgstr "जांच करें"
@@ -4487,6 +4416,7 @@ msgstr "बंद"
 #: model:ir.model.fields,field_description:account.field_account_payment__payment_method_code
 #: model:ir.model.fields,field_description:account.field_account_payment_method__code
 #: model:ir.model.fields,field_description:account.field_account_payment_method_line__code
+#: model:ir.model.fields,field_description:account.field_account_payment_register__payment_method_code
 #: model:ir.model.fields,field_description:account.field_account_report_line__code
 #: model_terms:ir.ui.view,arch_db:account.view_account_form
 #: model_terms:ir.ui.view,arch_db:account.view_account_list
@@ -5673,6 +5603,12 @@ msgid "Cut-off {label} {percent}%"
 msgstr "कट-ऑफ़ {लेबल} {प्रतिशत}%"
 
 #. module: account
+#. odoo-python
+#: code:addons/account/wizard/account_automatic_entry_wizard.py:0
+msgid "D"
+msgstr "D"
+
+#. module: account
 #: model:account.incoterms,name:account.incoterm_DAP
 msgid "DELIVERED AT PLACE"
 msgstr "जगह पर डिलीवरी की गई"
@@ -6012,6 +5948,12 @@ msgid "Default taxes used when selling the product"
 msgstr "जब आप प्रॉडक्ट बेचते हैं, तो लगने वाले डिफ़ॉल्ट टैक्स."
 
 #. module: account
+#. odoo-python
+#: code:addons/account/models/account_move.py:0
+msgid "Default value for 'company_id' for %(record)s is not an integer"
+msgstr "%(record)s के लिए 'company_id' का डिफ़ॉल्ट वैल्यू एक पूर्णांक नहीं है"
+
+#. module: account
 #: model:account.account,name:account.1_deferred_revenue
 msgid "Deferred Revenue"
 msgstr "डेफ़र्ड रेवेन्यू"
@@ -6324,6 +6266,11 @@ msgstr "एलियास फ़ील्ड दिखाएं"
 #: model:ir.model.fields,field_description:account.field_account_accrued_orders_wizard__display_amount
 msgid "Display Amount"
 msgstr "रकम दिखाएं"
+
+#. module: account
+#: model:ir.model.fields,field_description:account.field_account_move_send_wizard__display_attachments_widget
+msgid "Display Attachments Widget"
+msgstr "अटैचमेंट विजेट दिखाएं"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_payment_term_line__display_days_next_month
@@ -7164,6 +7111,11 @@ msgid "Expired"
 msgstr "खत्म हो चुका"
 
 #. module: account
+#: model:ir.actions.server,name:account.action_move_export_zip
+msgid "Export ZIP"
+msgstr "जिप एक्सपोर्ट करें"
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_account_report_column__expression_label
 msgid "Expression Label"
 msgstr "एक्सप्रेशन लेबल"
@@ -7434,7 +7386,7 @@ msgstr "वित्तीय वर्ष समाप्ति"
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_report_external_value__foreign_vat_fiscal_position_id
 msgid "Fiscal position"
-msgstr ""
+msgstr "वित्तीय स्थिति"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_bank_statement_line__fiscal_position_id
@@ -7814,6 +7766,12 @@ msgid "Global Lock Date"
 msgstr "ग्लोबल लॉक डेट"
 
 #. module: account
+#. odoo-python
+#: code:addons/account/wizard/account_move_send_batch_wizard.py:0
+msgid "Go to cron configuration"
+msgstr "क्रॉन कॉन्फ़िगरेशन पर जाएं"
+
+#. module: account
 #: model_terms:ir.actions.act_window,help:account.action_account_audit_trail_report
 msgid "Go to the accounting settings"
 msgstr ""
@@ -7895,6 +7853,8 @@ msgid ""
 "Groupby feature isn't supported by '%(engine)s' engine. Please remove the "
 "groupby value on '%(report_line)s'"
 msgstr ""
+"' %(engine)s' इंजन द्वारा 'ग्रुपबाय' सुविधा काम नहीं करती है. कृपया ' %"
+"(report_line)s' से ग्रुपबाय वैल्यू को हटा दें"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_merge_wizard_line__grouping_key
@@ -8059,6 +8019,11 @@ msgstr "हॉरिज़ोन्टल स्पिलिट साइड"
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
 msgid "How total tax amount is computed in orders and invoices"
 msgstr "ऑर्डर और इनवॉइस में कुल टैक्स राशि की गणना कैसे की जाती है"
+
+#. module: account
+#: model_terms:ir.ui.view,arch_db:account.report_invoice_document
+msgid "ICE:"
+msgstr "आईसीई:"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_account__id
@@ -9033,7 +8998,7 @@ msgstr "इनवॉइस भेजा जा रहा है"
 #: model:ir.model.fields,field_description:account.field_res_partner__invoice_template_pdf_report_id
 #: model:ir.model.fields,field_description:account.field_res_users__invoice_template_pdf_report_id
 msgid "Invoice template"
-msgstr ""
+msgstr "इनवॉइस टेम्प्लेट"
 
 #. module: account
 #: model:mail.message.subtype,description:account.mt_invoice_validated
@@ -9592,6 +9557,7 @@ msgstr "जर्नल:"
 #: model:ir.actions.act_window,name:account.action_account_journal_form
 #: model:ir.model.fields,field_description:account.field_account_report__filter_journals
 #: model:ir.ui.menu,name:account.menu_action_account_journal_form
+#: model_terms:ir.ui.view,arch_db:account.view_account_move_line_filter
 msgid "Journals"
 msgstr "जर्नल"
 
@@ -9619,7 +9585,7 @@ msgstr "जून"
 #. module: account
 #: model:ir.model,name:account.model_kpi_provider
 msgid "KPI Provider"
-msgstr ""
+msgstr "केपीआई प्रोवाइडर"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_journal__kanban_dashboard
@@ -10044,6 +10010,7 @@ msgid "Looks great!"
 msgstr "अच्छा लग रहा है!"
 
 #. module: account
+#: model:ir.model.fields.selection,name:account.selection__account_analytic_line__analytic_profitability__loss
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
 msgid "Loss"
 msgstr "नुकसान"
@@ -10687,6 +10654,12 @@ msgid "Need Cancel Request"
 msgstr "रद्द करने का अनुरोध की ज़रूरत है"
 
 #. module: account
+#. odoo-python
+#: code:addons/account/models/chart_template.py:0
+msgid "Need to update"
+msgstr "अपडेट करने की ज़रूरत"
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_account_bank_statement_line__needed_terms
 #: model:ir.model.fields,field_description:account.field_account_move__needed_terms
 msgid "Needed Terms"
@@ -11024,6 +10997,12 @@ msgid "Notes"
 msgstr "टिप्पणियाँ"
 
 #. module: account
+#. odoo-python
+#: code:addons/account/models/account_move.py:0
+msgid "Nothing to export."
+msgstr "एक्सपोर्ट करने के लिए कुछ नहीं है।"
+
+#. module: account
 #: model:ir.model.fields.selection,name:account.selection__res_company__fiscalyear_last_month__11
 msgid "November"
 msgstr "नवंबर"
@@ -11263,6 +11242,12 @@ msgstr "एक या एक से ज़्यादा लाइनें ऐ
 #: model:ir.ui.menu,name:account.root_payment_menu
 msgid "Online Payments"
 msgstr "ऑनलाइन पेमेंट"
+
+#. module: account
+#. odoo-python
+#: code:addons/account/models/partner.py:0
+msgid "Only Accounting managers can create foreign taxes."
+msgstr "सिर्फ़ अकाउंटिंग मैनेजर ही विदेशी टैक्स बना सकते हैं।"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_report__only_tax_exigible
@@ -11601,6 +11586,7 @@ msgstr ""
 "कीमत और इनवॉइस में यह टैक्स जुड़ा हुआ है या नहीं."
 
 #. module: account
+#: model_terms:ir.ui.view,arch_db:account.view_account_analytic_line_filter_inherit_account
 #: model_terms:ir.ui.view,arch_db:account.view_account_move_line_filter
 msgid "P&L Accounts"
 msgstr "P&L खाता"
@@ -12193,6 +12179,12 @@ msgid ""
 msgstr "जिन पार्टनर के बैंक खाते की जानकारी नहीं है, उनके पेमेंट छोड़ दिए जाएंगे."
 
 #. module: account
+#: model:ir.model.fields,help:account.field_account_bank_statement_line__reconciled_payment_ids
+#: model:ir.model.fields,help:account.field_account_move__reconciled_payment_ids
+msgid "Payments that have been reconciled with this invoice."
+msgstr "पेमेंट जो इस इनवॉइस के साथ मिलान किए गए हैं।"
+
+#. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_payment_term_line__value__percent
 msgid "Percent"
 msgstr "प्रतिशत"
@@ -12540,6 +12532,7 @@ msgstr "प्रॉडक्ट कैटगरी"
 #: model:ir.model,name:account.model_product_category
 #: model:ir.model.fields,field_description:account.field_account_analytic_applicability__product_categ_id
 #: model:ir.model.fields,field_description:account.field_account_analytic_distribution_model__product_categ_id
+#: model:ir.model.fields,field_description:account.field_account_analytic_line__product_category
 #: model:ir.model.fields,field_description:account.field_account_invoice_report__product_categ_id
 #: model:ir.model.fields,field_description:account.field_account_move_line__product_category_id
 #: model_terms:ir.ui.view,arch_db:account.view_account_invoice_report_search
@@ -12594,6 +12587,11 @@ msgid "Profit Account"
 msgstr "प्रॉफिट अकाउंट"
 
 #. module: account
+#: model:ir.model.fields,field_description:account.field_account_analytic_line__analytic_profitability
+msgid "Profitability"
+msgstr "लाभ"
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_res_partner__property_inbound_payment_method_line_id
 #: model:ir.model.fields,field_description:account.field_res_users__property_inbound_payment_method_line_id
 msgid "Property Inbound Payment Method Line"
@@ -12624,6 +12622,7 @@ msgstr "परचेज़  लॉक डेट"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_res_config_settings__group_show_purchase_receipts
+#: model:ir.model.fields.selection,name:account.selection__account_invoice_report__move_type__in_receipt
 #: model:ir.model.fields.selection,name:account.selection__account_move__move_type__in_receipt
 #: model:res.groups,name:account.group_purchase_receipts
 msgid "Purchase Receipt"
@@ -12797,7 +12796,7 @@ msgstr "इनवॉइस पाएं"
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_reconcile_model__match_nature__amount_received
 msgid "Received"
-msgstr ""
+msgstr "हासिल हुआ"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_bank_statement_line__partner_bank_id
@@ -12847,6 +12846,12 @@ msgstr "मिलाए गए इनवॉइस"
 #: model:ir.model.fields,field_description:account.field_account_payment__reconciled_invoices_type
 msgid "Reconciled Invoices Type"
 msgstr "मिलाए गए इनवॉइस टाइप"
+
+#. module: account
+#: model:ir.model.fields,field_description:account.field_account_bank_statement_line__reconciled_payment_ids
+#: model:ir.model.fields,field_description:account.field_account_move__reconciled_payment_ids
+msgid "Reconciled Payments"
+msgstr "मिलान किए गए पेमेंट"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_payment__reconciled_statement_line_ids
@@ -13145,11 +13150,6 @@ msgid "Responsible User"
 msgstr "जिम्मेदार उपयोगकर्ता"
 
 #. module: account
-#: model:ir.model.fields,help:account.field_account_tax__tax_scope
-msgid "Restrict the use of taxes to a type of product."
-msgstr "टैक्स को केवल किसी खास तरह के सामान पर ही लागू करना."
-
-#. module: account
 #: model:ir.model.fields,help:account.field_account_reconcile_model__match_same_currency
 msgid ""
 "Restrict to propositions having the same currency as the statement line."
@@ -13164,6 +13164,7 @@ msgstr "प्रतिबंधित"
 #. odoo-python
 #: code:addons/account/wizard/accrued_orders.py:0
 #: model:ir.model.fields,field_description:account.field_digest_digest__kpi_account_total_revenue
+#: model:ir.model.fields.selection,name:account.selection__account_analytic_line__analytic_profitability__revenue
 #: model:ir.model.fields.selection,name:account.selection__account_automatic_entry_wizard__account_type__income
 msgid "Revenue"
 msgstr "रेवेन्यू"
@@ -13453,6 +13454,7 @@ msgid "Sales Lock Date"
 msgstr "सेल्स लॉक डेट"
 
 #. module: account
+#: model:ir.model.fields.selection,name:account.selection__account_invoice_report__move_type__out_receipt
 #: model:ir.model.fields.selection,name:account.selection__account_move__move_type__out_receipt
 msgid "Sales Receipt"
 msgstr "सेल्स रसीद"
@@ -14080,7 +14082,7 @@ msgstr "शेयर करें"
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_journal__code
 msgid "Short Code"
-msgstr ""
+msgstr "शॉर्ट कोड"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__code
@@ -15073,7 +15075,7 @@ msgstr "'उपलब्धता' का विकल्प 'देश के �
 #. odoo-python
 #: code:addons/account/models/account_move.py:0
 msgid "The Bill/Refund date is required to validate this document."
-msgstr ""
+msgstr "इस दस्तावेज़ की पुष्टि करने के लिए बिल/रिफ़ंड डेट ज़रूरी है।"
 
 #. module: account
 #. odoo-python
@@ -15266,6 +15268,16 @@ msgstr ""
 "लिए यह जर्नल बनाया गया है."
 
 #. module: account
+#. odoo-python
+#: code:addons/account/models/account_move.py:0
+msgid ""
+"The bank account of your company is not trusted. Please ask an admin or "
+"someone with approval rights to check it."
+msgstr ""
+"आपकी कंपनी का बैंक अकाउंट विश्वसनीय नहीं है. कृपया किसी एडमिन या मैनेजर से इसे चेक करने के "
+"लिए कहें, ताकि यह विश्वसनीय बन सके।"
+
+#. module: account
 #: model:ir.model.fields,help:account.field_account_move_line__statement_id
 msgid "The bank statement used for bank reconciliation"
 msgstr "वह बैंक स्टेटमेंट जिससे बैंक का हिसाब मिलाया गया है"
@@ -15336,6 +15348,18 @@ msgid ""
 msgstr "ग्राहक/सप्लायर की जानकारी से जुड़ी हुई सभी अकाउंटिंग एंट्रीज़ में बदल दी गई है."
 
 #. module: account
+#. odoo-python
+#: code:addons/account/models/account_move.py:0
+msgid ""
+"The company bank account (%(account_number)s) linked to this invoice is not "
+"trusted. Go to the Bank Settings, double-check that it is yours or correct "
+"the number, and click on Send Money to trust it."
+msgstr ""
+"इस इनवॉइस से जुड़ा कंपनी बैंक खाता (%(account_number)s) विश्वसनीय नहीं है. बैंक सेटिंग पर "
+"जाएं, दोबारा जांच लें कि यह आपका है या नंबर सही करें और इसे विश्वसनीय बनाने के लिए 'पैसे "
+"भेजें' पर क्लिक करें।"
+
+#. module: account
 #: model:ir.model.fields,help:account.field_account_tax_repartition_line__company_id
 msgid "The company this distribution line belongs to."
 msgstr "वह कंपनी जिसकी यह डिस्ट्रिब्यूशन लाइन है."
@@ -15377,7 +15401,7 @@ msgstr "कंपनी किस देश की टैक्स रिपो�
 #. odoo-python
 #: code:addons/account/models/account_move.py:0
 msgid "The currency rate must be strictly positive."
-msgstr ""
+msgstr "करेंसी रेट हमेशा पॉज़िटिव यानी ज़ीरो से ज़्यादा होना ज़रूरी है।"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__currency_id
@@ -15490,6 +15514,14 @@ msgstr "एंट्री %(name)s (आईडी %(id)s) ड्रॉफ़्�
 #: model:ir.model.fields,help:account.field_account_move__secured
 msgid "The entry is secured with an inalterable hash."
 msgstr "यह एंट्री एक खास हैश से सुरक्षित है जिसे बदला नहीं जा सकता."
+
+#. module: account
+#. odoo-python
+#: code:addons/account/models/account_move.py:0
+msgid ""
+"The entry is using accounts (%(accounts_codes_names)s) from a different "
+"company."
+msgstr "यह एंट्री दूसरी कंपनी के खातों (%(accounts_codes_names)s) का उपयोग कर रही है।"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_product_category__property_account_expense_categ_id
@@ -15710,6 +15742,8 @@ msgid ""
 "The name of the email alias, e.g. 'jobs' if you want to catch emails for "
 "<jobs@example.odoo.com>"
 msgstr ""
+"ईमेल उपनाम का नाम, जैसे कि 'नौकरियां', अगर आप jobs@example.odoo.com के लिए ईमेल "
+"पाना चाहते हैं"
 
 #. module: account
 #. odoo-python
@@ -15920,6 +15954,16 @@ msgstr "जर्नल आइटम पर जो बची हुई रकम
 #: code:addons/account/models/account_bank_statement.py:0
 msgid "The running balance (%s) doesn't match the specified ending balance."
 msgstr "आपका अभी का बैलेंस (%s), बताए गए आखिरी बैलेंस से नहीं मिल रहा है."
+
+#. module: account
+#. odoo-python
+#: code:addons/account/models/account_move_send.py:0
+msgid ""
+"The scheduled action 'Send Invoices automatically' is archived. You won't be "
+"able to send invoices in batch."
+msgstr ""
+"'ऑटोमैटिकली इनवॉइस भेजें' शेड्यूल किया गया एक्शन आर्काइव कर दिया गया है. आप बैच में "
+"इनवॉइस नहीं भेज पाएंगे।"
 
 #. module: account
 #. odoo-python
@@ -16278,18 +16322,6 @@ msgstr "इस साल"
 #. module: account
 #. odoo-python
 #: code:addons/account/models/account_account.py:0
-msgid ""
-"This account is configured in %(journal_names)s journal(s) (ids %"
-"(journal_ids)s) as payment debit or credit account. This means that this "
-"account's type should be reconcilable."
-msgstr ""
-"यह खाता %(journal_names)s जर्नल (जिनकी आईडी %(journal_ids)s हैं) में पेमेंट के डेबिट "
-"या क्रेडिट अकाउंट के तौर पर सेट है. इसका मतलब है कि इस खाते का प्रकार 'मिलान करने "
-"योग्य' होना चाहिए."
-
-#. module: account
-#. odoo-python
-#: code:addons/account/models/account_account.py:0
 msgid "This account was split off from %(account_name)s (%(company_name)s)."
 msgstr "यह खाता %(account_name)s (%(company_name)s) से अलग किया गया था."
 
@@ -16582,8 +16614,8 @@ msgstr ""
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
-msgid "This setting cannot be changed after an invoice is created."
-msgstr "एक बार इनवॉइस बन जाने के बाद, इस सेटिंग में बदलाव नहीं किया जा सकता."
+msgid "This setting locks once a journal entry is created."
+msgstr "एक बार जर्नल एंट्री बन जाने पर यह सेटिंग लॉक हो जाती है।"
 
 #. module: account
 #. odoo-python
@@ -17050,6 +17082,11 @@ msgstr ""
 "दोबारा क्रम में लगाना चाहेंगे."
 
 #. module: account
+#: model:ir.model.fields.selection,name:account.selection__account_analytic_line__analytic_profitability__uncategorized
+msgid "Uncategorized"
+msgstr "बिना कैटगरी वाला"
+
+#. module: account
 #. odoo-python
 #: code:addons/account/models/account_journal.py:0
 msgid "Undefined Yet"
@@ -17096,7 +17133,7 @@ msgstr "यूनिट प्राइस:"
 #: model:ir.model.fields,field_description:account.field_account_invoice_report__product_uom_id
 #: model:ir.model.fields,field_description:account.field_account_move_line__product_uom_id
 msgid "Unit of Measure"
-msgstr ""
+msgstr "माप की इकाई"
 
 #. module: account
 #. odoo-python
@@ -17107,7 +17144,7 @@ msgstr "यूनाइटेड स्टेट ऑफ़ अमेरिका
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
 msgid "Units of Measure"
-msgstr ""
+msgstr "माप की इकाई"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_payment_form
@@ -17129,7 +17166,7 @@ msgstr "अनमर्ज अकाउं"
 #. odoo-javascript
 #: code:addons/account/static/src/components/many2many_tax_tags/many2many_tax_tags.js:0
 msgid "Unnamed"
-msgstr ""
+msgstr "नाम नहीं है"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.account_journal_dashboard_kanban_view
@@ -17261,6 +17298,12 @@ msgstr "शर्तों को अपडेट करें"
 #: code:addons/account/models/res_config_settings.py:0
 msgid "Update Terms & Conditions"
 msgstr "नियम और शर्तें अपडेट करें"
+
+#. module: account
+#. odoo-python
+#: code:addons/account/models/chart_template.py:0
+msgid "Update app"
+msgstr "ऐप अपडेट करें"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
@@ -17703,7 +17746,7 @@ msgstr "चेतावनी"
 #. odoo-python
 #: code:addons/account/models/account_move.py:0
 msgid "Warning for %s"
-msgstr ""
+msgstr "%s के लिए चेतावनी"
 
 #. module: account
 #. odoo-python
@@ -17937,16 +17980,16 @@ msgid ""
 "You can not archive a journal containing draft journal entries.\n"
 "\n"
 "To proceed:\n"
-"1/ click on the top-right button 'Journal Entries' from this journal form\n"
-"2/ then filter on 'Draft' entries\n"
+"1/ go to Accounting > Accounting > Journal Entries\n"
+"2/ filter on this journal and on 'Unposted' entries\n"
 "3/ select them all and post or delete them through the action menu"
 msgstr ""
-"आप ऐसे जर्नल को आर्काइव नहीं कर सकते जिसमें अभी ड्राफ्ट जर्नल एंट्रीज़ हों. \n"
+"आप ड्राफ़्ट जर्नल एंट्रीज़ वाले जर्नल को आर्काइव नहीं कर सकते.\n"
 "\n"
-"ऐसा करने के लिए, आपको पहले:\n"
-"1/ इस जर्नल फ़ॉर्म में ऊपर-दाएं दिए गए 'जर्नल एंट्रीज़' बटन पर क्लिक करना होगा\n"
-"2/ फिर, केवल 'ड्राफ्ट' एंट्रीज़ को फ़िल्टर करके देखना होगा\n"
-"3/ उन सभी को चुनकर, 'ऐक्शन' मेन्यू से उन्हें या तो 'पोस्ट' कर दें या 'डिलीट' कर दें"
+"आगे बढ़ने के लिए:\n"
+"1/ अकाउंटिंग > अकाउंटिंग > जर्नल एंट्रीज़ पर जाएं\n"
+"2/ इस जर्नल और 'पोस्ट नहीं किया गया' एंट्रीज़ पर फ़िल्टर लगाएं\n"
+"3/ सभी को चुनें और एक्शन मेन्यू से उन्हें पोस्ट या डिलीट करें"
 
 #. module: account
 #. odoo-python
@@ -18196,6 +18239,15 @@ msgid ""
 msgstr ""
 "आप इस तारीख या उससे पहले की एंट्रीज़ को जोड़ या बदल नहीं सकते, क्योंकि वो लॉक हैं: %"
 "(lock_date_info)s."
+
+#. module: account
+#. odoo-python
+#: code:addons/account/models/account_payment.py:0
+msgid ""
+"You cannot change the amount of a payment with multiple liquidity lines."
+msgstr ""
+"अगर पेमेंट में एक से ज़्यादा लिक्विडिटी लाइन्स जुड़ी हैं, तो आप उस पेमेंट का अमाउंट नहीं बदल "
+"पाएंगे।"
 
 #. module: account
 #. odoo-python
@@ -18472,6 +18524,12 @@ msgstr "आप बंद किए हुए जर्नल (%(journal)s) म�
 
 #. module: account
 #. odoo-python
+#: code:addons/account/models/account_move.py:0
+msgid "You cannot post an entry with an archived analytic account: %s"
+msgstr "आप आर्काइव किए गए एनालिटिक खाते (%s) के साथ कोई एंट्री पोस्ट नहीं कर सकते"
+
+#. module: account
+#. odoo-python
 #: code:addons/account/models/res_currency.py:0
 msgid ""
 "You cannot reduce the number of decimal places of a currency which has "
@@ -18567,8 +18625,9 @@ msgstr ""
 #. module: account
 #. odoo-python
 #: code:addons/account/models/account_move.py:0
-msgid "You cannot switch the type of a document which has been posted once."
-msgstr "आप किसी भी 'फाइनल' हो चुके दस्तावेज़ का प्रकार नहीं बदल सकते."
+msgid ""
+"You cannot switch the type of a document with an existing sequence number."
+msgstr "आप मौजूदा सीक्वेंस नंबर वाले दस्तावेज़ का प्रकार नहीं बदल सकते।"
 
 #. module: account
 #. odoo-python
@@ -18680,6 +18739,16 @@ msgstr ""
 "आपको अपनी कंपनी की सेटिंग्स में 'एक्सचेंज गेन या लॉस जर्नल' को सेट करना होगा. यह इसलिए "
 "ज़रूरी है, ताकि जब विदेशी मुद्रा की दरों में बदलाव के कारण आपके हिसाब-किताब में फायदा या "
 "नुकसान हो, तो उसकी एंट्री अपने-आप दर्ज हो सके."
+
+#. module: account
+#. odoo-python
+#: code:addons/account/models/account_journal_dashboard.py:0
+msgid ""
+"You may only use samples in demo mode, try uploading one of your invoices "
+"instead."
+msgstr ""
+"आप सिर्फ़ डेमो मोड में सैंपल का उपयोग कर सकते हैं, इसके बजाय अपनी किसी एक इनवॉइस को "
+"अपलोड करने का प्रयास करें।"
 
 #. module: account
 #. odoo-python
@@ -18870,6 +18939,12 @@ msgstr "बंद करें"
 #: model_terms:ir.ui.view,arch_db:account.validate_account_move_view
 msgid "dates for"
 msgstr "के लिए तारीख"
+
+#. module: account
+#. odoo-python
+#: code:addons/account/models/account_move.py:0
+msgid "documents"
+msgstr "दस्तावेज़"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.report_invoice_document
@@ -19251,6 +19326,145 @@ msgstr "{{ object.company_id.name }} इनवॉइस (Ref {{ object.name or '
 msgid ""
 "{{ object.company_id.name }} Payment Receipt (Ref {{ object.name or 'n/a' }})"
 msgstr "{{ object.company_id.name }} पेमेंट रसीद (Ref {{ object.name or 'n/a' }})"
+
+#~ msgid "<span class=\"o_stat_text\">Journal Entries</span>"
+#~ msgstr "<span class=\"o_stat_text\">जनरल एंट्री</span>"
+
+#~ msgid ""
+#~ "You can not archive a journal containing draft journal entries.\n"
+#~ "\n"
+#~ "To proceed:\n"
+#~ "1/ click on the top-right button 'Journal Entries' from this journal "
+#~ "form\n"
+#~ "2/ then filter on 'Draft' entries\n"
+#~ "3/ select them all and post or delete them through the action menu"
+#~ msgstr ""
+#~ "आप ऐसे जर्नल को आर्काइव नहीं कर सकते जिसमें अभी ड्राफ्ट जर्नल एंट्रीज़ हों. \n"
+#~ "\n"
+#~ "ऐसा करने के लिए, आपको पहले:\n"
+#~ "1/ इस जर्नल फ़ॉर्म में ऊपर-दाएं दिए गए 'जर्नल एंट्रीज़' बटन पर क्लिक करना होगा\n"
+#~ "2/ फिर, केवल 'ड्राफ्ट' एंट्रीज़ को फ़िल्टर करके देखना होगा\n"
+#~ "3/ उन सभी को चुनकर, 'ऐक्शन' मेन्यू से उन्हें या तो 'पोस्ट' कर दें या 'डिलीट' कर दें"
+
+#~ msgid "Restrict the use of taxes to a type of product."
+#~ msgstr "टैक्स को केवल किसी खास तरह के सामान पर ही लागू करना."
+
+#~ msgid "1.05"
+#~ msgstr "1.05"
+
+#~ msgid "100.0"
+#~ msgstr "100.0"
+
+#~ msgid "1000.0"
+#~ msgstr "1000.0"
+
+#~ msgid "11.05"
+#~ msgstr "11.05"
+
+#~ msgid "12345"
+#~ msgstr "12345"
+
+#~ msgid "15%"
+#~ msgstr "15%"
+
+#~ msgid "1500.0"
+#~ msgstr "1500.0"
+
+#~ msgid "20.00"
+#~ msgstr "20.00"
+
+#~ msgid "2021-09-19"
+#~ msgstr "19-09-2021"
+
+#~ msgid "2023-01-01"
+#~ msgstr "01-01-2023`"
+
+#~ msgid "2023-01-05"
+#~ msgstr "05-01-2023"
+
+#~ msgid "2023-08-11"
+#~ msgstr "11-08-2023"
+
+#~ msgid "2023-08-15"
+#~ msgstr "15-08-2023"
+
+#~ msgid "2023-08-31"
+#~ msgstr "31-08-2023"
+
+#~ msgid "2023-09-12"
+#~ msgstr "12-09-2023"
+
+#~ msgid "2023-09-25"
+#~ msgstr "25-09-2023"
+
+#~ msgid "2023-10-31"
+#~ msgstr "31-10-2023"
+
+#~ msgid "2024-01-01"
+#~ msgstr "01-01-2024"
+
+#~ msgid "27.00"
+#~ msgstr "27.00"
+
+#~ msgid "3.00"
+#~ msgstr "3.00"
+
+#~ msgid "30.00"
+#~ msgstr "30.00"
+
+#~ msgid "31.05"
+#~ msgstr "31.05"
+
+#~ msgid "4.05"
+#~ msgstr "4.05"
+
+#~ msgid "534677881234"
+#~ msgstr "534677881234"
+
+#~ msgid "9.00"
+#~ msgstr "9.00"
+
+#~ msgid "You cannot switch the type of a document which has been posted once."
+#~ msgstr "आप किसी भी 'फाइनल' हो चुके दस्तावेज़ का प्रकार नहीं बदल सकते."
+
+#~ msgid ""
+#~ "This account is configured in %(journal_names)s journal(s) (ids %"
+#~ "(journal_ids)s) as payment debit or credit account. This means that this "
+#~ "account's type should be reconcilable."
+#~ msgstr ""
+#~ "यह खाता %(journal_names)s जर्नल (जिनकी आईडी %(journal_ids)s हैं) में पेमेंट के "
+#~ "डेबिट या क्रेडिट अकाउंट के तौर पर सेट है. इसका मतलब है कि इस खाते का प्रकार 'मिलान "
+#~ "करने योग्य' होना चाहिए."
+
+#~ msgid "This setting cannot be changed after an invoice is created."
+#~ msgstr "एक बार इनवॉइस बन जाने के बाद, इस सेटिंग में बदलाव नहीं किया जा सकता."
+
+#~ msgid ""
+#~ "%(tax_account)s (%(account_name)s) should be an account of type \"%"
+#~ "(receivable)s\" or \"%(payable)s\" with both options \"%"
+#~ "(allow_reconciliation)s\" and \"%(non_trade)s\" enabled."
+#~ msgstr ""
+#~ "आपके टैक्स खाते %(tax_account)s (%(account_name)s)  को या तो \"%"
+#~ "(receivable)s\" या \"%(payable)s\" खाते जैसे होना चाहिए. इसमें \"%"
+#~ "(allow_reconciliation)s\" और \"%(non_trade)s\" विकल्प चालू होने चाहिए."
+
+#~ msgid ""
+#~ "Accrual entry created on %(date)s: %(accrual_entry)s.                    "
+#~ "And its reverse entry: %(reverse_entry)s."
+#~ msgstr ""
+#~ "अक्रूअल एंट्री को %(date)s को बनाया गया: %(accrual_entry)s. और इसकी रिवर्स "
+#~ "एंट्री: %(reverse_entry)s."
+
+#~ msgid ""
+#~ "<small class=\"form-text text-muted\">\n"
+#~ "                    You can choose how you want us to send your invoices, "
+#~ "and with which electronic format.\n"
+#~ "                </small>"
+#~ msgstr ""
+#~ "<small class=\"form-text text-muted\">\n"
+#~ "                    आप यह चुन सकते हैं कि हम आपको इनवॉइस किस तरीके से भेजें और किस "
+#~ "डिजिटल फ़ॉर्मेट में भेजें.\n"
+#~ "                </small>"
 
 #~ msgid ""
 #~ "Groupby feature isn't supported by aggregation engine. Please remove the "

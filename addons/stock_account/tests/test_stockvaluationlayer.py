@@ -588,11 +588,9 @@ class TestStockValuationAVCO(TestStockValuationCommon):
 
         move_out = self._make_out_move(self.product1, 3, create_picking=True)
 
-        self.assertIn('Rounding Adjustment: -0.01', move_out.stock_valuation_layer_ids.description)
-
         self.assertEqual(self.product1.value_svl, 0)
         self.assertEqual(self.product1.quantity_svl, 0)
-        self.assertEqual(self.product1.standard_price, 1.00)
+        self.assertAlmostEqual(self.product1.standard_price, 1.00333333)
 
     def test_rounding_slv_2(self):
         self._make_in_move(self.product1, 1, unit_cost=1.02)
@@ -603,17 +601,15 @@ class TestStockValuationAVCO(TestStockValuationCommon):
 
         move_out = self._make_out_move(self.product1, 3, create_picking=True)
 
-        self.assertIn('Rounding Adjustment: +0.01', move_out.stock_valuation_layer_ids.description)
-
         self.assertEqual(self.product1.value_svl, 0)
         self.assertEqual(self.product1.quantity_svl, 0)
-        self.assertEqual(self.product1.standard_price, 1.01)
+        self.assertAlmostEqual(self.product1.standard_price, 1.00666666)
 
     def test_rounding_svl_3(self):
         self._make_in_move(self.product1, 1000, unit_cost=0.17)
         self._make_in_move(self.product1, 800, unit_cost=0.23)
 
-        self.assertEqual(self.product1.standard_price, 0.20)
+        self.assertAlmostEqual(self.product1.standard_price, 0.19666666)
 
         self._make_out_move(self.product1, 1000, create_picking=True)
         self._make_out_move(self.product1, 800, create_picking=True)
@@ -628,7 +624,7 @@ class TestStockValuationAVCO(TestStockValuationCommon):
         self.product1.categ_id.property_cost_method = 'average'
         self._make_in_move(self.product1, 2, unit_cost=4.63)
         self._make_in_move(self.product1, 5, unit_cost=3.04)
-        self.assertEqual(self.product1.standard_price, 3.49)
+        self.assertAlmostEqual(self.product1.standard_price, 3.4942857)
 
         for _ in range(70):
             self._make_out_move(self.product1, 0.1)
@@ -640,17 +636,17 @@ class TestStockValuationAVCO(TestStockValuationCommon):
         self.product1.categ_id.property_cost_method = 'average'
         self._make_in_move(self.product1, 10, unit_cost=16.83)
         self._make_in_move(self.product1, 10, unit_cost=20)
-        self.assertEqual(self.product1.standard_price, 18.42)
+        self.assertEqual(self.product1.standard_price, 18.415)
 
         self._make_out_move(self.product1, 10)
         out_move = self._make_out_move(self.product1, 9)
-        self.assertEqual(out_move.stock_valuation_layer_ids[0].value, -165.73)
+        self.assertEqual(out_move.stock_valuation_layer_ids[0].value, -165.74)
 
-        self.assertEqual(self.product1.value_svl, 18.42)
+        self.assertEqual(self.product1.value_svl, 18.41)
         self.assertEqual(self.product1.quantity_svl, 1)
 
         self._make_out_move(self.product1, 1)
-        self.assertEqual(self.product1.value_svl, 0)
+        self.assertEqual(self.product1.value_svl, -0.01)
         self.assertEqual(self.product1.quantity_svl, 0)
 
     def test_return_delivery_2(self):
@@ -755,6 +751,182 @@ class TestStockValuationAVCO(TestStockValuationCommon):
         cross_move.picked = True
         picking._action_done()
         self.assertEqual(self.env['stock.valuation.layer'].search([('stock_move_id', '=', cross_move.id)]).value, 100)
+
+    def test_consume_mixed_uom_categories(self):
+        """Consuming SVLs from products with different UoM categories must not
+        raise a singleton error on uom.category."""
+        uom_kg = self.env.ref('uom.product_uom_kgm')
+        uom_litre = self.env.ref('uom.product_uom_litre')
+        product_kg = self.env['product.product'].create({
+            'name': 'Product KG',
+            'is_storable': True,
+            'uom_id': uom_kg.id,
+            'uom_po_id': uom_kg.id,
+            'categ_id': self.env.ref('product.product_category_all').id,
+        })
+        product_litre = self.env['product.product'].create({
+            'name': 'Product Litre',
+            'is_storable': True,
+            'uom_id': uom_litre.id,
+            'uom_po_id': uom_litre.id,
+            'categ_id': self.env.ref('product.product_category_all').id,
+        })
+
+        picking_in_kg = self.env['stock.picking'].create({
+            'picking_type_id': self.picking_type_in.id,
+            'location_id': self.supplier_location.id,
+            'location_dest_id': self.stock_location.id,
+        })
+        move_kg = self.env['stock.move'].create({
+            'name': 'in kg',
+            'product_id': product_kg.id,
+            'location_id': self.supplier_location.id,
+            'location_dest_id': self.stock_location.id,
+            'product_uom': uom_kg.id,
+            'product_uom_qty': 10,
+            'price_unit': 5,
+            'picking_type_id': self.picking_type_in.id,
+            'picking_id': picking_in_kg.id,
+        })
+        move_kg._action_confirm()
+        move_kg._action_assign()
+        move_kg.picked = True
+        move_kg._action_done()
+
+        picking_in_litre = self.env['stock.picking'].create({
+            'picking_type_id': self.picking_type_in.id,
+            'location_id': self.supplier_location.id,
+            'location_dest_id': self.stock_location.id,
+        })
+        move_litre = self.env['stock.move'].create({
+            'name': 'in litre',
+            'product_id': product_litre.id,
+            'location_id': self.supplier_location.id,
+            'location_dest_id': self.stock_location.id,
+            'product_uom': uom_litre.id,
+            'product_uom_qty': 10,
+            'price_unit': 3,
+            'picking_type_id': self.picking_type_in.id,
+            'picking_id': picking_in_litre.id,
+        })
+        move_litre._action_confirm()
+        move_litre._action_assign()
+        move_litre.picked = True
+        move_litre._action_done()
+
+        # Deliver product_kg and return part of it so that the delivery move's
+        # returned_move_ids is non-empty. This is the code flow that triggers the singleton crash.
+        picking_out = self.env['stock.picking'].create({
+            'picking_type_id': self.picking_type_out.id,
+            'location_id': self.stock_location.id,
+            'location_dest_id': self.customer_location.id,
+        })
+        out_kg = self.env['stock.move'].create({
+            'name': 'out kg',
+            'product_id': product_kg.id,
+            'location_id': self.stock_location.id,
+            'location_dest_id': self.customer_location.id,
+            'product_uom': uom_kg.id,
+            'product_uom_qty': 2,
+            'picking_type_id': self.picking_type_out.id,
+            'picking_id': picking_out.id,
+        })
+        out_kg._action_confirm()
+        out_kg._action_assign()
+        out_kg.move_line_ids.quantity = 2
+        out_kg.picked = True
+        out_kg._action_done()
+
+        return_wizard = Form(self.env['stock.return.picking'].with_context(
+            active_ids=[picking_out.id],
+            active_id=picking_out.id,
+            active_model='stock.picking',
+        )).save()
+        return_wizard.product_return_moves.quantity = 1
+        return_action = return_wizard.action_create_returns()
+        return_pick = self.env['stock.picking'].browse(return_action['res_id'])
+        return_pick.move_ids.move_line_ids.quantity = 1
+        return_pick.move_ids.picked = True
+        return_pick._action_done()
+
+        # Use the delivery SVL (which has returned_move_ids) together with the
+        # litre receipt SVL to form a mixed-UoM-category candidate set.
+        svl_out_kg = out_kg.stock_valuation_layer_ids
+        svl_in_litre = move_litre.stock_valuation_layer_ids
+        mixed_svls = svl_out_kg | svl_in_litre
+        self.assertEqual(len(mixed_svls.mapped('uom_id.category_id')), 2)
+        self.assertTrue(svl_out_kg.stock_move_id.returned_move_ids)
+
+        # Must not raise ValueError: Expected singleton: uom.category(...)
+        qty_valued, _ = mixed_svls._consume_specific_qty(0, 10)
+        self.assertGreater(qty_valued, 0)
+
+        qty_valued, _ = mixed_svls._consume_all(0, 0, 10)
+        self.assertGreater(qty_valued, 0)
+
+    def test_run_fifo_vacuum_multi_company(self):
+        """ Check that when in moves from different companies are validated together
+        and products where in negative quantity (at a different price then the one of the move),
+        the compensation layer is created by run_fifo_vacuum for both companies
+        """
+        company_A = self.env.company
+        company_B = self.env['res.company'].create({'name': 'Company B'})
+        self.product1.categ_id.property_cost_method = 'average'
+        self.product1.with_company(company_B).product_tmpl_id.categ_id.property_cost_method = 'average'
+        warehouse_A = self.env['stock.warehouse'].search([('company_id', '=', company_A.id)], limit=1)
+        warehouse_B = self.env['stock.warehouse'].search([('company_id', '=', company_B.id)], limit=1)
+        self.product1.standard_price = 10
+        self.product1.with_company(company_B).standard_price = 10
+
+        # Deliver 1 unit without stock in each company: negative layer valued at 10
+        self._make_out_move(self.product1, 1, force_assign=True)
+        out_move_compB = self.env['stock.move'].with_company(company_B).create({
+            'name': 'out 1 comp B',
+            'product_id': self.product1.id,
+            'location_id': warehouse_B.lot_stock_id.id,
+            'location_dest_id':  self.customer_location.id,
+            'product_uom': self.uom_unit.id,
+            'product_uom_qty': 1.0,
+            'picking_type_id': warehouse_B.out_type_id.id,
+            'move_line_ids': [Command.create({
+                'product_id': self.product1.id,
+                'product_uom_id': self.uom_unit.id,
+                'quantity': 1.0,
+                'location_id': warehouse_B.lot_stock_id.id,
+                'location_dest_id':  self.customer_location.id,
+            })],
+        })
+        out_move_compB._action_confirm()
+        out_move_compB.picked = True
+        out_move_compB._action_done()
+
+        # Receive 2 units @ 30 in both companies at once
+        in_moves = self.env['stock.move'].with_context(allowed_company_ids=(company_A | company_B).ids).create([{
+            'name': 'in 20 units @ 20 per unit',
+            'product_id': self.product1.id,
+            'location_id': self.supplier_location.id,
+            'location_dest_id': warehouse.lot_stock_id.id,
+            'product_uom': self.uom_unit.id,
+            'product_uom_qty': 2,
+            'price_unit': 30,
+            'picking_type_id': warehouse.in_type_id.id,
+            'company_id': warehouse.company_id.id,
+        } for warehouse in warehouse_A | warehouse_B])
+        in_moves._action_confirm()
+        in_moves._action_assign()
+        in_moves.picked = True
+        in_moves._action_done()
+
+        # Each company gets a compensation layer of -20 so that the product is valued at 30
+        for company in company_A | company_B:
+            product = self.product1.with_company(company)
+            layers = self.env['stock.valuation.layer'].search([('product_id', '=', product.id), ('company_id', '=', company.id)], order='id')
+            self.assertRecordValues(layers, [
+                {'quantity': -1, 'value': -10, 'remaining_qty': 0},
+                {'quantity': 2, 'value': 60, 'remaining_qty': 1},
+                {'quantity': 0, 'value': -20, 'remaining_qty': 0},
+            ])
+            self.assertEqual(product.standard_price, 30)
 
 
 class TestStockValuationFIFO(TestStockValuationCommon):
@@ -989,21 +1161,47 @@ class TestStockValuationChangeCostMethod(TestStockValuationCommon):
     def test_standard_to_fifo_2(self):
         """ We want the same result as `test_standard_to_fifo_1` but by changing the category of
         `self.product1` to another one, not changing the current one.
+        We also check that the adjustment layers are generated in all companies.
         """
+        c1 = self.env.company
+        c2 = self.env['res.company'].create({'name': 'Test Company'})
         self.product1.product_tmpl_id.categ_id.property_cost_method = 'standard'
         self.product1.product_tmpl_id.categ_id.property_valuation = 'manual_periodic'
+        self.product1.product_tmpl_id.with_company(c2).categ_id.property_cost_method = 'standard'
+        self.product1.product_tmpl_id.with_company(c2).categ_id.property_valuation = 'manual_periodic'
         self.product1.product_tmpl_id.standard_price = 10
+        self.product1.product_tmpl_id.with_company(c2).standard_price = 12
 
         move1 = self._make_in_move(self.product1, 10)
         move2 = self._make_in_move(self.product1, 10)
         move3 = self._make_out_move(self.product1, 1)
+        c2_warehouse = self.env['stock.warehouse'].search([('company_id', '=', c2.id)], limit=1)
+        self.env = self.env(context=dict(self.env.context, allowed_company_ids=c2.ids))
+        self._make_in_move(self.product1, 5, loc_dest=c2_warehouse.lot_stock_id, pick_type=c2_warehouse.in_type_id)
+        self.env = self.env(context=dict(self.env.context, allowed_company_ids=c1.ids))
 
         cat2 = self.env['product.category'].create({'name': 'fifo'})
         cat2.property_cost_method = 'fifo'
+        cat2.with_company(c2).property_cost_method = 'fifo'
+        old_svls = self.env['stock.valuation.layer'].search([])
         self.product1.product_tmpl_id.categ_id = cat2
-        self.assertEqual(self.product1.value_svl, 190)
-        self.assertEqual(self.product1.quantity_svl, 19)
-        self.assertEqual(len(self.product1.stock_valuation_layer_ids), 5)
+        new_svls = self.env['stock.valuation.layer'].search([]) - old_svls
+
+        # 5 layers for company 1 (3 move + 2 new adjustement layer) 3 layers for company 2 (1 move + 2 new adjustment layers)
+        self.assertEqual(len(self.product1.stock_valuation_layer_ids), 8)
+
+        self.assertEqual(self.product1.with_company(c1).value_svl, 190)
+        self.assertEqual(self.product1.with_company(c1).quantity_svl, 19)
+        self.assertRecordValues(new_svls.filtered(lambda svl: svl.company_id == c1).sorted('id'), [
+            {'quantity': -19, 'value': -190},
+            {'quantity': 19, 'value': 190},
+        ])
+        self.assertEqual(self.product1.with_company(c2).value_svl, 60)
+        self.assertEqual(self.product1.with_company(c2).quantity_svl, 5)
+        self.assertRecordValues(new_svls.filtered(lambda svl: svl.company_id == c2).sorted('id'), [
+            {'quantity': -5, 'value': -60},
+            {'quantity': 5, 'value': 60},
+        ])
 
     def test_avco_to_fifo(self):
         """ The accounting impact of this cost method change is neutral.
@@ -1031,7 +1229,7 @@ class TestStockValuationChangeCostMethod(TestStockValuationCommon):
         move3 = self._make_out_move(self.product1, 1)
 
         self.product1.product_tmpl_id.categ_id.property_cost_method = 'standard'
-        self.assertEqual(self.product1.value_svl, 289.94)
+        self.assertEqual(self.product1.value_svl, 290)
         self.assertEqual(self.product1.quantity_svl, 19)
 
     def test_fifo_to_avco(self):
@@ -1046,7 +1244,7 @@ class TestStockValuationChangeCostMethod(TestStockValuationCommon):
         move3 = self._make_out_move(self.product1, 1)
 
         self.product1.product_tmpl_id.categ_id.property_cost_method = 'average'
-        self.assertEqual(self.product1.value_svl, 289.94)
+        self.assertEqual(self.product1.value_svl, 290)
         self.assertEqual(self.product1.quantity_svl, 19)
 
     def test_avco_to_standard(self):

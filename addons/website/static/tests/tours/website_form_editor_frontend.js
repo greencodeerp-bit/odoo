@@ -27,7 +27,7 @@ registry.category("web_tour.tours").add("website_form_editor_tour_submit", {
                 ":has(.s_website_form_field:has(label:contains('State')):has(select[name='State'][required]:has(option[value='Canada'])))" +
                 ":has(.s_website_form_field:has(label:contains('Invoice Scan')))" +
                 ":has(.s_website_form_field:has(input[name='email_to'][value='test@test.test']))" +
-                ":has(.s_website_form_field:has(input[name='website_form_signature']))",
+                ":has(input[name='website_form_signature'])",
     },
     {
         content:  "Try to send the form with some required fields not filled in",
@@ -239,6 +239,54 @@ registry.category("web_tour.tours").add('website_form_contactus_submit', {
     },
     {
         content: 'Check form is submitted without errors',
+        trigger: '#wrap:has(h1:contains("Thank You!"))',
+    },
+]});
+registry.category("web_tour.tours").add("website_form_phone_geoip_prefix", {
+    url: "/contactus",
+    steps: () => [
+    {
+        content: "The phone is prefilled with the visitor's country code",
+        trigger: "input[name=phone]:value(+32)",
+    },
+    {
+        trigger: "input[name=name]",
+        run: "edit John Doe",
+    },
+    {
+        trigger: "input[name=email_from]",
+        run: "edit john@doe.example.com",
+    },
+    {
+        trigger: "input[name=subject]",
+        run: "edit Test",
+    },
+    {
+        trigger: "textarea[name=description]",
+        run: "edit Test",
+    },
+    {
+        trigger: ".s_website_form_send",
+        run: "click",
+    },
+    {
+        content: "The required phone holding only the country code is invalid",
+        trigger: "input[name=phone].is-invalid",
+        run() {
+            // Make it optional: it is now left out of the sent data, but not
+            // a filled phone with the same name
+            this.anchor.required = false;
+            const filledPhoneEl = this.anchor.cloneNode();
+            filledPhoneEl.value = "0470123456";
+            this.anchor.after(filledPhoneEl);
+        },
+    },
+    {
+        trigger: ".s_website_form_send",
+        run: "click",
+        expectUnloadPage: true,
+    },
+    {
         trigger: '#wrap:has(h1:contains("Thank You!"))',
     },
 ]});

@@ -2,6 +2,7 @@
 
 import { on } from "@odoo/hoot-dom";
 import { MockEventTarget } from "../hoot_utils";
+import { ensureTest } from "../main_runner";
 
 //-----------------------------------------------------------------------------
 // Global
@@ -30,6 +31,8 @@ function forceInstantScroll(args) {
 
 const animationChangeBus = new MockEventTarget();
 const animationChangeCleanups = [];
+/** @type {Set<Animation>} */
+const runningAnimations = new Set();
 
 let allowAnimations = true;
 let allowTransitions = false;
@@ -83,6 +86,18 @@ export function cleanupAnimations() {
     allowAnimations = true;
     allowTransitions = false;
 
+    // Running animations retain their target, and everything it references, until
+    // they end (in real time)
+    for (const animation of runningAnimations) {
+        try {
+            animation.finish();
+        } catch {
+            // Infinite animations cannot be finished
+            animation.cancel();
+        }
+    }
+    runningAnimations.clear();
+
     while (animationChangeCleanups.length) {
         animationChangeCleanups.pop()();
     }
@@ -95,6 +110,7 @@ export function cleanupAnimations() {
  * @param {boolean} [enable=false]
  */
 export function disableAnimations(enable = false) {
+    ensureTest("disableAnimations");
     allowAnimations = enable;
 }
 
@@ -105,6 +121,7 @@ export function disableAnimations(enable = false) {
  * @param {boolean} [enable=true]
  */
 export function enableTransitions(enable = true) {
+    ensureTest("enableTransitions");
     allowTransitions = enable;
     animationChangeBus.dispatchEvent(new CustomEvent("toggle-transitions"));
 }
@@ -112,7 +129,9 @@ export function enableTransitions(enable = true) {
 /** @type {Element["animate"]} */
 export function mockedAnimate(...args) {
     if (allowAnimations) {
-        return animate.call(this, ...args);
+        const animation = animate.call(this, ...args);
+        runningAnimations.add(animation);
+        return animation;
     }
 
     // Apply style properties immediatly

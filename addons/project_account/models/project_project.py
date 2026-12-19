@@ -24,7 +24,7 @@ class Project(models.Model):
         return [
             ('move_type', 'in', ['in_invoice', 'in_refund']),
             ('parent_state', 'in', ['draft', 'posted']),
-            ('price_subtotal', '>', 0),
+            ('price_subtotal', '!=', 0),
             ('id', 'not in', purchase_order_line_invoice_line_ids),
         ]
 
@@ -110,6 +110,7 @@ class Project(models.Model):
 
         if section_name == 'other_purchase_costs':
             action = self.env["ir.actions.actions"]._for_xml_id("account.action_move_in_invoice_type")
+            action.pop('id', None)
             action['domain'] = domain or []
             if res_id:
                 action['views'] = [(False, 'form')]

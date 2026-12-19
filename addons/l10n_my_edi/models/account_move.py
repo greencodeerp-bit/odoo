@@ -143,8 +143,6 @@ Customs form No. 1, 9, etc for Vendor Bills""",
 
     def button_request_cancel(self):
         # EXTENDS 'account'
-        super().button_request_cancel()
-
         if self._need_cancel_request() and self.l10n_my_edi_state in ['valid', 'rejected']:
             self._l10n_my_edi_check_can_update_status()
 
@@ -677,6 +675,11 @@ Customs form No. 1, 9, etc for Vendor Bills""",
             'submission_too_large': _('The submission is too large, try to send fewer invoices at once.'),
             'action_forbidden': _('Permission to do this action has not been granted. Please ensure that Odoo has sufficient permissions on the MyInvois platform.'),
         }
+
+        if error['reference'] == 'document_too_large':
+            # Data contains the size of the document and the maximum size accepted by MyInvois, in KB.
+            return _('This invoice is too large to be sent to MyInvois (%(size)s KB, the maximum is %(max_size)s KB). Please reduce its number of lines.',
+                     size=error['data']['size'], max_size=error['data']['max_size'])
 
         if error.get('target'):
             # When validating a part of the invoice, they give random numerical codes with no explanation whatsoever.

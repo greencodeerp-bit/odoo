@@ -1,6 +1,6 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* spreadsheet
+# * spreadsheet
 #
 # Translators:
 # Gunther Clauwaert <gclauwae@hotmail.com>, 2024
@@ -10,20 +10,23 @@
 # Wil Odoo, 2025
 # Manon Rondou, 2025
 # Erwin van der Ploeg <erwin@odooexperts.nl>, 2025
-#
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
+# Bren Driesen <brdri@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-05 18:40+0000\n"
-"PO-Revision-Date: 2024-09-25 09:41+0000\n"
-"Last-Translator: Erwin van der Ploeg <erwin@odooexperts.nl>, 2025\n"
-"Language-Team: Dutch (https://app.transifex.com/odoo/teams/41243/nl/)\n"
+"POT-Creation-Date: 2026-10-24 17:38+0000\n"
+"PO-Revision-Date: 2026-12-18 15:34+0000\n"
+"Last-Translator: Bren Driesen <brdri@odoo.com>\n"
+"Language-Team: Dutch <https://translate.odoo.com/projects/odoo-18/"
+"spreadsheet/nl/>\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -259,37 +262,30 @@ msgstr "%s komt overeen in alle bladen"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
-"(0) Exact match. \n"
-"        (-1) Return next smaller item if no match. \n"
-"        (1) Return next greater item if no match. \n"
-"        (2) Wildcard match."
+"(0) Exact match.         (-1) Return next smaller item if no match.         "
+"(1) Return next greater item if no match.         (2) Wildcard match."
 msgstr ""
-"(0) Exacte match. \n"
-"        (-1) Retourneer volgend kleiner item indien er geen match is. \n"
-"        (1) Retourneer volgend groter item indien er geen match is. \n"
-"        (2) Wildcard match."
+"(0) Exacte overeenkomst.         (-1) Geef het volgende kleinere item als er "
+"geen overeenkomst is.         (1) Geef het volgende grotere item als er geen "
+"overeenkomst is.         (2) Overeenkomst met jokertekens."
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
-"(1) Search starting at first item. \n"
-"      (-1) Search starting at last item. \n"
-"      (2) Perform a binary search that relies on lookup_array being sorted "
-"in ascending order. If not sorted, invalid results will be returned. \n"
-"      (-2) Perform a binary search that relies on lookup_array being sorted "
-"in descending order. If not sorted, invalid results will be returned.\n"
-"      "
+"(1) Search starting at first item.       (-1) Search starting at last "
+"item.       (2) Perform a binary search that relies on lookup_array being "
+"sorted in ascending order. If not sorted, invalid results will be "
+"returned.       (-2) Perform a binary search that relies on lookup_array "
+"being sorted in descending order. If not sorted, invalid results will be "
+"returned.      "
 msgstr ""
-"(1) Zoeken vanaf het eerste item. \n"
-"      (-1) Zoeken vanaf het laatste item. \n"
-"      (2) Voer een binaire zoekopdracht uit die afhankelijk is van de "
+"(1) Zoeken vanaf het eerste item.       (-1) Zoeken vanaf het laatste "
+"item.       (2) Binaire zoekopdracht uitvoeren die afhankelijk is van de "
 "oplopende sortering van de lookup_array. Indien niet gesorteerd, worden "
-"ongeldige resultaten geretourneerd. \n"
-"      (-2) Voer een binaire zoekopdracht uit die afhankelijk is van de "
-"aflopende sortering van lookup_array. Indien niet gesorteerd, worden "
-"ongeldige resultaten geretourneerd.\n"
-"      "
+"ongeldige resultaten geretourneerd.       (-2) Voer een binaire zoekopdracht "
+"uit die afhankelijk is van de aflopende sortering van lookup_array. Indien "
+"niet gesorteerd, worden ongeldige resultaten geretourneerd.      "
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -350,6 +346,12 @@ msgstr "2 kolommen"
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "2 rows"
 msgstr "2 rijen"
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
+msgid "A"
+msgstr "A"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -610,6 +612,12 @@ msgstr "Absolute waarde"
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Absolute value of a number."
 msgstr "Absolute waarde van een getal."
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/actions/spreadsheet_download_action.js:0
+msgid "Access Error"
+msgstr "Toegangsfout"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -1058,16 +1066,6 @@ msgstr ""
 msgid "An unexpected error occurred during the image transfer"
 msgstr ""
 "Er is een onverwachte fout opgetreden tijdens de overdracht van de afbeelding"
-
-#. module: spreadsheet
-#. odoo-javascript
-#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
-msgid ""
-"An unexpected error occurred while pasting content.\n"
-"          This is probably due to a spreadsheet version mismatch."
-msgstr ""
-"Er is een onverwachte fout opgetreden tijdens het plakken van inhoud.\n"
-"          Dit komt waarschijnlijk door een versieverschil van de spreadsheet."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -1719,6 +1717,15 @@ msgstr "Kan de link niet openen omdat het gekoppelde werkblad verborgen is."
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
+msgid ""
+"Cannot perform this action on merged cells. Unmerge the cells and try again."
+msgstr ""
+"Deze actie kan niet worden uitgevoerd op samengevoegde cellen. Maak de "
+"samenvoeging ongedaan en probeer het opnieuw."
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Cannot remove duplicates for an unknown reason"
 msgstr "Kan om ontbrekende reden geen duplicaten verwijderen"
 
@@ -1761,7 +1768,7 @@ msgstr "Celwaarden"
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "Center"
-msgstr "Centreer"
+msgstr "Gecentreerd"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -1850,7 +1857,7 @@ msgstr "Wis kolommen %s - %s"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Clear formatting"
-msgstr "Wis opmaak"
+msgstr "Opmaak wissen"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -1874,7 +1881,7 @@ msgstr "Wis rijen %s - %s"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Clip"
-msgstr "Clip"
+msgstr "Afkappen"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -2031,6 +2038,12 @@ msgstr "Komma"
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Compare two numeric values, returning 1 if they're equal."
 msgstr "Vergelijk twee numerieke waarden en geef 1 terug als ze gelijk zijn."
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
+msgid "Compute from totals"
+msgstr "Berekenen uit totalen"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -2477,7 +2490,7 @@ msgstr "Donker"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Data"
-msgstr "Data"
+msgstr "Gegevens"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -2750,7 +2763,7 @@ msgstr "December"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Decrease decimal places"
-msgstr "Decimaaltekens verkleinen"
+msgstr "Aantal decimalen verkleinen"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -2775,13 +2788,13 @@ msgstr "Verwijderen"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Delete cell and shift left"
-msgstr "Verwijderen cel en naar links verplaatsen"
+msgstr "Cel verwijderen en naar links schuiven"
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Delete cell and shift up"
-msgstr "Verwijderen cel en omhoog verplaatsen"
+msgstr "Cel verwijderen en omhoog schuiven"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -2793,7 +2806,7 @@ msgstr "Cellen verwijderen"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Delete column %s"
-msgstr "Verwijder kolom %s"
+msgstr "Kolom %s verwijderen"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -2805,13 +2818,13 @@ msgstr "Kolommen verwijderen"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Delete columns %s - %s"
-msgstr "Verwijder kolommen %s - %s"
+msgstr "Kolommen %s - %s verwijderen"
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Delete row %s"
-msgstr "Verwijder rij %s"
+msgstr "Rij %s verwijderen"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -2823,14 +2836,14 @@ msgstr "Rijen verwijderen"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Delete rows %s - %s"
-msgstr "Verwijder rijen %s - %s"
+msgstr "Rijen %s - %s verwijderen"
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "Delete table"
-msgstr "Verwijder tabel"
+msgstr "Tabel verwijderen"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -2968,7 +2981,7 @@ msgstr "Weergegeven als % differentie van \"%s\""
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Displayed as % of \"%s\""
-msgstr "Weergegeven als % of \"%s\""
+msgstr "Weergegeven als % van \"%s\""
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -3160,8 +3173,6 @@ msgid "Doughnut"
 msgstr "Donut"
 
 #. module: spreadsheet
-#. odoo-javascript
-#: code:addons/spreadsheet/static/src/public_readonly_app/public_readonly.js:0
 #: model_terms:ir.ui.view,arch_db:spreadsheet.public_spreadsheet_layout
 msgid "Download"
 msgstr "Downloaden"
@@ -3426,13 +3437,13 @@ msgstr "Financieel"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Find and Replace"
-msgstr "Zoek en vervang"
+msgstr "Zoeken en vervangen"
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Find and replace"
-msgstr "Zoek en vervang"
+msgstr "Zoeken en vervangen"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -3522,13 +3533,13 @@ msgstr "Assen wisselen"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "Font Size"
-msgstr "Lettertype grootte"
+msgstr "Lettergrootte"
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Font size"
-msgstr "Lettertype grootte"
+msgstr "Lettergrootte"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -3547,13 +3558,13 @@ msgstr "Forceer"
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "Format"
-msgstr "Formatteer"
+msgstr "Opmaak"
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Format as percent"
-msgstr "Formaat als percentage"
+msgstr "Opmaken als percentage"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -3711,28 +3722,29 @@ msgstr "Functie [[FUNCTION_NAME]] heeft geen resultaat gevonden."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
-"Function [[FUNCTION_NAME]] expects criteria_range and criterion to be in "
-"pairs."
+"Function [[FUNCTION_NAME]] expects number values for %s, but got a boolean."
 msgstr ""
-"Functie [[FUNCTION_NAME]] verwacht dat criteria_bereik en criterium in paren "
-"zijn."
+"Functie [[FUNCTION_NAME]] verwacht numerieke waarden voor %s, maar kreeg een "
+"booleaanse waarde."
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
-"Function [[FUNCTION_NAME]] expects criteria_range to have the same dimension"
+"Function [[FUNCTION_NAME]] expects number values for %s, but got a string."
 msgstr ""
-"Functie [[FUNCTION_NAME]] verwacht dat criteria_bereik dezelfde dimensie "
-"heeft"
+"Functie [[FUNCTION_NAME]] verwacht numerieke waarden voor %s, maar kreeg een "
+"tekenreeks."
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
-msgid "Function [[FUNCTION_NAME]] expects number values for %s, but got a %s."
+msgid ""
+"Function [[FUNCTION_NAME]] expects number values for %s, but got an empty "
+"value."
 msgstr ""
 "Functie [[FUNCTION_NAME]] verwacht numerieke waarden voor %s, maar kreeg een "
-"%s."
+"lege waarde."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -3880,7 +3892,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "Granularity"
-msgstr "Detailniveau"
+msgstr "Granulariteit"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -3904,7 +3916,7 @@ msgstr "Rasterlijnen"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Group"
-msgstr "Groep"
+msgstr "Groeperen"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -4097,13 +4109,13 @@ msgstr "ISO-weeknummer van het jaar."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Icon set"
-msgstr "Pictogrammenset"
+msgstr "Iconenset"
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "Icons"
-msgstr "Pictogrammen"
+msgstr "Iconen"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -4154,10 +4166,9 @@ msgstr "Kan in de evaluatie van [[FUNCTION_NAME]] '%s' niet vinden in '%s'."
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
 "In [[FUNCTION_NAME]], the number of columns of the first matrix (%s) must be "
-"equal to the \n"
-"        number of rows of the second matrix (%s)."
+"equal to the         number of rows of the second matrix (%s)."
 msgstr ""
-"In [[FUNCTION_NAME]], het aantal kolommen van de eerste matrix (%s) moet "
+"In [[FUNCTION_NAME]] moet het aantal kolommen van de eerste matrix (%s) "
 "gelijk zijn aan het \n"
 "        aantal rijen van de tweede matrix (%s)."
 
@@ -4171,7 +4182,7 @@ msgstr "Incompatibele maateenheden ('%s' vs '%s')"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Increase decimal places"
-msgstr "Decimaaltekens vergroten"
+msgstr "Aantal decimalen vergroten"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -5267,13 +5278,13 @@ msgstr "Meer waarden om toe te voegen door middel van een scheidingsteken."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Move left"
-msgstr "Ga naar links"
+msgstr "Naar links verplaatsen"
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Move right"
-msgstr "Ga naar rechts"
+msgstr "Naar rechts verplaatsen"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -5328,6 +5339,12 @@ msgstr "Nieuw draaitabel"
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Next coupon date after the settlement date."
 msgstr "Volgende datum kortingsbon na de datum van afrekening."
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/hooks.js:0
+msgid "No"
+msgstr "Nee"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -5446,7 +5463,7 @@ msgstr "N-de kleinste element in een gegevensset."
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "Number"
-msgstr "Nummer"
+msgstr "Getal"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -5624,7 +5641,7 @@ msgstr "Overloop"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "Paint Format"
-msgstr "Verf-indeling"
+msgstr "Opmaak kopiëren"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -5654,7 +5671,7 @@ msgstr "Alleen formaat plakken"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Paste special"
-msgstr "Plakken speciaal"
+msgstr "Speciaal plakken"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -5755,7 +5772,7 @@ msgstr ""
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "Plain text"
-msgstr "Gewone tekst"
+msgstr "Platte tekst"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -5991,13 +6008,13 @@ msgstr "Rangschikken van klein naar groot"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Re-insert dynamic pivot"
-msgstr "Dynamisch draaitabel opnieuw invoegen "
+msgstr "Dynamisch draaitabel opnieuw invoegen"
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Re-insert static pivot"
-msgstr "Statische draaitabel opnieuw invoegen "
+msgstr "Statische draaitabel opnieuw invoegen"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6190,7 +6207,7 @@ msgstr ""
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Returns a grid of random numbers between 0 inclusive and 1 exclusive."
 msgstr ""
-"Geeft als resultaat een rooster van willekeurige getallen tussen 0 inclusief "
+"Geeft als resultaat een raster van willekeurige getallen tussen 0 inclusief "
 "en 1 exclusief."
 
 #. module: spreadsheet
@@ -6324,7 +6341,7 @@ msgstr "Geeft als resultaat de waarde afhankelijk van logische expressie."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "Reverse icons"
-msgstr "Pictogrammen omkeren"
+msgstr "Iconen omkeren"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6757,7 +6774,7 @@ msgstr "Aflopend sorteren (Z ⟶ A)"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Sort range"
-msgstr "Sorteerbereik"
+msgstr "Bereik sorteren"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -7863,7 +7880,8 @@ msgstr "De disconto (%s) moet strikt positief zijn."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "The discount rate of the bill at time of purchase."
-msgstr "Disconte van de factuur bij aankoop."
+msgstr ""
+"Het kortingspercentage van de leveranciersfactuur op het moment van aankoop."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -8053,6 +8071,8 @@ msgid ""
 "The first and second arguments of [[FUNCTION_NAME]] must be non-empty "
 "matrices."
 msgstr ""
+"Het eerste en tweede argument van [[FUNCTION_NAME]] moeten niet-lege "
+"matrices zijn."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -8356,7 +8376,7 @@ msgstr "De future_value (%s) moet strikt positief zijn."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "The header row of a table can't be moved."
-msgstr ""
+msgstr "De koprij van een tabel kan niet worden verplaatst."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -8629,7 +8649,7 @@ msgstr "Het maxpunt moet een getal zijn"
 
 #. module: spreadsheet
 #. odoo-javascript
-#: code:addons/spreadsheet/static/src/chart/odoo_menu/figure_component.js:0
+#: code:addons/spreadsheet/static/src/helpers/helpers.js:0
 msgid ""
 "The menu linked to this chart doesn't have an corresponding action. Please "
 "link the chart to another menu."
@@ -10861,17 +10881,17 @@ msgstr "Deze bewerking is niet toegestaan bij meerdere selecties."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
-"This operation is not possible due to a merge. Please remove the merges "
-"first than try again."
+"This operation would cause tables to overlap. Move or remove the conflicting "
+"table and try again."
 msgstr ""
-"Deze bewerking is niet mogelijk vanwege een samenvoeging. Verwijder eerst de "
-"samenvoegingen en probeer het dan opnieuw."
+"Deze bewerking zorgt ervoor dat tabellen elkaar overlappen. Verplaats of "
+"verwijder de conflicterende tabel en probeer het opnieuw."
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "This pivot has no cell missing on this sheet"
-msgstr "Deze draaitabel bevat geen ontbrekende cellen op dit blad."
+msgstr "Deze draaitabel bevat geen ontbrekende cellen op dit blad"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -11204,12 +11224,8 @@ msgstr "Waardewijziging van sleutelwaarde"
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
-msgid ""
-"Value for parameter %d is missing, while the function [[FUNCTION_NAME]] "
-"expect a number or a range."
-msgstr ""
-"Waarde voor parameter %d ontbreekt, terwijl de functie [[FUNCTION_NAME]] een "
-"getal of bereik verwacht."
+msgid "Value for parameter %s is missing in [[FUNCTION_NAME]]."
+msgstr "De waarde voor de parameter %s ontbreekt in [[FUNCTION_NAME]]."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -11423,7 +11439,7 @@ msgstr "Verticaal opzoeken."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "View"
-msgstr "Bekijk"
+msgstr "Weergave"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -11575,14 +11591,14 @@ msgstr ""
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
 "Whether or not to remove empty text messages from the split results. The "
-"default behavior is to treat \n"
-"        consecutive delimiters as one (if TRUE). If FALSE, empty cells "
-"values are added between consecutive delimiters."
+"default behavior is to treat         consecutive delimiters as one (if "
+"TRUE). If FALSE, empty cells values are added between consecutive delimiters."
 msgstr ""
 "Of lege berichten wel of niet uit de splitsingsresultaten moeten worden "
 "verwijderd. Het standaardgedrag is om \n"
-"        opeenvolgende scheidingstekens als één (indien TRUE). Indien FALSE, "
-"worden lege celwaarden toegevoegd tussen opeenvolgende scheidingstekens."
+"        opeenvolgende scheidingstekens als één te behandelen (indien TRUE). "
+"Indien FALSE, worden lege celwaarden toegevoegd tussen opeenvolgende "
+"scheidingstekens."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -11598,12 +11614,10 @@ msgstr ""
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
 "Whether the array should be scanned by column. True scans the array by "
-"column and false (default) \n"
-"      scans the array by row."
+"column and false (default)       scans the array by row."
 msgstr ""
-"Of de matrix per kolom moet worden gescand. Waar scant de matrix per kolom "
-"en onwaar (standaard)\n"
-"scant de matrix per rij."
+"Of de matrix per kolom moet worden gescand. 'Waar' scant de matrix per kolom "
+"en onwaar (standaard) scant de matrix per rij."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -11691,7 +11705,7 @@ msgstr "Tekstterugloop"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Wrapping"
-msgstr "Overlopen"
+msgstr "Terugloop"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -11768,6 +11782,12 @@ msgstr "Jaar tot nu toe"
 
 #. module: spreadsheet
 #. odoo-javascript
+#: code:addons/spreadsheet/static/src/hooks.js:0
+msgid "Yes"
+msgstr "Ja"
+
+#. module: spreadsheet
+#. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "You can't merge cells inside of an existing filter."
 msgstr "Je kunt geen cellen samenvoegen binnen een bestaand filter."
@@ -11777,6 +11797,25 @@ msgstr "Je kunt geen cellen samenvoegen binnen een bestaand filter."
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "You cannot create overlapping tables."
 msgstr "Je kunt geen overlappende tabellen maken."
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
+msgid ""
+"You copied content from a different version of the application. Only text "
+"content will be pasted."
+msgstr ""
+"Je hebt inhoud gekopieerd uit een andere versie van de applicatie. Alleen "
+"tekstinhoud wordt geplakt."
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/actions/spreadsheet_download_action.js:0
+msgid ""
+"You don't have the rights to export data. Please contact an Administrator."
+msgstr ""
+"Je hebt geen rechten om gegevens te exporteren. Neem contact op met een "
+"beheerder."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -11810,6 +11849,8 @@ msgid ""
 "[[FUNCTION_NAME]] expects the provided values of %(argName)s to be a non-"
 "empty matrix."
 msgstr ""
+"[[FUNCTION_NAME]] verwacht dat de opgegeven waarden van %(argName)s een niet-"
+"lege matrix zijn."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -12054,6 +12095,12 @@ msgstr "morgen"
 
 #. module: spreadsheet
 #. odoo-javascript
+#: code:addons/spreadsheet/static/src/public_readonly_app/public_readonly.xml:0
+msgid "x"
+msgstr "x"
+
+#. module: spreadsheet
+#. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "yesterday"
 msgstr "gisteren"
@@ -12063,6 +12110,110 @@ msgstr "gisteren"
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "zero"
 msgstr "geen"
+
+#~ msgid ""
+#~ "This operation is not possible due to a merge. Please remove the merges "
+#~ "first than try again."
+#~ msgstr ""
+#~ "Deze bewerking is niet mogelijk vanwege een samenvoeging. Verwijder eerst "
+#~ "de samenvoegingen en probeer het dan opnieuw."
+
+#~ msgid ""
+#~ "(0) Exact match. \n"
+#~ "        (-1) Return next smaller item if no match. \n"
+#~ "        (1) Return next greater item if no match. \n"
+#~ "        (2) Wildcard match."
+#~ msgstr ""
+#~ "(0) Exacte match. \n"
+#~ "        (-1) Retourneer volgend kleiner item indien er geen match is. \n"
+#~ "        (1) Retourneer volgend groter item indien er geen match is. \n"
+#~ "        (2) Wildcard match."
+
+#~ msgid ""
+#~ "(1) Search starting at first item. \n"
+#~ "      (-1) Search starting at last item. \n"
+#~ "      (2) Perform a binary search that relies on lookup_array being "
+#~ "sorted in ascending order. If not sorted, invalid results will be "
+#~ "returned. \n"
+#~ "      (-2) Perform a binary search that relies on lookup_array being "
+#~ "sorted in descending order. If not sorted, invalid results will be "
+#~ "returned.\n"
+#~ "      "
+#~ msgstr ""
+#~ "(1) Zoeken vanaf het eerste item. \n"
+#~ "      (-1) Zoeken vanaf het laatste item. \n"
+#~ "      (2) Voer een binaire zoekopdracht uit die afhankelijk is van de "
+#~ "oplopende sortering van de lookup_array. Indien niet gesorteerd, worden "
+#~ "ongeldige resultaten geretourneerd. \n"
+#~ "      (-2) Voer een binaire zoekopdracht uit die afhankelijk is van de "
+#~ "aflopende sortering van lookup_array. Indien niet gesorteerd, worden "
+#~ "ongeldige resultaten geretourneerd.\n"
+#~ "      "
+
+#~ msgid ""
+#~ "An unexpected error occurred while pasting content.\n"
+#~ "          This is probably due to a spreadsheet version mismatch."
+#~ msgstr ""
+#~ "Er is een onverwachte fout opgetreden tijdens het plakken van inhoud.\n"
+#~ "          Dit komt waarschijnlijk door een versieverschil van de "
+#~ "spreadsheet."
+
+#~ msgid ""
+#~ "Function [[FUNCTION_NAME]] expects criteria_range and criterion to be in "
+#~ "pairs."
+#~ msgstr ""
+#~ "Functie [[FUNCTION_NAME]] verwacht dat criteria_bereik en criterium in "
+#~ "paren zijn."
+
+#~ msgid ""
+#~ "Function [[FUNCTION_NAME]] expects criteria_range to have the same "
+#~ "dimension"
+#~ msgstr ""
+#~ "Functie [[FUNCTION_NAME]] verwacht dat criteria_bereik dezelfde dimensie "
+#~ "heeft"
+
+#~ msgid ""
+#~ "In [[FUNCTION_NAME]], the number of columns of the first matrix (%s) must "
+#~ "be equal to the \n"
+#~ "        number of rows of the second matrix (%s)."
+#~ msgstr ""
+#~ "In [[FUNCTION_NAME]], het aantal kolommen van de eerste matrix (%s) moet "
+#~ "gelijk zijn aan het \n"
+#~ "        aantal rijen van de tweede matrix (%s)."
+
+#~ msgid ""
+#~ "Whether or not to remove empty text messages from the split results. The "
+#~ "default behavior is to treat \n"
+#~ "        consecutive delimiters as one (if TRUE). If FALSE, empty cells "
+#~ "values are added between consecutive delimiters."
+#~ msgstr ""
+#~ "Of lege berichten wel of niet uit de splitsingsresultaten moeten worden "
+#~ "verwijderd. Het standaardgedrag is om \n"
+#~ "        opeenvolgende scheidingstekens als één (indien TRUE). Indien "
+#~ "FALSE, worden lege celwaarden toegevoegd tussen opeenvolgende "
+#~ "scheidingstekens."
+
+#~ msgid ""
+#~ "Whether the array should be scanned by column. True scans the array by "
+#~ "column and false (default) \n"
+#~ "      scans the array by row."
+#~ msgstr ""
+#~ "Of de matrix per kolom moet worden gescand. Waar scant de matrix per "
+#~ "kolom en onwaar (standaard)\n"
+#~ "scant de matrix per rij."
+
+#~ msgid ""
+#~ "Function [[FUNCTION_NAME]] expects number values for %s, but got a %s."
+#~ msgstr ""
+#~ "Functie [[FUNCTION_NAME]] verwacht numerieke waarden voor %s, maar kreeg "
+#~ "een %s."
+
+#~ msgid ""
+#~ "Value for parameter %d is missing, while the function [[FUNCTION_NAME]] "
+#~ "expect a number or a range."
+#~ msgstr ""
+#~ "Waarde voor parameter %d ontbreekt, terwijl de functie [[FUNCTION_NAME]] "
+#~ "een getal of bereik verwacht."
 
 #~ msgid "Cannot multiply matrices : incompatible matrices size."
 #~ msgstr ""

@@ -186,7 +186,7 @@ export class TicketScreen extends Component {
             .map((line) => this.getToRefundDetail(line));
         for (const toRefundDetail of toRefundDetails) {
             // When already linked to an order, do not modify the to refund quantity.
-            if (toRefundDetail.destionation_order_id) {
+            if (toRefundDetail.destination_order_uuid) {
                 return this.numberBuffer.reset();
             }
 
@@ -397,7 +397,7 @@ export class TicketScreen extends Component {
         return order.get_cardholder_name();
     }
     getCashier(order) {
-        return order.employee_id ? order.employee_id.name : "";
+        return order.getCashierName() || "";
     }
     getStatus(order) {
         if (
@@ -576,7 +576,7 @@ export class TicketScreen extends Component {
                 !this.pos.isProductQtyZero(refund.qty) &&
                 refund.line.order_id.uuid === order.uuid &&
                 (partner ? refund.line.order_id.partner_id?.id === partner.id : true) &&
-                !refund.destination_order_id
+                !refund.destination_order
         );
     }
 
@@ -735,7 +735,13 @@ export class TicketScreen extends Component {
             .map((info) => info[0]);
 
         if (idsNotInCacheOrOutdated.length > 0) {
-            await this.pos.data.read("pos.order", Array.from(new Set(idsNotInCacheOrOutdated)));
+            const records = await this.pos.data.callRelated(
+                "pos.order",
+                "get_ticket_screen_order_data",
+                [Array.from(new Set(idsNotInCacheOrOutdated))]
+            );
+            // Reloaded variants come back with available_in_pos = true.
+            await this.pos.processProductAttributesByProducts(records["product.product"]);
         }
     }
 }

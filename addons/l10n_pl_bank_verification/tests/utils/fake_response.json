@@ -1,0 +1,78 @@
+{
+  "0000000000:61109010140000071219812870": {
+    "description": "Single Nip -> Invalid",
+    "status_code": 200,
+    "content": {
+      "vat": "0000000000",
+      "bank_account": "61109010140000071219812870",
+      "hash": false
+    }
+  },
+  "1111111111:61109010140000071219812874": {
+    "description": "Single Nip -> Correct",
+    "status_code": 200,
+    "content": {
+      "vat": "1111111111",
+      "bank_account": "61109010140000071219812874",
+      "hash": "AZERTYUIOP-01"
+    }
+  },
+  "2222222222:61109010140000071219812875": {
+    "description": "Single Nip -> Correct",
+    "status_code": 200,
+    "content": {
+      "vat": "2222222222",
+      "bank_account": "61109010140000071219812875",
+      "hash": "AZERTYUIOP-02"
+    }
+  },
+  "1111111111:61109010140000071219812999": {
+    "description": "Single Nip -> Incorrect",
+    "status_code": 200,
+    "content": {
+      "vat": "1111111111",
+      "bank_account": "61109010140000071219812999",
+      "hash": false
+    }
+  },
+  "0000000000:61109010140000071219812874": {
+    "description": "Single Nip -> Invalid",
+    "status_code": 200,
+    "content": {
+      "vat": "0000000000",
+      "bank_account": "61109010140000071219812874",
+      "hash": "",
+      "status": false
+    }
+  },
+  "1111111111:61109010140000071219812000": {
+    "description": "Single Nip -> Invalid",
+    "status_code": 200,
+    "content": {
+      "vat": "1111111111",
+      "bank_account": "61109010140000071219812000",
+      "hash": false
+    }
+  },
+  "4444444444:61109010140000071219812879": {
+    "description": "Single Nip -> error bad_arg",
+    "status_code": 400,
+    "content": {
+      "code": "bad_arg",
+      "message": "Any error message"
+    }
+  },
+  "4444444444:61109010140000071219812899": {
+    "description": "Single Nip -> error try_again",
+    "status_code": 400,
+    "content": {
+      "code": "try_again",
+      "message": "Any error message"
+    }
+  },
+  "4444444444:99109010140000071219812879": {
+    "description": "Single Nip -> Server error",
+    "status_code": 500,
+    "content": "<div>Any error message</div>"
+  }
+}

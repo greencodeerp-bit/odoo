@@ -29,7 +29,7 @@
                                 <div class="content-group">
                                     <div class="mt16">
                                         <div>
-                                            <label for="chart_template" string="Package" class="col-2 o_light_label"/>
+                                            <label for="chart_template" string="Package" class="o_light_label pe-2"/>
                                             <field name="chart_template" readonly="has_accounting_entries" required="chart_template"/>
                                         </div>
                                         <div class="mt16">
@@ -56,7 +56,7 @@
                                     <div class="row">
                                         <div class="col-lg-3">
                                             <label string="Prices" for="account_price_include" class="o_light_label"/>
-                                            <div class="fa fa-question-circle" title="This setting cannot be changed after an invoice is created."/>
+                                            <div class="fa fa-question-circle" title="This setting locks once a journal entry is created."/>
                                         </div>
                                         <field name="account_price_include" readonly="has_accounting_entries"/>
                                     </div>

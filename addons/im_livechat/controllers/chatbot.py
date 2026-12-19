@@ -2,6 +2,7 @@
 
 from odoo import http
 from odoo.http import request
+from odoo.addons.im_livechat.tools.misc import get_own_livechat_channel_domain
 from odoo.addons.mail.models.discuss.mail_guest import add_guest_to_context
 from odoo.addons.mail.tools.discuss import Store
 
@@ -10,7 +11,8 @@ class LivechatChatbotScriptController(http.Controller):
     @http.route("/chatbot/restart", type="json", auth="public")
     @add_guest_to_context
     def chatbot_restart(self, channel_id, chatbot_script_id):
-        discuss_channel = request.env["discuss.channel"].search([("id", "=", channel_id)])
+        domain = get_own_livechat_channel_domain(channel_id)
+        discuss_channel = request.env["discuss.channel"].search(domain)
         chatbot = request.env['chatbot.script'].browse(chatbot_script_id)
         if not discuss_channel or not chatbot.exists():
             return None
@@ -21,7 +23,8 @@ class LivechatChatbotScriptController(http.Controller):
     @http.route("/chatbot/answer/save", type="json", auth="public")
     @add_guest_to_context
     def chatbot_save_answer(self, channel_id, message_id, selected_answer_id):
-        discuss_channel = request.env["discuss.channel"].search([("id", "=", channel_id)])
+        domain = get_own_livechat_channel_domain(channel_id)
+        discuss_channel = request.env["discuss.channel"].search(domain)
         chatbot_message = request.env['chatbot.message'].sudo().search([
             ('mail_message_id', '=', message_id),
             ('discuss_channel_id', '=', discuss_channel.id),
@@ -38,7 +41,8 @@ class LivechatChatbotScriptController(http.Controller):
     @add_guest_to_context
     def chatbot_trigger_step(self, channel_id, chatbot_script_id=None):
         chatbot_language = self._get_chatbot_language()
-        discuss_channel = request.env["discuss.channel"].with_context(lang=chatbot_language).search([("id", "=", channel_id)])
+        domain = get_own_livechat_channel_domain(channel_id)
+        discuss_channel = request.env["discuss.channel"].with_context(lang=chatbot_language).search(domain)
         if not discuss_channel:
             return None
 
@@ -62,7 +66,23 @@ class LivechatChatbotScriptController(http.Controller):
             # sudo: visitor cannot write on channel otherwise. Just writing a
             # boolean is safe
             discuss_channel.sudo().livechat_active = False
-            return None
+            step_message = next((
+                # sudo - chatbot.message.id: visitor can access chat bot messages.
+                m.mail_message_id for m in discuss_channel.sudo().chatbot_message_ids
+                if m.script_step_id == current_step
+                and m.mail_message_id.author_id == chatbot.operator_partner_id
+            ), request.env['mail.message'])
+            store = Store(discuss_channel)
+            store.add(
+                "ChatbotStep",
+                {
+                    "id": (current_step.id, step_message.id),
+                    "scriptStep": current_step.id,
+                    "message": step_message.id,
+                    "isLast": True,
+                }
+            )
+            return store.get_result()
 
         posted_message = next_step._process_step(discuss_channel)
         store = Store(posted_message, for_current_user=True)
@@ -71,7 +91,6 @@ class LivechatChatbotScriptController(http.Controller):
             "ChatbotStep",
             {
                 "id": (next_step.id, posted_message.id),
-                "isLast": next_step._is_last_step(discuss_channel),
                 "message": Store.one(posted_message, only_id=True),
                 "operatorFound": next_step.step_type == "forward_operator"
                 and len(discuss_channel.channel_member_ids) > 2,
@@ -96,9 +115,8 @@ class LivechatChatbotScriptController(http.Controller):
     @http.route("/chatbot/step/validate_email", type="json", auth="public")
     @add_guest_to_context
     def chatbot_validate_email(self, channel_id):
-        discuss_channel = request.env["discuss.channel"].search(
-            [("id", "=", channel_id)]
-        ).with_context(lang=self._get_chatbot_language())
+        domain = get_own_livechat_channel_domain(channel_id)
+        discuss_channel = request.env["discuss.channel"].search(domain).with_context(lang=self._get_chatbot_language())
         if not discuss_channel or not discuss_channel.chatbot_current_step_id:
             return None
 

@@ -277,7 +277,7 @@ class TestEdiJson(TestEGEdiCommon):
                         'price_unit': 12.0,
                         'quantity': 1.0,
                         'product_uom_id': self.env.ref('uom.product_uom_unit').id,
-                        'discount': 10.0,
+                        'discount': 9.64953224,
                         'tax_ids': [(6, 0, self.env.ref(f'account.{self.env.company.id}_eg_standard_sale_14').ids)],
                     },
                     {
@@ -326,12 +326,12 @@ class TestEdiJson(TestEGEdiCommon):
                                 'valueDifference': 0.0,
                                 'totalTaxableFees': 0.0,
                                 'itemsDiscount': 0.0,
-                                'unitValue': {'currencySold': 'EGP', 'amountEGP': 12.0},
-                                'discount': {'rate': 10.0, 'amount': 1.2},
-                                'taxableItems': [{'taxType': 'T1', 'amount': 1.51, 'subType': 'V009', 'rate': 14.0}],
-                                'salesTotal': 12.0,
-                                'netTotal': 10.8,
-                                'total': 12.31,
+                                'unitValue': {'currencySold': 'EGP', 'amountEGP': 11.99772},
+                                'discount': {'rate': 9.64953, 'amount': 1.15772},
+                                'taxableItems': [{'taxType': 'T1', 'amount': 1.52, 'subType': 'V009', 'rate': 14.0}],
+                                'salesTotal': 11.99772,
+                                'netTotal': 10.84,
+                                'total': 12.36,
                             },
                             {
                                 'description': 'product_a',
@@ -351,11 +351,11 @@ class TestEdiJson(TestEGEdiCommon):
                                 'total': 102.55,
                             },
                         ],
-                        'taxTotals': [{'taxType': 'T1', 'amount': 14.1}],
-                        'totalDiscountAmount': 11.19556,
-                        'totalSalesAmount': 111.95556,
-                        'netAmount': 100.76,
-                        'totalAmount': 114.86,
+                        'taxTotals': [{'taxType': 'T1', 'amount': 14.11}],
+                        'totalDiscountAmount': 11.15328,
+                        'totalSalesAmount': 111.95328,
+                        'netAmount': 100.8,
+                        'totalAmount': 114.91,
                     },
                     'response': ETA_TEST_RESPONSE,
                 },
@@ -605,6 +605,12 @@ class TestEdiJson(TestEGEdiCommon):
                 currency_id=self.currency_aed_id.id,
                 partner_id=self.partner_b.id,
                 invoice_line_ids=[
+                    # Non-product lines (e.g., sections) must be removed when sending to ETA.
+                    # This also verifies that currency rates are calculated based on the first product line.
+                    {
+                        'name': 'Section line',
+                        'display_type': 'line_section',
+                    },
                     {
                         'product_id': self.product_a.id,
                         'price_unit': 120.99,
@@ -925,3 +931,33 @@ class TestEdiJson(TestEGEdiCommon):
                     'response': ETA_TEST_RESPONSE,
                 },
             )
+
+    def test_10_debit_note_document_type(self):
+        with freeze_time(self.frozen_today), patch(
+            'odoo.addons.l10n_eg_edi_eta.models.account_move.AccountMove.action_post_sign_invoices',
+            new=mocked_action_post_sign_invoices,
+        ), patch(
+            'odoo.addons.l10n_eg_edi_eta.models.account_edi_format.AccountEdiFormat._l10n_eg_edi_post_invoice_web_service',
+            new=mocked_l10n_eg_edi_post_invoice_web_service,
+        ):
+            invoice = self.create_invoice(
+                partner_id=self.partner_a.id,
+                invoice_line_ids=[
+                    {
+                        'product_id': self.product_a.id,
+                        'price_unit': 100.0,
+                        'quantity': 1.0,
+                        'product_uom_id': self.env.ref('uom.product_uom_unit').id,
+                        'tax_ids': [Command.set(self.env.ref(f'account.{self.env.company.id}_eg_standard_sale_14').ids)],
+                    },
+                ],
+            )
+            invoice.action_post()
+
+            debit_note = self._create_debit_note(invoice, post=True, reason='Price correction')
+            debit_note.action_post_sign_invoices()
+
+            generated_files = self._process_documents_web_services(debit_note, {'eg_eta'})
+            self.assertTrue(generated_files)
+            json_file = json.loads(generated_files[0])
+            self.assertEqual(json_file['request']['documentType'], 'd')

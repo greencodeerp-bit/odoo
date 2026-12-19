@@ -4,6 +4,7 @@ import hashlib
 import hmac
 import logging
 import pprint
+from collections import defaultdict
 from datetime import datetime
 
 from werkzeug.exceptions import Forbidden
@@ -15,7 +16,7 @@ from odoo.tools import file_open, mute_logger
 
 from odoo.addons.payment import utils as payment_utils
 from odoo.addons.payment_stripe import utils as stripe_utils
-from odoo.addons.payment_stripe.const import HANDLED_WEBHOOK_EVENTS
+from odoo.addons.payment_stripe.const import CURRENCY_DECIMALS, HANDLED_WEBHOOK_EVENTS
 
 _logger = logging.getLogger(__name__)
 
@@ -48,6 +49,10 @@ class StripeController(http.Controller):
                 payload={'expand[]': 'payment_method'},  # Expand all required objects.
                 method='GET',
             )
+            if tx_sudo.reference != payment_intent["description"]:
+                _logger.warning("Received payment data with incorrect reference")
+                raise Forbidden()
+
             secret_keys = tx_sudo._get_specific_secret_keys()
             logged_intent = {k: v for k, v in payment_intent.items() if k not in secret_keys}
             _logger.info("Received payment_intents response:\n%s", pprint.pformat(logged_intent))
@@ -95,7 +100,8 @@ class StripeController(http.Controller):
 
                 # Handle the notification data.
                 if event['type'].startswith('payment_intent'):  # Payment operation.
-                    if tx_sudo.tokenize:
+                    # Failed payments can come without a payment method
+                    if tx_sudo.tokenize and stripe_object['payment_method']:
                         payment_method = tx_sudo.provider_id._stripe_make_request(
                             f'payment_methods/{stripe_object["payment_method"]}', method='GET'
                         )
@@ -115,6 +121,9 @@ class StripeController(http.Controller):
                     stripe_object['payment_method'] = payment_method
                     self._include_setup_intent_in_notification_data(stripe_object, data)
                 elif event['type'] == 'charge.refunded':  # Refund operation (refund creation).
+                    if not stripe_object['captured']:  # The charge was authorized and then voided
+                        return request.make_json_response('')  # Don't process void-related events
+
                     refunds = stripe_object['refunds']['data']
 
                     # The refunds linked to this charge are paginated, fetch the remaining refunds.
@@ -184,7 +193,9 @@ class StripeController(http.Controller):
         """
         amount_to_refund = refund_object['amount']
         converted_amount = payment_utils.to_major_currency_units(
-            amount_to_refund, source_tx_sudo.currency_id
+            amount_to_refund,
+            source_tx_sudo.currency_id,
+            arbitrary_decimal_number=CURRENCY_DECIMALS.get(source_tx_sudo.currency_id.name),
         )
         return source_tx_sudo._create_child_transaction(converted_amount, is_refund=True)
 
@@ -202,14 +213,16 @@ class StripeController(http.Controller):
         webhook_secret = stripe_utils.get_webhook_secret(tx_sudo.provider_id)
         if not webhook_secret:
             _logger.warning("ignored webhook event due to undefined webhook secret")
-            return
+            raise Forbidden()
 
         notification_payload = request.httprequest.data.decode('utf-8')
-        signature_entries = request.httprequest.headers['Stripe-Signature'].split(',')
-        signature_data = {k: v for k, v in [entry.split('=') for entry in signature_entries]}
+        signature_entries = [s.split('=') for s in request.httprequest.headers['Stripe-Signature'].split(',')]
+        signature_data = defaultdict(list)
+        for entry in signature_entries:
+            signature_data[entry[0]].append(entry[1])
 
         # Retrieve the timestamp from the data
-        event_timestamp = int(signature_data.get('t', '0'))
+        event_timestamp = int(signature_data.get('t', ['0'])[0])
         if not event_timestamp:
             _logger.warning("received notification with missing timestamp")
             raise Forbidden()
@@ -220,19 +233,20 @@ class StripeController(http.Controller):
             raise Forbidden()
 
         # Retrieve the received signature from the data
-        received_signature = signature_data.get('v1')
-        if not received_signature:
+        if not signature_data.get('v1'):
             _logger.warning("received notification with missing signature")
             raise Forbidden()
+        for received_signature in signature_data.get('v1', []):
+            # Compare the received signature with the expected signature computed from the data
+            signed_payload = f'{event_timestamp}.{notification_payload}'
+            expected_signature = hmac.new(
+                webhook_secret.encode('utf-8'), signed_payload.encode('utf-8'), hashlib.sha256
+            ).hexdigest()
+            if hmac.compare_digest(received_signature, expected_signature):
+                return True
 
-        # Compare the received signature with the expected signature computed from the data
-        signed_payload = f'{event_timestamp}.{notification_payload}'
-        expected_signature = hmac.new(
-            webhook_secret.encode('utf-8'), signed_payload.encode('utf-8'), hashlib.sha256
-        ).hexdigest()
-        if not hmac.compare_digest(received_signature, expected_signature):
-            _logger.warning("received notification with invalid signature")
-            raise Forbidden()
+        _logger.warning("received notification with invalid signature")
+        raise Forbidden()
 
     @http.route(_apple_pay_domain_association_url, type='http', auth='public', csrf=False)
     def stripe_apple_pay_get_domain_association_file(self):

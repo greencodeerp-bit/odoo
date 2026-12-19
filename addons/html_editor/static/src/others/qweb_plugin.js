@@ -2,7 +2,8 @@ import { Plugin } from "@html_editor/plugin";
 import { closestElement, selectElements } from "@html_editor/utils/dom_traversal";
 import { leftPos, rightPos } from "@html_editor/utils/position";
 import { QWebPicker } from "./qweb_picker";
-import { isElement } from "@html_editor/utils/dom_info";
+import { isElement, PROTECTED_QWEB_SELECTOR } from "@html_editor/utils/dom_info";
+import { normalizeCursorPosition } from "@html_editor/utils/selection";
 
 const isUnsplittableQWebElement = (node) =>
     isElement(node) &&
@@ -18,8 +19,6 @@ const isUnsplittableQWebElement = (node) =>
             "t-out",
             "t-raw",
         ].some((attr) => node.getAttribute(attr)));
-
-const PROTECTED_QWEB_SELECTOR = "[t-esc], [t-raw], [t-out], [t-field]";
 
 export class QWebPlugin extends Plugin {
     static id = "qweb";
@@ -41,6 +40,7 @@ export class QWebPlugin extends Plugin {
         unremovable_node_predicates: (node) =>
             node.getAttribute?.("t-set") || node.getAttribute?.("t-call"),
         unsplittable_node_predicates: isUnsplittableQWebElement,
+        targeted_nodes_processors: this.expandQWebBranchGroups.bind(this),
     };
 
     setup() {
@@ -65,6 +65,35 @@ export class QWebPlugin extends Plugin {
             }
         }
         return true;
+    }
+
+    expandQWebBranchGroups(nodes) {
+        const isBranch = (node, ...attrs) =>
+            node && isElement(node) && attrs.some((attr) => node.hasAttribute(attr));
+        const result = new Set();
+        for (let node of nodes) {
+            if (!isBranch(node, "t-if", "t-elif", "t-else")) {
+                result.add(node);
+                continue;
+            }
+            // go back to the first `t-if`
+            while (
+                !node.hasAttribute("t-if") &&
+                isBranch(node.previousElementSibling, "t-if", "t-elif")
+            ) {
+                node = node.previousElementSibling;
+            }
+            // add all the related conditional nodes.
+            result.add(node);
+            while (
+                !node.hasAttribute("t-else") &&
+                isBranch(node.nextElementSibling, "t-elif", "t-else")
+            ) {
+                node = node.nextElementSibling;
+                result.add(node);
+            }
+        }
+        return [...result];
     }
 
     isValidTargetForDomListener(ev) {
@@ -156,17 +185,23 @@ export class QWebPlugin extends Plugin {
             const qwebNode =
                 selection &&
                 selection.anchorNode &&
-                closestElement(selection.anchorNode, "[t-field],[t-esc],[t-out]");
+                closestElement(selection.anchorNode, PROTECTED_QWEB_SELECTOR);
             if (qwebNode && this.editable.contains(qwebNode)) {
                 // select the whole qweb node
-                const [anchorNode, anchorOffset] = leftPos(qwebNode);
-                const [focusNode, focusOffset] = rightPos(qwebNode);
-                this.dependencies.selection.setSelection({
-                    anchorNode,
-                    anchorOffset,
-                    focusNode,
-                    focusOffset,
-                });
+                const [anchorNode, anchorOffset] = normalizeCursorPosition(
+                    ...leftPos(qwebNode),
+                    "left"
+                );
+                const [focusNode, focusOffset] = normalizeCursorPosition(...rightPos(qwebNode));
+                this.dependencies.selection.setSelection(
+                    {
+                        anchorNode,
+                        anchorOffset,
+                        focusNode,
+                        focusOffset,
+                    },
+                    { normalize: false }
+                );
             }
         }
         const targetNode = ev.target;

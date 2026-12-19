@@ -1,24 +1,41 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* iap_mail
-# 
+# * iap_mail
+#
 # Translators:
 # Wil Odoo, 2024
 # Ujjawal Pathak, 2025
-# 
+#
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-09-26 08:55+0000\n"
-"PO-Revision-Date: 2024-09-25 09:41+0000\n"
-"Last-Translator: Ujjawal Pathak, 2025\n"
-"Language-Team: Hindi (https://app.transifex.com/odoo/teams/41243/hi/)\n"
+"POT-Creation-Date: 2026-02-12 18:39+0000\n"
+"PO-Revision-Date: 2026-10-20 10:36+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"Language-Team: Hindi <https://translate.odoo.com/projects/odoo-18/iap_mail/"
+"hi/>\n"
+"Language: hi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Language: hi\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Weblate 2026.8.1\n"
+
+#. module: iap_mail
+#: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company_by_dnb
+msgid ""
+"<i class=\"fa fa-fw me-2 fa-address-card text-primary mt-1\"/>\n"
+"                    <b>Address</b>"
+msgstr ""
+
+#. module: iap_mail
+#: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company_by_dnb
+msgid ""
+"<i class=\"fa fa-fw me-2 fa-building mt-1 text-primary\"/>\n"
+"                    <b>Type</b>"
+msgstr ""
 
 #. module: iap_mail
 #: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company
@@ -26,6 +43,8 @@ msgid ""
 "<i class=\"fa fa-fw me-2 fa-building text-primary\"/>\n"
 "                    <b>Company type</b>"
 msgstr ""
+"<i class=\"fa fa-fw me-2 fa-building text-primary\"/>\n"
+"                    <b>कंपनी टाइप</b>"
 
 #. module: iap_mail
 #: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company
@@ -42,10 +61,32 @@ msgid ""
 msgstr ""
 
 #. module: iap_mail
+#: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company_by_dnb
+msgid ""
+"<i class=\"fa fa-fw me-2 fa-envelope text-primary\" style=\"margin-top: 3px;"
+"\"/>\n"
+"                    <b>Email</b>"
+msgstr ""
+
+#. module: iap_mail
 #: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company
 msgid ""
 "<i class=\"fa fa-fw me-2 fa-envelope text-primary\"/>\n"
 "                    <b>Email</b>"
+msgstr ""
+
+#. module: iap_mail
+#: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company_by_dnb
+msgid ""
+"<i class=\"fa fa-fw me-2 fa-folder mt-1 text-primary\"/>\n"
+"                    <b>Tax ID</b>"
+msgstr ""
+
+#. module: iap_mail
+#: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company_by_dnb
+msgid ""
+"<i class=\"fa fa-fw me-2 fa-globe mt-1 text-primary\"/>\n"
+"                    <b>Website</b>"
 msgstr ""
 
 #. module: iap_mail
@@ -56,6 +97,13 @@ msgid ""
 msgstr ""
 
 #. module: iap_mail
+#: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company_by_dnb
+msgid ""
+"<i class=\"fa fa-fw me-2 fa-industry text-primary\"/>\n"
+"                    <b>Industries</b>"
+msgstr ""
+
+#. module: iap_mail
 #: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company
 msgid ""
 "<i class=\"fa fa-fw me-2 fa-industry text-primary\"/>\n"
@@ -63,10 +111,24 @@ msgid ""
 msgstr ""
 
 #. module: iap_mail
+#: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company_by_dnb
+msgid ""
+"<i class=\"fa fa-fw me-2 fa-money mt-1 text-primary\"/>\n"
+"                    <b>Estimated revenue</b>"
+msgstr ""
+
+#. module: iap_mail
 #: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company
 msgid ""
 "<i class=\"fa fa-fw me-2 fa-money text-primary\"/>\n"
 "                    <b>Estimated revenue</b>"
+msgstr ""
+
+#. module: iap_mail
+#: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company_by_dnb
+msgid ""
+"<i class=\"fa fa-fw me-2 fa-phone mt-1 text-primary\"/>\n"
+"                    <b>Phone</b>"
 msgstr ""
 
 #. module: iap_mail
@@ -85,6 +147,7 @@ msgstr ""
 
 #. module: iap_mail
 #: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company
+#: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company_by_dnb
 msgid ""
 "<i class=\"fa fa-fw me-2 fa-users text-primary\"/>\n"
 "                    <b>Employees</b>"
@@ -92,6 +155,7 @@ msgstr ""
 
 #. module: iap_mail
 #: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company
+#: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company_by_dnb
 msgid "<span> per year</span>"
 msgstr ""
 
@@ -144,7 +208,7 @@ msgstr "मैसेज है"
 #. module: iap_mail
 #: model:ir.model,name:iap_mail.model_iap_account
 msgid "IAP Account"
-msgstr ""
+msgstr "IAP अकाउंट"
 
 #. module: iap_mail
 #: model:ir.model.fields,help:iap_mail.field_iap_account__message_needaction
@@ -194,7 +258,7 @@ msgstr "ऐसे मैसेज की संख्या जिनमें �
 #. module: iap_mail
 #: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company
 msgid "followers"
-msgstr ""
+msgstr "फ़ॉलोअर"
 
 #. module: iap_mail
 #: model_terms:ir.ui.view,arch_db:iap_mail.enrich_company

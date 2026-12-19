@@ -20,16 +20,13 @@ import {
 } from "@mail/../tests/mail_test_helpers";
 import { describe, expect, test } from "@odoo/hoot";
 import { mockDate, tick } from "@odoo/hoot-mock";
-import { EventBus } from "@odoo/owl";
 import {
     Command,
     getService,
-    patchWithCleanup,
     preloadBundle,
     serverState,
     withUser,
 } from "@web/../tests/web_test_helpers";
-import { browser } from "@web/core/browser/browser";
 
 import { rpc } from "@web/core/network/rpc";
 
@@ -277,6 +274,29 @@ test("chat window: open / close", async () => {
     await assertSteps(["channel_fold/open"]);
 });
 
+test("chat window closed in a newer tab is closed in an older tab", async () => {
+    mockDate("2024-01-01 12:00:00");
+    const pyEnv = await startServer();
+    pyEnv["discuss.channel"].create({
+        channel_member_ids: [
+            Command.create({ fold_state: "open", partner_id: serverState.partnerId }),
+        ],
+    });
+    const env1 = await start({ asTab: true });
+    await contains(`${env1.selector} .o-mail-ChatWindow .o-mail-Thread`);
+    await click(`${env1.selector} .o-mail-ChatWindow-command[title='Fold']`);
+    await contains(`${env1.selector} .o-mail-ChatWindow`, { count: 0 });
+    await click(`${env1.selector} .o-mail-ChatBubble`);
+    await contains(`${env1.selector} .o-mail-ChatWindow .o-mail-Thread`);
+    mockDate("2024-01-01 12:01:00");
+    const env2 = await start({ asTab: true });
+    await contains(`${env2.selector} .o-mail-ChatWindow .o-mail-Thread`);
+    await click(`${env2.selector} .o-mail-ChatWindow-command[title*='Close Chat Window']`);
+    await contains(`${env2.selector} .o-mail-ChatWindow`, { count: 0 });
+    await contains(`${env1.selector} .o-mail-ChatWindow`, { count: 0 });
+    await contains(`${env1.selector} .o-mail-ChatBubble`, { count: 0 });
+});
+
 test("Open chatwindow as a non member", async () => {
     const pyEnv = await startServer();
     const channelId = pyEnv["discuss.channel"].create({
@@ -421,6 +441,39 @@ test("Close emoji picker in chat window with ESCAPE does not also close the chat
     await click("button[aria-label='Emojis']");
     triggerHotkey("Escape");
     await contains(".o-EmojiPicker", { count: 0 });
+    await contains(".o-mail-ChatWindow");
+});
+
+test.tags("focus required");
+test("Closing seen-by dialog on ESCAPE should not close the chat window", async () => {
+    const pyEnv = await startServer();
+    const partnerId = pyEnv["res.partner"].create({ name: "Demo User" });
+    const channelId = pyEnv["discuss.channel"].create({
+        channel_type: "chat",
+        channel_member_ids: [
+            Command.create({ partner_id: serverState.partnerId, fold_state: "open" }),
+            Command.create({ partner_id: partnerId }),
+        ],
+    });
+    const messageId = pyEnv["mail.message"].create({
+        author_id: serverState.partnerId,
+        body: "Hello",
+        model: "discuss.channel",
+        res_id: channelId,
+    });
+    const [memberId] = pyEnv["discuss.channel.member"].search([
+        ["channel_id", "=", channelId],
+        ["partner_id", "=", partnerId],
+    ]);
+    pyEnv["discuss.channel.member"].write([memberId], {
+        seen_message_id: messageId,
+    });
+    await start();
+    await contains(".o-mail-ChatWindow");
+    await click(".o-mail-MessageSeenIndicator");
+    await contains(".o-mail-MessageSeenIndicatorDialog :focus");
+    triggerHotkey("Escape");
+    await contains(".o-mail-MessageSeenIndicatorDialog", { count: 0 });
     await contains(".o-mail-ChatWindow");
 });
 
@@ -942,7 +995,7 @@ test("Open chat window of new inviter", async () => {
     });
     await contains(".o-mail-ChatWindow", { text: "Newbie" });
     await contains(".o_notification", {
-        text: "Newbie connected. This is their first connection. Wish them luck.",
+        text: "Newbie just connected for the first time. Wish them luck!",
     });
 });
 
@@ -1054,9 +1107,6 @@ test("Notification settings rendering in chatwindow", async () => {
 });
 
 test("open channel in chat window from push notification", async () => {
-    patchWithCleanup(window.navigator, {
-        serviceWorker: Object.assign(new EventBus(), { register: () => Promise.resolve() }),
-    });
     const pyEnv = await startServer();
     const [channelId] = pyEnv["discuss.channel"].create([
         { name: "General" },
@@ -1070,7 +1120,7 @@ test("open channel in chat window from push notification", async () => {
     await start();
     await contains(".o-mail-ChatWindow", { text: "Sales" });
     await contains(".o-mail-ChatWindow", { text: "General", count: 0 });
-    browser.navigator.serviceWorker.dispatchEvent(
+    navigator.serviceWorker.dispatchEvent(
         new MessageEvent("message", {
             data: { action: "OPEN_CHANNEL", data: { id: channelId } },
         })

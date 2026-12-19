@@ -1,5 +1,7 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
+from datetime import datetime
+
 from odoo import api, fields, models
 
 
@@ -46,7 +48,7 @@ class ResUsersSettings(models.Model):
     def _notify_mute(self):
         for setting in self:
             setting._bus_send("res.users.settings", {"mute_until_dt": setting.mute_until_dt})
-            if setting.mute_until_dt and setting.mute_until_dt != -1:
+            if setting.mute_until_dt and setting.mute_until_dt != datetime.max:
                 self.env.ref("mail.ir_cron_discuss_users_settings_unmute")._trigger(setting.mute_until_dt)
 
     def set_custom_notifications(self, custom_notifications):
@@ -66,6 +68,9 @@ class ResUsersSettings(models.Model):
         :param int guest_id:
         """
         self.ensure_one()
+        # Skip a guest id that matches no partner, as the volume stores the guest in a res.partner field.
+        if guest_id and not self.env['res.partner'].browse(guest_id).exists():
+            return
         volume_setting = self.env['res.users.settings.volumes'].search([
             ('user_setting_id', '=', self.id), ('partner_id', '=', partner_id), ('guest_id', '=', guest_id)
         ])

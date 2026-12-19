@@ -102,6 +102,7 @@ class TestChannelInternals(MailCommon, HttpCase):
                                         "is_discussion": True,
                                         "is_note": False,
                                         "linkPreviews": [],
+                                        "linkedSubChannel": False,
                                         "message_type": "notification",
                                         "model": "discuss.channel",
                                         "notifications": [],
@@ -294,6 +295,35 @@ class TestChannelInternals(MailCommon, HttpCase):
                 message_type='comment', subtype_xmlid='mail.mt_comment')
         self.assertSentEmail(self.test_channel.env.user.partner_id, [self.test_partner])
 
+    @mute_logger('odoo.addons.mail.models.mail_mail', 'odoo.models.unlink')
+    def test_channel_recipients_user_of_partner_with_archived_user(self):
+        """The user picked for a recipient partner is one of its active users."""
+        archived_only, two_logins = self.env["res.partner"].with_context(self._test_context).create([
+            {"email": "archived.only@example.com", "name": "Archived Only"},
+            {"email": "two.logins@example.com", "name": "Two Logins"},
+        ])
+        groups_id = [Command.set([self.env.ref("base.group_user").id])]
+        old_alone, old_login, new_login = (
+            self.env["res.users"].with_context(self._test_context).create([
+                {"groups_id": groups_id, "login": "old_alone", "partner_id": archived_only.id},
+                {"groups_id": groups_id, "login": "old_login", "partner_id": two_logins.id},
+                {"groups_id": groups_id, "login": "new_login", "partner_id": two_logins.id},
+            ])
+        )
+        (old_alone | old_login).active = False
+        recipients = self.test_channel._notify_get_recipients(
+            self.env["mail.message"],
+            {
+                "author_id": self.partner_employee.id,
+                "message_type": "comment",
+                "partner_ids": (archived_only | two_logins).ids,
+            },
+        )
+        self.assertEqual(
+            {r["id"]: r["uid"] for r in recipients if r["notif"] != "web_push"},
+            {archived_only.id: None, two_logins.id: new_login.id},
+        )
+
     @mute_logger('odoo.models.unlink')
     def test_channel_user_synchronize(self):
         """Archiving / deleting a user should automatically unsubscribe related partner from group restricted channels"""
@@ -311,6 +341,31 @@ class TestChannelInternals(MailCommon, HttpCase):
         self.user_employee_nomail.unlink()
         self.assertEqual(group_restricted_channel.channel_partner_ids, self.env['res.partner'])
         self.assertEqual(self.test_channel.channel_partner_ids, self.user_employee.partner_id | self.partner_employee_nomail)
+
+    @mute_logger("odoo.models.unlink")
+    def test_channel_user_synchronize_partner_with_several_users(self):
+        """A partner stays in a group restricted channel as long as one of its users has access"""
+        group_restricted_channel = self.env["discuss.channel"].channel_create(
+            name="Sic Mundus",
+            group_id=self.env.ref("base.group_user").id,
+        )
+        second_user = (
+            self.env["res.users"]
+            .with_context(self._test_context)
+            .create(
+                {
+                    "groups_id": [Command.set([self.env.ref("base.group_user").id])],
+                    "login": "employee_second_login",
+                    "partner_id": self.partner_employee.id,
+                },
+            )
+        )
+        group_restricted_channel.add_members(self.partner_employee.ids)
+        self.assertIn(self.partner_employee, group_restricted_channel.channel_partner_ids)
+        self.user_employee.active = False
+        self.assertIn(self.partner_employee, group_restricted_channel.channel_partner_ids)
+        second_user.active = False
+        self.assertNotIn(self.partner_employee, group_restricted_channel.channel_partner_ids)
 
     @users('employee_nomail')
     def test_channel_info_get(self):
@@ -721,7 +776,7 @@ class TestChannelInternals(MailCommon, HttpCase):
         ])
         self.assertEqual(len(all_notif), 1, "all + mention message = needaction")
         self.assertEqual(len(mentions_notif), 1, "mentions + mention message = needaction")
-        self.assertEqual(len(nothing_notif), 1, "nothing + mention message = no needaction")
+        self.assertEqual(len(nothing_notif), 1, "nothing + mention message = needaction")
 
         # mute the channel
         now = datetime.now()
@@ -748,7 +803,7 @@ class TestChannelInternals(MailCommon, HttpCase):
         ])
         self.assertEqual(len(all_notif), 0, "mute + all + normal message = no needaction")
         self.assertEqual(len(mentions_notif), 0, "mute + mentions + normal message = no needaction")
-        self.assertEqual(len(nothing_notif), 0, "mute + nothing + normal message = needaction")
+        self.assertEqual(len(nothing_notif), 0, "mute + nothing + normal message = no needaction")
 
         # sending mention message
         with self.with_user("employee"):
@@ -893,3 +948,19 @@ class TestChannelInternals(MailCommon, HttpCase):
         actual_member_ids = [m.partner_id.id if m.partner_id else m.guest_id.id for m in channel.channel_member_ids]
         expected_member_ids = [self.partner_employee.id, self.guest.id, self.env.user.partner_id.id]
         self.assertCountEqual(actual_member_ids, expected_member_ids)
+
+    def test_mute_forever_does_not_schedule_unmute(self):
+        self.authenticate("employee", "employee")
+        crons = self.env.ref("mail.ir_cron_discuss_channel_member_unmute") + self.env.ref(
+            "mail.ir_cron_discuss_users_settings_unmute",
+        )
+        trigger_domain = [("cron_id", "in", crons.ids)]
+        self.env["ir.cron.trigger"].search(trigger_domain).unlink()
+        self.make_jsonrpc_request(
+            "/discuss/settings/mute",
+            {"channel_id": self.test_channel.id, "minutes": -1},
+        )
+        self.make_jsonrpc_request("/discuss/settings/mute", {"minutes": -1})
+        self.assertFalse(self.env["ir.cron.trigger"].search(trigger_domain))
+        self.make_jsonrpc_request("/discuss/settings/mute", {"minutes": 60})
+        self.assertEqual(len(self.env["ir.cron.trigger"].search(trigger_domain)), 1)

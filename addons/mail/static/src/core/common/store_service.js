@@ -450,7 +450,7 @@ export class Store extends BaseStore {
         navigator.serviceWorker?.addEventListener("message", ({ data = {} }) => {
             const { type, payload } = data;
             if (type === "notification-display-request") {
-                const { correlationId, model, res_id } = payload;
+                const { correlationId, model, res_id, message_id } = payload;
                 const thread = this.Thread.get({ model, id: res_id });
                 let isTabFocused;
                 try {
@@ -458,8 +458,13 @@ export class Store extends BaseStore {
                 } catch {
                     // assumes tab not focused: parent.document from iframe triggers CORS error
                 }
-                if (isTabFocused && thread?.isDisplayed) {
-                    navigator.serviceWorker.controller.postMessage({
+                const isMessageSeen =
+                    model === "discuss.channel"
+                        ? thread?.selfMember?.seen_message_id?.id >= message_id
+                        : thread?.messages.some((m) => m.id === message_id) ||
+                          this.Message.get(message_id)?.needaction === false;
+                if ((isTabFocused && thread?.isDisplayed) || isMessageSeen) {
+                    navigator.serviceWorker.controller?.postMessage({
                         type: "notification-display-response",
                         payload: { correlationId },
                     });

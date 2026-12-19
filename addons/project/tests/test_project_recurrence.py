@@ -101,6 +101,41 @@ class TestProjectRecurrence(TransactionCase):
         for reset_field in ['priority', 'stage_id', 'state']:
             self.assertNotEqual(other_task[reset_field], task[reset_field], f"Next occurrence's {reset_field} should have been reset")
 
+    def test_recurrence_keeps_local_time_across_dst(self):
+        """Check that the next occurrence keeps the deadline's local time of the user when a daylight saving change occurs in between."""
+        self.env.user.tz = 'Europe/Brussels'
+        task = self.env['project.task'].create({
+            'name': 'weekly task',
+            'project_id': self.project_recurring.id,
+            'date_deadline': datetime(2025, 10, 21, 5, 0),
+            'recurring_task': True,
+            'repeat_interval': 1,
+            'repeat_unit': 'week',
+            'repeat_type': 'forever',
+        })
+
+        task.state = '1_done'
+        next_task = task.recurrence_id.task_ids - task
+        self.assertEqual(next_task.date_deadline, datetime(2025, 10, 28, 6, 0))
+
+    def test_recurrence_keeps_company_local_time_across_dst(self):
+        """Check that the next occurrence keeps the deadline's local time of the company calendar when the user has no timezone."""
+        self.env.user.tz = False
+        task = self.env['project.task'].create({
+            'name': 'weekly task',
+            'project_id': self.project_recurring.id,
+            'date_deadline': datetime(2025, 3, 25, 6, 0),
+            'recurring_task': True,
+            'repeat_interval': 1,
+            'repeat_unit': 'week',
+            'repeat_type': 'forever',
+        })
+        (task.company_id or self.env.company).resource_calendar_id.tz = 'Europe/Brussels'
+
+        task.state = '1_done'
+        next_task = task.recurrence_id.task_ids - task
+        self.assertEqual(next_task.date_deadline, datetime(2025, 4, 1, 5, 0))
+
     def test_recurrence_until(self):
         with freeze_time(self.date_01_01):
             form = Form(self.env['project.task'])
@@ -185,6 +220,38 @@ class TestProjectRecurrence(TransactionCase):
         self.assertEqual(len(task.recurrence_id.task_ids), 1, "recurrence should have a single task")
         task.state = '1_done'
         self.assertEqual(len(task.recurrence_id.task_ids), 2, "a new occurrence should have been created")
+
+    def test_next_occurrence_notifies_assignees(self):
+        """
+        The assignees of an automatically created recurring occurrence should be
+        notified.
+        """
+        with freeze_time(self.date_01_01):
+            form = Form(self.env['project.task'])
+            form.name = 'test recurring task'
+            form.project_id = self.project_recurring
+            form.user_ids.add(self.user)
+            form.recurring_task = True
+            form.repeat_interval = 1
+            form.repeat_unit = 'month'
+            form.repeat_type = 'forever'
+            task = form.save()
+
+        with freeze_time(self.date_01_01 + relativedelta(months=1)):
+            task.state = '1_done'
+
+        new_task = task.recurrence_id.task_ids - task
+        self.assertEqual(len(new_task), 1, "a new occurrence should have been created")
+
+        messages = self.env['mail.message'].search([
+            ('model', '=', 'project.task'),
+            ('res_id', '=', new_task.id),
+        ])
+        notified_partners = messages.notification_ids.res_partner_id
+        self.assertIn(
+            self.user.partner_id, notified_partners,
+            "the assignee should be notified about the auto-created recurring task",
+        )
 
     def test_recurrence_copy_task_dependency(self):
         self.project_recurring.allow_task_dependencies = True

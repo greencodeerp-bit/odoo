@@ -252,6 +252,43 @@ test("floatIsZero", () => {
 });
 
 describe("formatFloat", () => {
+    test("precision", () => {
+        patchWithCleanup(localization, {
+            decimalPoint: ".",
+            grouping: [3, 0],
+            thousandsSep: ",",
+        });
+
+        let options = {};
+        expect(formatFloat(3, options)).toBe("3.00");
+        expect(formatFloat(3.1, options)).toBe("3.10");
+        expect(formatFloat(3.12, options)).toBe("3.12");
+        expect(formatFloat(3.129, options)).toBe("3.13");
+
+        options = { digits: [15, 3] };
+        expect(formatFloat(3, options)).toBe("3.000");
+        expect(formatFloat(3.1, options)).toBe("3.100");
+        expect(formatFloat(3.123, options)).toBe("3.123");
+        expect(formatFloat(3.1239, options)).toBe("3.124");
+
+        options = { minDigits: 3 };
+        expect(formatFloat(0, options)).toBe("0.000");
+        expect(formatFloat(3, options)).toBe("3.000");
+        expect(formatFloat(3.1, options)).toBe("3.100");
+        expect(formatFloat(3.123, options)).toBe("3.123");
+        expect(formatFloat(3.1239, options)).toBe("3.1239");
+        expect(formatFloat(3.1231239, options)).toBe("3.123124");
+        expect(formatFloat(528000000.0, options)).toBe("528,000,000.000");
+        expect(formatFloat(1234567890.1234567890, options)).toBe("1,234,567,890.1235");
+
+        options = { minDigits: 3, digits: [15, 4] };
+        expect(formatFloat(3, options)).toBe("3.000");
+        expect(formatFloat(3.1, options)).toBe("3.100");
+        expect(formatFloat(3.123, options)).toBe("3.123");
+        expect(formatFloat(3.1239, options)).toBe("3.1239");
+        expect(formatFloat(3.1234567, options)).toBe("3.1235");
+    });
+
     test("localized", () => {
         patchWithCleanup(localization, {
             decimalPoint: ".",
@@ -286,6 +323,19 @@ describe("formatFloat", () => {
             thousandsSep: "@",
         });
         expect(formatFloat(6000)).toBe("60@00!00");
+    });
+
+    test("small numbers", () => {
+        patchWithCleanup(localization, {
+            decimalPoint: ".",
+            grouping: [3, 0],
+            thousandsSep: ",",
+        });
+        const options = { digits: [16, 8] };
+        expect(formatFloat(0.0000001, options)).toBe("0.00000010");
+        expect(formatFloat(-0.0000001, options)).toBe("-0.00000010");
+        expect(formatFloat(0.00000001, options)).toBe("0.00000001");
+        expect(formatFloat(0.000000004, options)).toBe("0.00000000");
     });
 
     test("humanReadable", () => {
@@ -331,7 +381,6 @@ describe("formatFloat", () => {
         expect(formatFloat(1.0045e22, options)).toBe("1.005e+22");
         expect(formatFloat(-1.0045e22, options)).toBe("-1.004e+22");
 
-        Object.assign(options, { humanReadable: false });
-        expect(formatFloat(-0.0000001, options)).toBe("0.00");
+        expect(formatFloat(-0.0000001, { digits: [16, 2], humanReadable: false })).toBe("0.00");
     });
 });

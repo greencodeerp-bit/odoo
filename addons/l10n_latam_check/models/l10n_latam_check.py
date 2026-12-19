@@ -129,13 +129,15 @@ class l10nLatamAccountPaymentCheck(models.Model):
     def _get_last_operation(self):
         self.ensure_one()
         return (self.payment_id + self.operation_ids).filtered(
-                lambda x: x.state not in ['draft', 'canceled']).sorted(key=lambda payment: (payment.date, payment._origin.id))[-1:]
+                lambda x: x.state not in ['draft', 'canceled']).sorted(key=lambda payment: (payment.date, payment.write_date, payment._origin.id))[-1:]
 
     @api.depends('payment_id.state', 'operation_ids.state')
     def _compute_current_journal(self):
         for rec in self:
             last_operation = rec._get_last_operation()
-            if not last_operation:
+            incoming_operations = (rec.payment_id + rec.operation_ids).filtered(lambda x: x.state not in ['draft', 'canceled'] and x.payment_type == 'inbound')
+            outgoing_operations = (rec.payment_id + rec.operation_ids).filtered(lambda x: x.state not in ['draft', 'canceled'] and x.payment_type == 'outbound')
+            if not last_operation or len(incoming_operations) - len(outgoing_operations) < 1:
                 rec.current_journal_id = False
                 continue
             if last_operation.payment_type == 'inbound':

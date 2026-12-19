@@ -16,6 +16,7 @@ export class BillGuide extends Component {
         this.action = useService("action");
         this.context = null;
         this.alias = null;
+        this.showSampleAction = false;
         onWillStart(this.onWillStart);
     }
 
@@ -30,12 +31,13 @@ export class BillGuide extends Component {
                 active_model: rec.resModel,
                 active_ids: [rec.resId],
             }
-            this.alias = rec.data.alias_domain_id && rec.data.alias_id[1] || false;
+            this.alias = rec.data.alias_email || false;
         } else if (!ctx?.default_journal_id && ctx?.active_id) {
             this.context = {
                 default_journal_id: ctx.active_id,
             }
         }
+        this.showSampleAction = await this.orm.call("account.journal", "is_sample_action_available");
     }
 
     handleButtonClick(action, model="account.journal") {
@@ -51,6 +53,9 @@ export class BillGuide extends Component {
 
 export const billGuide = {
     component: BillGuide,
+    fieldDependencies: [
+        { name: "alias_email", type: "char" },
+    ],
 };
 
 registry.category("view_widgets").add("bill_upload_guide", billGuide);

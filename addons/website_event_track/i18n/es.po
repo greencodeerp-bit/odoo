@@ -7,34 +7,43 @@
 # Martin Trigaux, 2024
 # Larissa Manderfeld, 2025
 #
-# "Larissa Manderfeld (lman)" <lman@odoo.com>, 2025.
+# "Larissa Manderfeld (lman)" <lman@odoo.com>, 2025, 2026.
+# "Noemi Pla Garcia (nopl)" <nopl@odoo.com>, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-05-23 18:40+0000\n"
-"PO-Revision-Date: 2025-09-05 22:20+0000\n"
-"Last-Translator: \"Larissa Manderfeld (lman)\" <lman@odoo.com>\n"
+"POT-Creation-Date: 2026-04-10 18:39+0000\n"
+"PO-Revision-Date: 2026-12-15 12:51+0000\n"
+"Last-Translator: \"Noemi Pla Garcia (nopl)\" <nopl@odoo.com>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-18/"
 "website_event_track/es/>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0)"
-" ? 1 : 2);\n"
-"X-Generator: Weblate 5.12.2\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
+"0) ? 1 : 2);\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: website_event_track
 #: model:mail.template,body_html:website_event_track.mail_template_data_track_confirmation
 msgid ""
 "\n"
-"    Dear <t t-out=\"object.partner_id.name or object.partner_name or ''\">Brandon Freeman</t><br/>\n"
-"    We are pleased to inform you that your proposal <t t-out=\"object.name or ''\">What This Event Is All About</t> has been accepted and confirmed for the event <t t-out=\"object.event_id.name or ''\">OpenWood Collection Online Reveal</t>.\n"
+"    Dear <t t-out=\"object.partner_id.name or object.partner_name or "
+"''\">Brandon Freeman</t><br/>\n"
+"    We are pleased to inform you that your proposal <t t-out=\"object.name "
+"or ''\">What This Event Is All About</t> has been accepted and confirmed for "
+"the event <t t-out=\"object.event_id.name or ''\">OpenWood Collection Online "
+"Reveal</t>.\n"
 "    <br/>\n"
 "    You will find more details here:\n"
 "    <div style=\"margin: 16px 0px 16px 0px;\">\n"
-"        <a t-attf-href=\"/event/{{ object.event_id.id }}/track/{{ object.id }}\" style=\"padding: 8px 16px 8px 16px; font-size: 14px; color: #FFFFFF; text-decoration: none !important; background-color: #875A7B; border: 0px solid #875A7B; border-radius:3px\">\n"
+"        <a t-attf-href=\"/event/{{ object.event_id.id }}/track/"
+"{{ object.id }}\" style=\"padding: 8px 16px 8px 16px; font-size: 14px; "
+"color: #FFFFFF; text-decoration: none !important; background-color: #875A7B; "
+"border: 0px solid #875A7B; border-radius:3px\">\n"
 "            View Talk\n"
 "        </a>\n"
 "    </div>\n"
@@ -42,25 +51,24 @@ msgid ""
 "    Thank you,\n"
 "    <t t-if=\"user.signature\" data-o-mail-quote-container=\"1\">\n"
 "        <br/>\n"
-"        <t t-out=\"user.signature or ''\" data-o-mail-quote=\"1\">--<br data-o-mail-quote=\"1\"/>Mitchell Admin</t>\n"
+"        <t t-out=\"user.signature or ''\" data-o-mail-quote=\"1\">--<br data-"
+"o-mail-quote=\"1\"/>Mitchell Admin</t>\n"
 "    </t>\n"
 msgstr ""
 "\n"
-"    Estimado/a <t t-out="
-"\"object.partner_id.name or object.partner_name or ''\">Brandon Freeman</t>:<"
-"br/>\n"
+"    Estimado/a <t t-out=\"object.partner_id.name or object.partner_name or "
+"''\">Brandon Freeman</t>:<br/>\n"
 "    Nos complace informarle que se ha aceptado y confirmado su propuesta <t "
-"t-out=\"object.name or ''\">De qué trata este evento</t> para el evento <t "
-"t-out=\"object.event_id.name or ''\">Presentación en línea de la colección "
+"t-out=\"object.name or ''\">De qué trata este evento</t> para el evento <t t-"
+"out=\"object.event_id.name or ''\">Presentación en línea de la colección "
 "OpenWood</t>.\n"
 "    <br/>\n"
 "    Encontrará más detalles aquí:\n"
 "    <div style=\"margin: 16px 0px 16px 0px;\">\n"
-"        <a t-attf-href="
-"\"/event/{{ object.event_id.id }}/track/{{ object.id }}\" style=\"padding: "
-"8px 16px 8px 16px; font-size: 14px; color: #FFFFFF; text-decoration: none "
-"!important; background-color: #875A7B; border: 0px solid #875A7B; border-"
-"radius:3px\">\n"
+"        <a t-attf-href=\"/event/{{ object.event_id.id }}/track/{{ "
+"object.id }}\" style=\"padding: 8px 16px 8px 16px; font-size: 14px; color: "
+"#FFFFFF; text-decoration: none !important; background-color: #875A7B; "
+"border: 0px solid #875A7B; border-radius:3px\">\n"
 "            Ver presentación\n"
 "        </a>\n"
 "    </div>\n"
@@ -68,8 +76,8 @@ msgstr ""
 "    Gracias,\n"
 "    <t t-if=\"user.signature\" data-o-mail-quote-container=\"1\">\n"
 "        <br/>\n"
-"        <t t-out=\"user.signature or ''\" data-o-mail-quote=\"1\">--<br "
-"data-o-mail-quote=\"1\"/>Mitchell Admin</t>\n"
+"        <t t-out=\"user.signature or ''\" data-o-mail-quote=\"1\">--<br data-"
+"o-mail-quote=\"1\"/>Mitchell Admin</t>\n"
 "    </t>\n"
 
 #. module: website_event_track
@@ -82,7 +90,7 @@ msgstr "El campo \"Nombre de la aplicación de eventos\" es obligatorio."
 #: model:ir.model.fields,field_description:website_event_track.field_event_track__wishlist_visitor_count
 #: model:ir.model.fields,field_description:website_event_track.field_website_visitor__event_track_wishlisted_count
 msgid "# Wishlisted"
-msgstr "# En la lista de deseos"
+msgstr "N.° en la lista de deseos"
 
 #. module: website_event_track
 #. odoo-python
@@ -147,7 +155,7 @@ msgstr "<b>Biografía del ponente</b>:"
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_template_new
 msgid "<b>Talk Introduction</b>:"
-msgstr "<b>Introducción de la charla</b>:"
+msgstr "<b>Introducción de la presentación</b>:"
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.track_card
@@ -165,15 +173,6 @@ msgid "<span class=\"d-none d-md-block\">&amp;bull;</span>"
 msgstr "<span class=\"d-none d-md-block\">&amp;bull;</span>"
 
 #. module: website_event_track
-#: model_terms:ir.ui.view,arch_db:website_event_track.res_config_settings_view_form
-msgid ""
-"<span class=\"fa fa-lg fa-globe\" title=\"Values set here are website-"
-"specific.\" groups=\"website.group_multi_website\"/>"
-msgstr ""
-"<span class=\"fa fa-lg fa-globe\" title=\"Values set here are website-"
-"specific.\" groups=\"website.group_multi_website\"/>"
-
-#. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.agenda_online
 #: model_terms:ir.ui.view,arch_db:website_event_track.tracks_main
 msgid "<span class=\"fa fa-plus me-1\"/> Schedule Tracks"
@@ -183,13 +182,17 @@ msgstr "<span class=\"fa fa-plus me-1\"/> Programar sesiones"
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_proposal
 msgid ""
 "<span class=\"o_wetrack_proposal_error_section text-danger d-none ml8\">\n"
-"                                    <i class=\"fa fa-close mr4\" role=\"img\" aria-label=\"Error\" title=\"Error\"/>\n"
-"                                    <span class=\"o_wetrack_proposal_error_message\"/>\n"
+"                                    <i class=\"fa fa-close mr4\" "
+"role=\"img\" aria-label=\"Error\" title=\"Error\"/>\n"
+"                                    <span "
+"class=\"o_wetrack_proposal_error_message\"/>\n"
 "                                </span>"
 msgstr ""
 "<span class=\"o_wetrack_proposal_error_section text-danger d-none ml8\">\n"
-"                                    <i class=\"fa fa-close mr4\" role=\"img\" aria-label=\"Error\" title=\"Error\"/>\n"
-"                                    <span class=\"o_wetrack_proposal_error_message\"/>\n"
+"                                    <i class=\"fa fa-close mr4\" "
+"role=\"img\" aria-label=\"Error\" title=\"Error\"/>\n"
+"                                    <span "
+"class=\"o_wetrack_proposal_error_message\"/>\n"
 "                                </span>"
 
 #. module: website_event_track
@@ -198,7 +201,8 @@ msgid ""
 "<span class=\"o_wetrack_proposal_label_content\">Talk Introduction</span>\n"
 "                                        <span>*</span>"
 msgstr ""
-"<span class=\"o_wetrack_proposal_label_content\">Introducción a la charla</span>\n"
+"<span class=\"o_wetrack_proposal_label_content\">Introducción a la charla</"
+"span>\n"
 "                                        <span>*</span>"
 
 #. module: website_event_track
@@ -207,7 +211,8 @@ msgid ""
 "<span class=\"o_wetrack_proposal_label_content\">Talk Title</span>\n"
 "                                        <span>*</span>"
 msgstr ""
-"<span class=\"o_wetrack_proposal_label_content\">Título de la charla</span>\n"
+"<span class=\"o_wetrack_proposal_label_content\">Título de la presentación</"
+"span>\n"
 "                                        <span>*</span>"
 
 #. module: website_event_track
@@ -253,8 +258,7 @@ msgstr "<strong>Ubicación:</strong>"
 #: model:event.track,name:website_event_track.event_track7
 msgid "A technical explanation of how to use computer design apps"
 msgstr ""
-"Una explicación técnica de cómo usar las aplicaciones de diseño de "
-"ordenador."
+"Una explicación técnica de cómo usar las aplicaciones de diseño de ordenador."
 
 #. module: website_event_track
 #: model:ir.model.fields,help:website_event_track.field_event_track__kanban_state
@@ -264,7 +268,8 @@ msgid ""
 " * Red indicates something is preventing the progress of this track\n"
 " * Green indicates the track is ready to be pulled to the next stage"
 msgstr ""
-"Cuando el estado de kanban de una sesión indica que existen situaciones especiales que producen efectos:\n"
+"Cuando el estado de kanban de una sesión indica que existen situaciones "
+"especiales que producen efectos:\n"
 " * El gris es la situación por defecto\n"
 " * El rojo indica que hay algo que impide el progreso de la sesión\n"
 " * El verde indica que la sesión puede pasar a la siguiente etapa"
@@ -297,7 +302,7 @@ msgstr "Estado de la actividad"
 #. module: website_event_track
 #: model:ir.model.fields,field_description:website_event_track.field_event_track__activity_type_icon
 msgid "Activity Type Icon"
-msgstr "Icono de tipo de actvidad"
+msgstr "Icono de tipo de actividad"
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_stage_view_form
@@ -352,7 +357,7 @@ msgstr "Color de agenda"
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_main
 #: model_terms:ir.ui.view,arch_db:website_event_track.session_topbar
 msgid "All Talks"
-msgstr "Todas las charlas"
+msgstr "Todas las presentaciones"
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_event_view_form
@@ -371,8 +376,9 @@ msgid ""
 "Allow video and audio recording of their\n"
 "                            presentation, for publishing on our website."
 msgstr ""
-"Permita que se grabe el audio y vídeo de su\n"
-"                            presentación para publicarla en nuestro sitio web."
+"Permite que se grabe el audio y vídeo de tu\n"
+"                            presentación para publicarlo en nuestro sitio "
+"web."
 
 #. module: website_event_track
 #: model:ir.model.fields,field_description:website_event_track.field_event_track__wishlisted_by_default
@@ -404,20 +410,26 @@ msgid ""
 "remove the reminder for key tracks."
 msgstr ""
 "Como la sesión principal no se puede quitar de la lista de favoritos, este "
-"campo mantiene la elección del contacto de eliminar el recordatorio para las"
-" sesiones principales."
+"campo mantiene la elección del contacto de eliminar el recordatorio para las "
+"sesiones principales."
 
 #. module: website_event_track
 #: model_terms:event.track,description:website_event_track.event_7_track_17
 msgid ""
-"As you may have heard before, making your own furniture is actually not as difficult or as complicated as you think.\n"
-"    In fact, some projects are so easy anyone could successfully complete them. For example, making a cute stool out of\n"
-"    a old tire is a real piece of cake and if you’re in need of a coffee table you can easily put one together using\n"
+"As you may have heard before, making your own furniture is actually not as "
+"difficult or as complicated as you think.\n"
+"    In fact, some projects are so easy anyone could successfully complete "
+"them. For example, making a cute stool out of\n"
+"    a old tire is a real piece of cake and if you’re in need of a coffee "
+"table you can easily put one together using\n"
 "    wood crates."
 msgstr ""
-"Como ya habrá escuchado, fabricar sus propios muebles no es tan difícil ni tan complicado como se piensa\n"
-"    De hecho, algunos proyectos son tan fáciles que cualquiera podría completarlos con éxito. Por ejemplo, construir un bonito banco utilizando\n"
-"    una llanta vieja es muy fácil, y si lo que necesita es una mesa de centro, puede construirla fácilmente utilizando\n"
+"Como ya habrá escuchado, fabricar sus propios muebles no es tan difícil ni "
+"tan complicado como se piensa\n"
+"    De hecho, algunos proyectos son tan fáciles que cualquiera podría "
+"completarlos con éxito. Por ejemplo, construir un bonito banco utilizando\n"
+"    una llanta vieja es muy fácil, y si lo que necesita es una mesa de "
+"centro, puede construirla fácilmente utilizando\n"
 "    cajas de madera."
 
 #. module: website_event_track
@@ -443,7 +455,7 @@ msgstr "Disponible en todas las páginas de agenda del evento"
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_main
 msgid "Back to All Talks"
-msgstr "Regresar a todas las sesiones"
+msgstr "Volver a todas las presentaciones/charlas"
 
 #. module: website_event_track
 #: model_terms:event.track,description:website_event_track.event_7_track_18
@@ -473,7 +485,7 @@ msgstr "Bloqueado"
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_confirmation_end_page_hook
 #: model_terms:ir.ui.view,arch_db:website_event_track.registration_complete
 msgid "Book your seats to the best talks"
-msgstr "Reserve sus lugares para las mejores charlas"
+msgstr "Reserve sus lugares para las mejores presentaciones"
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.tracks_display_list
@@ -684,8 +696,8 @@ msgid ""
 "DROP BUILDING BLOCKS HERE TO MAKE THEM AVAILABLE ACROSS ALL PROPOSAL PAGES "
 "OF ALL EVENTS"
 msgstr ""
-"ARRASTRE LOS BLOQUES DE CREACIÓN AQUÍ PARA QUE ESTÉN DISPONIBLES PARA TODAS "
-"LAS PÁGINAS DE PROPUESTA PARA TODOS LOS EVENTOS"
+"ARRASTRE LOS BLOQUES DE CREACIÓN AQUÍ PARA QUE ESTÉN DISPONIBLES EN TODAS "
+"LAS PÁGINAS DE PROPUESTA DE TODOS LOS EVENTOS"
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.view_event_track_search
@@ -745,7 +757,7 @@ msgstr "Descripción del contacto (nombre, función y nombre de la empresa)"
 #. module: website_event_track
 #: model:event.track,name:website_event_track.event_track25
 msgid "Design contest (entire afternoon)"
-msgstr "Concurso de diseño (toda la tarde) "
+msgstr "Concurso de diseño (toda la tarde)"
 
 #. module: website_event_track
 #: model:event.track,name:website_event_track.event_track24
@@ -770,7 +782,7 @@ msgstr "Conozca a nuestro nuevo equipo de diseño"
 #: model:ir.model.fields,field_description:website_event_track.field_event_track_tag_category__display_name
 #: model:ir.model.fields,field_description:website_event_track.field_event_track_visitor__display_name
 msgid "Display Name"
-msgstr "Nombre para mostrar"
+msgstr "Nombre a mostrar"
 
 #. module: website_event_track
 #: model:ir.model.fields,help:website_event_track.field_event_track__website_cta
@@ -983,7 +995,7 @@ msgstr "Icono de Font Awesome p. ej. fa-tasks"
 #. module: website_event_track
 #: model:event.track.tag.category,name:website_event_track.event_track_tag_category_2
 msgid "Format"
-msgstr "Formato"
+msgstr "Formatear"
 
 #. module: website_event_track
 #: model:ir.model.fields,field_description:website_event_track.field_event_track_stage__is_fully_accessible
@@ -1133,8 +1145,8 @@ msgid ""
 "If checked, automatically publish tracks so that access links to customers "
 "are provided."
 msgstr ""
-"Si se encuentra seleccionado, se publicarán automáticamente las sesiones con"
-" el fin de proporcionar enlaces de acceso a los clientes."
+"Si se encuentra seleccionado, se publicarán automáticamente las sesiones con "
+"el fin de proporcionar enlaces de acceso a los clientes."
 
 #. module: website_event_track
 #: model:ir.model.fields,help:website_event_track.field_event_track__message_needaction
@@ -1166,11 +1178,11 @@ msgstr ""
 #. module: website_event_track
 #: model:ir.model.fields,help:website_event_track.field_event_track__wishlisted_by_default
 msgid ""
-"If set, the talk will be set as favorite for each attendee registered to the"
-" event."
+"If set, the talk will be set as favorite for each attendee registered to the "
+"event."
 msgstr ""
-"Si esta opción está activada, la charla se fijará como favorita para cada "
-"asistente inscrito al evento"
+"Si esta opción está activada, la presentación se fijará como favorita para "
+"cada asistente inscrito al evento"
 
 #. module: website_event_track
 #: model:ir.model.fields,field_description:website_event_track.field_event_track__website_image_url
@@ -1221,7 +1233,7 @@ msgstr "Instalar aplicación"
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.view_event_track_form
 msgid "Interactivity"
-msgstr "Interacción "
+msgstr "Interacción"
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_proposal
@@ -1291,7 +1303,7 @@ msgstr "Puesto de trabajo"
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_proposal
 msgid "Job Title"
-msgstr "Título del trabajo"
+msgstr "Nombre del puesto"
 
 #. module: website_event_track
 #: model:ir.model.fields,field_description:website_event_track.field_event_track__legend_blocked
@@ -1371,7 +1383,7 @@ msgstr "La vida en casa alrededor del mundo: La historia de William"
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_proposal
 msgid "Lightning Talks"
-msgstr "Conferencias breves"
+msgstr "Charlas breves"
 
 #. module: website_event_track
 #: model_terms:event.track,description:website_event_track.event_7_track_19
@@ -1638,7 +1650,8 @@ msgstr "Foto"
 #: model_terms:ir.ui.view,arch_db:website_event_track.tracks_display_list
 msgid "Plan your experience by adding your favorites talks to your wishlist"
 msgstr ""
-"Programe su experiencia añadiendo sus charlas favoritas a su lista de deseos"
+"Programe su experiencia añadiendo sus presentaciones favoritas a su lista de "
+"deseos"
 
 #. module: website_event_track
 #. odoo-javascript
@@ -1746,7 +1759,7 @@ msgstr "Rechazado"
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_proposal
 msgid "Regular Talks"
-msgstr "Charlas regulares"
+msgstr "Charlas generales"
 
 #. module: website_event_track
 #: model:ir.model.fields,help:website_event_track.field_event_track__track_start_relative
@@ -2000,12 +2013,12 @@ msgstr "Se ha eliminado la charla de sus favoritos"
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_aside
 #: model_terms:ir.ui.view,arch_db:website_event_track.session_topbar
 msgid "Talks"
-msgstr "Charlas"
+msgstr "Presentaciones"
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_proposal
 msgid "Talks Types"
-msgstr "Tipos de charlas"
+msgstr "Tipos de presentaciones"
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_stage_view_form
@@ -2053,11 +2066,15 @@ msgstr ""
 #. module: website_event_track
 #: model_terms:event.track,description:website_event_track.event_7_track_5
 msgid ""
-"There are several variants of wood is available in the world but we are talking about most expensive\n"
-"    ones in the world and keeping to the point we have arranged ten most expensive wood."
+"There are several variants of wood is available in the world but we are "
+"talking about most expensive\n"
+"    ones in the world and keeping to the point we have arranged ten most "
+"expensive wood."
 msgstr ""
-"Hay muchas variantes de madera disponibles en el mundo, pero estamos hablando de las más caras\n"
-"    y, en este sentido, hemos seleccionado las diez maderas más caras del mundo."
+"Hay muchas variantes de madera disponibles en el mundo, pero estamos "
+"hablando de las más caras\n"
+"    y, en este sentido, hemos seleccionado las diez maderas más caras del "
+"mundo."
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_proposal
@@ -2065,24 +2082,21 @@ msgid ""
 "These are 30 minutes talks on many different topics. Most topics are "
 "accepted in lightning talks."
 msgstr ""
-"Estas son conferencias de 30 minutos sobre varios temas distintos. La "
-"mayoría de los temas son útiles en las conferencias breves."
+"Se trata de charlas de 30 minutos sobre una gran variedad de temas. La "
+"mayoría de los temas también pueden presentarse como charlas relámpago."
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_proposal
 msgid "These are standard talks with slides, alocated in slots of 60 minutes."
-msgstr ""
-"Estas son conferencias estándar con diapositivas, se les asignan espacios de"
-" 60 minutos."
+msgstr "Se trata de charlas con diapositivas, con una duración de 60 minutos."
 
 #. module: website_event_track
 #: model_terms:ir.actions.act_window,help:website_event_track.event_track_visitor_action
 msgid ""
-"They will be created automatically once attendees start browsing your "
-"events."
+"They will be created automatically once attendees start browsing your events."
 msgstr ""
-"Se crearán automáticamente una vez que los asistentes empiecen a navegar por"
-" sus eventos."
+"Se crearán automáticamente una vez que los asistentes empiecen a navegar por "
+"sus eventos."
 
 #. module: website_event_track
 #: model:ir.model.fields,help:website_event_track.field_website__app_icon
@@ -2090,8 +2104,8 @@ msgid ""
 "This field holds the image used as mobile app icon on the website (PNG "
 "format)."
 msgstr ""
-"Este campo contiene la imagen utilizada como icono de la aplicación móvil en"
-" el sitio web (formato PNG)."
+"Este campo contiene la imagen utilizada como icono de la aplicación móvil en "
+"el sitio web (formato PNG)."
 
 #. module: website_event_track
 #: model:ir.model.fields,help:website_event_track.field_res_config_settings__events_app_name
@@ -2106,8 +2120,8 @@ msgid ""
 "This page hasn't been saved for offline reading yet.<br/>Please check your "
 "network connection."
 msgstr ""
-"Aún no se ha guardado esta página para leerla sin conexión,<br/>compruebe su"
-" conexión a la red."
+"Aún no se ha guardado esta página para leerla sin conexión,<br/>compruebe su "
+"conexión a la red."
 
 #. module: website_event_track
 #: model:ir.model.fields,help:website_event_track.field_event_track_stage__fold
@@ -2135,7 +2149,7 @@ msgid ""
 "Timely release of presentation material (slides),\n"
 "                            for publishing on our website."
 msgstr ""
-"Entrega puntual del material de presentación (diapositivas)\n"
+"Entrega puntual del material de la presentación (diapositivas)\n"
 "                            para publicarlo en nuestro sitio web."
 
 #. module: website_event_track
@@ -2161,11 +2175,15 @@ msgstr "Las 10 maderas más caras del mundo"
 #. module: website_event_track
 #: model_terms:event.track,description:website_event_track.event_7_track_5
 msgid ""
-"Top most expensive wood in the world is quite interesting topic and several people may be surprised\n"
-"    that there are hundreds of wood types exist around the globe following different properties and use."
+"Top most expensive wood in the world is quite interesting topic and several "
+"people may be surprised\n"
+"    that there are hundreds of wood types exist around the globe following "
+"different properties and use."
 msgstr ""
-"La madera más cara del mundo es un tema bastante interesante y muchas personas pueden sorprenderse\n"
-"    de que existan cientos de tipos de madera en todo el mundo con diferentes propiedades y usos."
+"La madera más cara del mundo es un tema bastante interesante y muchas "
+"personas pueden sorprenderse\n"
+"    de que existan cientos de tipos de madera en todo el mundo con "
+"diferentes propiedades y usos."
 
 #. module: website_event_track
 #: model:ir.model.fields,field_description:website_event_track.field_event_track_visitor__track_id
@@ -2207,7 +2225,7 @@ msgstr "Ubicación de las sesiones"
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_type_view_form_inherit_track
 msgid "Track Proposals Menu Item"
-msgstr "Elemento del menú de propuestas para sesiones "
+msgstr "Elemento del menú de propuestas para sesiones"
 
 #. module: website_event_track
 #: model:mail.message.subtype,name:website_event_track.mt_track_ready
@@ -2312,8 +2330,8 @@ msgid ""
 "Tracks define your event schedule. They can be talks, workshops or any "
 "similar activity."
 msgstr ""
-"Las sesiones definen el programa de su evento. Pueden ser charlas, talleres "
-"o cualquier actividad similar."
+"Las sesiones definen el programa de su evento. Pueden ser presentaciones, "
+"talleres o cualquier actividad similar."
 
 #. module: website_event_track
 #: model:ir.model.fields,field_description:website_event_track.field_event_event__website_track
@@ -2329,7 +2347,7 @@ msgstr "Tipo de actividad de excepción en el registro."
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.agenda_main
 msgid "Unknown"
-msgstr "Desconocido"
+msgstr "Desconocida"
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.agenda_main_track
@@ -2349,28 +2367,43 @@ msgstr "Mensajes sin leer"
 #: code:addons/website_event_track/models/website_visitor.py:0
 msgid "Unsupported 'Not In' operation on track wishlist visitors"
 msgstr ""
-"Operación incompatible “No en” en la lista de deseos de las sesiones de los "
-"visitantes"
+"No es posible utilizar la operación «No en» con los visitantes que tienen "
+"charlas en favoritos"
 
 #. module: website_event_track
 #: model_terms:event.track,description:website_event_track.event_7_track_6
 msgid ""
-"Use these simple steps to easily haul LONG lumber in a short box pickup truck.  A dose of carpenter's\n"
-"    ingenuity along with a couple boards, a sturdy strap and a few screws are all I use to easily haul\n"
-"    long boards from the lumberyard to the Next Level Carpentry shop or jobsite."
+"Use these simple steps to easily haul LONG lumber in a short box pickup "
+"truck.  A dose of carpenter's\n"
+"    ingenuity along with a couple boards, a sturdy strap and a few screws "
+"are all I use to easily haul\n"
+"    long boards from the lumberyard to the Next Level Carpentry shop or "
+"jobsite."
 msgstr ""
-"Siga estos sencillos pasos para transportar fácilmente tablas LARGAS en una camioneta con compartimiento pequeño. Lo único que necesito\n"
-"    para transportar tablas largas desde el aserradero hasta el taller de Next Level Carpentry o el lugar de trabajo es\n"
-"    una dosis de ingenio de carpintero junto con un par de tablas, una correa resistente y unos cuantos tornillos"
+"Siga estos sencillos pasos para transportar fácilmente tablas LARGAS en una "
+"camioneta con compartimiento pequeño. Lo único que necesito\n"
+"    para transportar tablas largas desde el aserradero hasta el taller de "
+"Next Level Carpentry o el lugar de trabajo es\n"
+"    una dosis de ingenio de carpintero junto con un par de tablas, una "
+"correa resistente y unos cuantos tornillos"
 
 #. module: website_event_track
 #: model_terms:event.track,description:website_event_track.event_7_track_6
 msgid ""
-"Using a unique wrapping method for a tie down strap (NOT Bungee cords!!!) allows lumber to be\n"
-"    cinched securely WITHOUT the need to tie and untie tricky or complicated knots."
+"Using a unique wrapping method for a tie down strap (NOT Bungee cords!!!) "
+"allows lumber to be\n"
+"    cinched securely WITHOUT the need to tie and untie tricky or complicated "
+"knots."
 msgstr ""
-"Mediante el uso de un método de envoltorio exclusivo para correas de carga (¡NO cuerdas elásticas!) se permite que la madera se\n"
-"    sujete de forma segura SIN necesidad de atar y desatar nudos difíciles o complicados."
+"Mediante el uso de un método de envoltorio exclusivo para correas de carga (¡"
+"NO cuerdas elásticas!) se permite que la madera se\n"
+"    sujete de forma segura SIN necesidad de atar y desatar nudos difíciles o "
+"complicados."
+
+#. module: website_event_track
+#: model_terms:ir.ui.view,arch_db:website_event_track.res_config_settings_view_form
+msgid "Values set here are website-specific."
+msgstr ""
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.view_event_track_kanban
@@ -2411,21 +2444,20 @@ msgstr "Voz del cliente"
 #. module: website_event_track
 #: model_terms:ir.actions.act_window,help:website_event_track.website_visitor_action_from_track
 msgid "Wait for visitors to add this track to their list of favorites"
-msgstr ""
-"Esperar a que los visitantes añadan esta sesión a su lista de favoritos"
+msgstr "Esperar a que los visitantes añadan esta sesión a su lista de favoritos"
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.agenda_online
 #: model_terms:ir.ui.view,arch_db:website_event_track.tracks_main
 msgid "We could not find any track at this moment."
-msgstr "No pudimos encontrar ninguna sesión en este momento."
+msgstr "No hemos podido encontrar ninguna sesión en este momento."
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.agenda_online
 #: model_terms:ir.ui.view,arch_db:website_event_track.tracks_main
 msgid "We could not find any track matching your search for:"
 msgstr ""
-"No pudimos encontrar ninguna sesión con los términos de búsqueda que usó:"
+"No hemos podido encontrar ninguna sesión que coincida con los que buscas:"
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_proposal
@@ -2444,10 +2476,15 @@ msgid ""
 "                                audience, it will be considered for\n"
 "                                inclusion in the programme."
 msgstr ""
-"Aceptaremos un amplio rango de presentaciones, desde informes en proyectos "
-"comerciales o académicos, a tutoriales y casos de uso, mientras que la "
-"presentación sea interesante y potencialmente útil a la audiencia, será "
-"considerado para la inclusión en el programa."
+"Aceptaremos una amplia variedad de\n"
+"                                presentaciones, desde informes sobre "
+"proyectos académicos y\n"
+"                                comerciales hasta tutoriales y estudios de "
+"caso.\n"
+"                                Siempre que la presentación sea\n"
+"                                interesante y potencialmente útil para el\n"
+"                                público, se tendrá en cuenta para\n"
+"                                incluirla en el programa."
 
 #. module: website_event_track
 #. odoo-javascript
@@ -2539,7 +2576,7 @@ msgstr "De qué trata este evento"
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_proposal
 msgid "What is your talk about?"
-msgstr "¿De qué trata su charla?"
+msgstr "¿De qué trata su presentación?"
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_proposal
@@ -2548,7 +2585,7 @@ msgid ""
 "talk."
 msgstr ""
 "¿Quién será el ponente? Se lo mostraremos a los asistentes para que puedan "
-"ver su charla."
+"ver su presentación."
 
 #. module: website_event_track
 #: model:event.track,name:website_event_track.event_7_track_l3_2
@@ -2589,7 +2626,7 @@ msgid ""
 "You have to enable push notifications to get reminders for your favorite "
 "tracks."
 msgstr ""
-"Debe activar las notificaciones push para recibir recordatorios de sus "
+"Debes habilitar las notificaciones push para recibir recordatorios de tus "
 "sesiones favoritas."
 
 #. module: website_event_track
@@ -2621,7 +2658,7 @@ msgstr "p. ej. \"Sala de Conferencias Principal\""
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_content
 #: model_terms:ir.ui.view,arch_db:website_event_track.view_event_track_form
 msgid "e.g. \"This talk will be about...\""
-msgstr "p. ej., \"El tema de esta charla es...\""
+msgstr "p. ej., \"El tema de esta presentación es...\""
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.view_event_track_form
@@ -2632,7 +2669,7 @@ msgstr "p. ej. ¡Consiga el suyo ahora!"
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_view_form_quick_create
 #: model_terms:ir.ui.view,arch_db:website_event_track.view_event_track_form
 msgid "e.g. Inspiring Business Talk"
-msgstr "p. ej. charla inspiradora de negocios"
+msgstr "p. ej. presentación inspiradora de negocios"
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.view_event_track_form
@@ -2659,7 +2696,7 @@ msgstr "minutos después del inicio de la sesión"
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_confirmation_end_page_hook
 #: model_terms:ir.ui.view,arch_db:website_event_track.registration_complete
 msgid "register to your favorites talks now."
-msgstr "inscríbase en sus charlas favoritas."
+msgstr "regístrese en sus pláticas favoritas"
 
 #. module: website_event_track
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_content
@@ -2670,3 +2707,16 @@ msgstr "comienza en"
 #: model_terms:ir.ui.view,arch_db:website_event_track.event_track_content
 msgid "starts on"
 msgstr "comienza el"
+
+#. module: website_event_track
+#. odoo-javascript
+#: code:addons/website_event_track/static/src/xml/website_event_pwa.xml:0
+msgid "x"
+msgstr "x"
+
+#~ msgid ""
+#~ "<span class=\"fa fa-lg fa-globe\" title=\"Values set here are website-"
+#~ "specific.\" groups=\"website.group_multi_website\"/>"
+#~ msgstr ""
+#~ "<span class=\"fa fa-lg fa-globe\" title=\"Values set here are website-"
+#~ "specific.\" groups=\"website.group_multi_website\"/>"

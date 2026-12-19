@@ -6,23 +6,24 @@
 # Wil Odoo, 2024
 # Larissa Manderfeld, 2024
 #
-# "Larissa Manderfeld (lman)" <lman@odoo.com>, 2025.
+# "Larissa Manderfeld (lman)" <lman@odoo.com>, 2025, 2026.
+# "Noemi Pla Garcia (nopl)" <nopl@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-09-25 08:39+0000\n"
-"PO-Revision-Date: 2025-08-25 10:08+0000\n"
-"Last-Translator: \"Larissa Manderfeld (lman)\" <lman@odoo.com>\n"
+"POT-Creation-Date: 2026-12-18 17:55+0000\n"
+"PO-Revision-Date: 2026-12-15 12:51+0000\n"
+"Last-Translator: \"Noemi Pla Garcia (nopl)\" <nopl@odoo.com>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-18/"
 "mail_plugin/es/>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0)"
-" ? 1 : 2);\n"
-"X-Generator: Weblate 5.12.2\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
+"0) ? 1 : 2);\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mail_plugin
 #. odoo-javascript
@@ -196,8 +197,7 @@ msgstr "No se pudo conectar a la base de datos. Trata de entrar y salir."
 #. odoo-javascript
 #: code:addons/mail_plugin/static/src/to_translate/translations_outlook.xml:0
 msgid "Could not connect to your database. Please try again."
-msgstr ""
-"No se pudo conectar a su base de datos. Por favor, inténtalo de nuevo."
+msgstr "No se pudo conectar a su base de datos. Por favor, inténtalo de nuevo."
 
 #. module: mail_plugin
 #. odoo-javascript
@@ -267,7 +267,7 @@ msgstr "Descripción"
 #. module: mail_plugin
 #: model:ir.model.fields,field_description:mail_plugin.field_res_partner_iap__display_name
 msgid "Display Name"
-msgstr "Nombre para mostrar"
+msgstr "Nombre a mostrar"
 
 #. module: mail_plugin
 #: model:ir.model.fields,help:mail_plugin.field_res_partner_iap__iap_search_domain
@@ -327,7 +327,7 @@ msgstr "Bandeja de entrada de Gmail"
 #. module: mail_plugin
 #: model:ir.model,name:mail_plugin.model_ir_http
 msgid "HTTP Routing"
-msgstr "Enrutamiento HTTP "
+msgstr "Enrutamiento HTTP"
 
 #. module: mail_plugin
 #: model:ir.model.fields,field_description:mail_plugin.field_res_partner__iap_enrich_info
@@ -361,6 +361,15 @@ msgid "ID"
 msgstr "ID"
 
 #. module: mail_plugin
+#. odoo-python
+#: code:addons/mail_plugin/controllers/authenticate.py:0
+msgid ""
+"If you host this plugin yourself, an administrator can allow it by adding "
+"this URL, on its own line, to the system parameter (Settings > Technical > "
+"System Parameters, in developer mode):"
+msgstr ""
+
+#. module: mail_plugin
 #. odoo-javascript
 #: code:addons/mail_plugin/static/src/to_translate/translations_gmail.xml:0
 #: code:addons/mail_plugin/static/src/to_translate/translations_outlook.xml:0
@@ -372,6 +381,13 @@ msgstr "Sector"
 #: code:addons/mail_plugin/static/src/to_translate/translations_gmail.xml:0
 msgid "Invalid URL"
 msgstr "URL no válida"
+
+#. module: mail_plugin
+#. odoo-python
+#: code:addons/mail_plugin/controllers/authenticate.py:0
+msgid ""
+"It wants to receive the access code on a page that Odoo doesn't publish:"
+msgstr ""
 
 #. module: mail_plugin
 #. odoo-javascript
@@ -463,8 +479,8 @@ msgstr "No se pudo enriquecer ninguna compañía vinculada a este contacto"
 #: code:addons/mail_plugin/static/src/to_translate/translations_outlook.xml:0
 msgid "No company linked to this contact could be enriched or found in Odoo"
 msgstr ""
-"No se pudo enriquecer ni encontrar en Odoo ninguna compañía vinculada a este"
-" contacto"
+"No se pudo enriquecer ni encontrar en Odoo ninguna compañía vinculada a este "
+"contacto"
 
 #. module: mail_plugin
 #. odoo-javascript
@@ -519,6 +535,14 @@ msgstr "Token de acceso Odoo"
 #: code:addons/mail_plugin/static/src/to_translate/translations_gmail.xml:0
 msgid "Odoo Server URL"
 msgstr "URL del servidor Odoo"
+
+#. module: mail_plugin
+#. odoo-python
+#: code:addons/mail_plugin/controllers/authenticate.py:0
+msgid ""
+"Only add a URL you trust: that plugin can then access the database as any "
+"user who allows it."
+msgstr ""
 
 #. module: mail_plugin
 #: model:ir.model.constraint,message:mail_plugin.constraint_res_partner_iap_unique_partner_id
@@ -654,8 +678,7 @@ msgstr "Ocurrió un error, inténtelo de nuevo más tarde."
 #: code:addons/mail_plugin/controllers/mail_plugin.py:0
 msgid "The email of this contact is not valid and we can not enrich it"
 msgstr ""
-"El correo electrónico de este contacto no es válido y no podemos "
-"enriquecerlo"
+"El correo electrónico de este contacto no es válido y no podemos enriquecerlo"
 
 #. module: mail_plugin
 #. odoo-python
@@ -694,6 +717,12 @@ msgid ""
 msgstr ""
 "Ésta es su dirección de notificación. Busque el contacto manualmente para "
 "vincular este correo electrónico a un registro."
+
+#. module: mail_plugin
+#. odoo-python
+#: code:addons/mail_plugin/controllers/authenticate.py:0
+msgid "This mail plugin isn't allowed to connect to this database."
+msgstr ""
 
 #. module: mail_plugin
 #. odoo-python

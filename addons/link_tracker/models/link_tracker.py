@@ -119,7 +119,12 @@ class LinkTracker(models.Model):
                     attr = attr.name
                 if attr:
                     query[key] = attr
-            tracker.redirected_url = parsed.replace(query=urls.url_encode(query)).to_url()
+
+            query = urls.url_encode(query)
+            # '...' is detected as malicious by some nginx
+            # configuration, encoding it solve the issue
+            query = query.replace('...', '%2E%2E%2E')
+            tracker.redirected_url = parsed.replace(query=query).to_url()
 
     @api.model
     @api.depends('url')
@@ -205,10 +210,19 @@ class LinkTracker(models.Model):
             _logger.warning("Deprecated usage of LinkTracker.search_or_create which now expects a list of dictionaries as input.")
             vals_list = [vals_list]
 
+        def _format_field_value(obj, field_name):
+            """Empty labels ('' or False) are considered equal, as in the search domain."""
+            value = obj[field_name]
+            if isinstance(value, models.BaseModel):
+                return value.id
+            if field_name == 'label' and not value:
+                return False
+            return value
+
         def _format_key(obj):
             """Generate unique 'key' of trackers, allowing to find duplicates."""
             return tuple(
-                (field_name, obj[field_name].id if isinstance(obj[field_name], models.BaseModel) else obj[field_name])
+                (field_name, _format_field_value(obj, field_name))
                 for field_name in LINK_TRACKER_UNIQUE_FIELDS
             )
 
@@ -237,7 +251,7 @@ class LinkTracker(models.Model):
         found_trackers = self.search(expression.OR([_format_key_domain(key) for key in unique_keys]))
         key_to_trackers_map = {_format_key(tracker): tracker for tracker in found_trackers}
 
-        if len(unique_keys) != len(found_trackers):
+        if any(key not in key_to_trackers_map for key in unique_keys):
             # Create trackers for values with unique keys not found
             seen_keys = set(key_to_trackers_map.keys())
             new_trackers = self.create([

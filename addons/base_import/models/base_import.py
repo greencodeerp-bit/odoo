@@ -20,12 +20,11 @@ import os
 import re
 import requests
 
-from PIL import Image
-
 from collections import defaultdict
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.translate import _
+from odoo.tools.image import ImageProcess
 from odoo.tools.mimetypes import guess_mimetype
 from odoo.tools import config, DEFAULT_SERVER_DATE_FORMAT, DEFAULT_SERVER_DATETIME_FORMAT, parse_version
 
@@ -64,6 +63,13 @@ if xlsx:
     #
     # Ignore the check and set the relevant flags directly using lxml as we have a
     # hard dependency on it.
+    original_iterparse = getattr(etree, 'iterparse')
+
+    def iterparse(source, *args, **kwargs):
+        kwargs['resolve_entities'] = False
+        return original_iterparse(source, *args, **kwargs)
+
+    etree.iterparse = iterparse
     xlsx.ET = etree
     xlsx.ET_has_iterparse = True
     xlsx.Element_has_iter = True
@@ -318,8 +324,13 @@ class Import(models.TransientModel):
             definition_record_field = field['definition_record_field']
 
             target_model = Model.env[Model._fields[definition_record].comodel_name]
-            if not target_model.has_access('read'):  # ignore if you cannot read target_model at all
+
+            # ignore if you cannot access to the target model or the field definition
+            if not target_model.has_access('read'):
                 continue
+            if not target_model._fields[definition_record_field].is_accessible(target_model.env):
+                continue
+
             # Do not take into account the definition of archived parents,
             # we do not import archived records most of the time.
             definition_records = target_model.search_fetch(
@@ -567,7 +578,9 @@ class Import(models.TransientModel):
             return ()
 
         encoding = options.get('encoding')
+        encoding_guessed = False
         if not encoding:
+            encoding_guessed = True
             encoding = options['encoding'] = chardet.detect(csv_data)['encoding'].lower()
             # some versions of chardet (e.g. 2.3.0 but not 3.x) will return
             # utf-(16|32)(le|be), which for python means "ignore / don't strip
@@ -577,7 +590,14 @@ class Import(models.TransientModel):
             if bom and csv_data.startswith(bom):
                 encoding = options['encoding'] = encoding[:-2]
 
-        csv_text = csv_data.decode(encoding)
+        try:
+            csv_text = csv_data.decode(encoding)
+        except UnicodeDecodeError as exc:
+            if encoding_guessed:
+                msg = _("There was an issue decoding the file using encoding “%s”.\nThis encoding was automatically detected.", encoding)
+            else:
+                msg = _("There was an issue decoding the file using encoding “%s”.\nThis encoding was manually selected.", encoding)
+            raise ImportValidationError(msg) from exc
 
         separator = options.get('separator')
         if not separator:
@@ -1277,8 +1297,8 @@ class Import(models.TransientModel):
                 index = import_fields.index(name)
                 self._parse_date_from_data(data, index, name, field['type'], options)
             # Check if the field is in import_field and is a relational (followed by /)
-            # Also verify that the field name exactly match the import_field at the correct level.
-            elif any(name + '/' in import_field and name == import_field.split('/')[prefix.count('/')] for import_field in import_fields):
+            # Also verify that an import_field starts with the full path of the field, at any level.
+            elif field.get('relation') and any(import_field.startswith(name + '/') for import_field in import_fields):
                 # Recursive call with the relational as new model and add the field name to the prefix
                 self._parse_import_data_recursive(field['relation'], name + '/', data, import_fields, options)
             elif field['type'] in ('float', 'monetary') and name in import_fields:
@@ -1378,14 +1398,7 @@ class Import(models.TransientModel):
                         field=field
                     )
 
-            image = Image.open(io.BytesIO(content))
-            w, h = image.size
-            if w * h > 42e6:  # Nokia Lumia 1020 photo resolution
-                raise ImportValidationError(
-                    _("Image size excessive, imported images must be smaller than 42 million pixel"),
-                    field=field
-                )
-
+            ImageProcess(bytes(content), verify_resolution=True)
             return base64.b64encode(content)
         except Exception as e:
             _logger.warning(e, exc_info=True)
@@ -1450,7 +1463,7 @@ class Import(models.TransientModel):
             import_skip_records=options.get('import_skip_records', []),
             _import_limit=import_limit)
         import_result = model.load(import_fields, merged_data)
-        _logger.info('done')
+        _logger.info('done importing data into model: %s', model._name)
 
         # If transaction aborted, RELEASE SAVEPOINT is going to raise
         # an InternalError (ROLLBACK should work, maybe). Ignore that.
@@ -1462,6 +1475,7 @@ class Import(models.TransientModel):
             self.pool.clear_all_caches()
             # don't propagate to other workers since it was rollbacked
             self.pool.reset_changes()
+            _logger.info('Previous import was a dry/test run, changes were reset')
 
         # Insert/Update mapping columns when import complete successfully
         if import_result['ids'] and options.get('has_headers'):
@@ -1509,7 +1523,7 @@ class Import(models.TransientModel):
             if any(name + '/' in import_field and name == import_field.split('/')[prefix.count('/')] for import_field in import_fields):
                 # Recursive call with the relational as new model and add the field name to the prefix
                 binary_filenames = self._extract_binary_filenames(import_fields, data, field.comodel_name, name + '/', binary_filenames)
-            elif field.type == 'binary' and field.attachment and any(f in name for f in IMAGE_FIELDS) and name in import_fields:
+            elif field.type == 'binary' and field.attachment and name in import_fields:
                 index = import_fields.index(name)
                 for line in data:
                     filename = None
@@ -1714,6 +1728,7 @@ def check_patterns(patterns, values):
 def to_re(pattern):
     """ cut down version of TimeRE converting strptime patterns to regex
     """
+    pattern = re.sub(r"([\\.^$*+?\(\){}\[\]|])", r"\\\1", pattern)
     pattern = re.sub(r'\s+', r'\\s+', pattern)
     pattern = re.sub('%([a-z])', _replacer, pattern, flags=re.IGNORECASE)
     pattern = '^' + pattern + '$'

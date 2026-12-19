@@ -194,6 +194,20 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
                 "Amount currency of %s is incorrect" % account.name,
             )
 
+    def create_move_payment(self, move, payment_amount, with_outstanding_account=False, **wizard_vals):
+        payment = self.env['account.payment.register'].with_context(
+            active_model='account.move',
+            active_ids=move.ids,
+        ).create({
+            'amount': payment_amount,
+            'payment_method_line_id':
+                self.company_data['default_journal_bank'].inbound_payment_method_line_ids.filtered_domain([
+                    ('payment_account_id', '!=' if with_outstanding_account else "=", False),
+                ])[0].id,
+            **wizard_vals,
+        })._create_payments()
+        return payment
+
     # -------------------------------------------------------------------------
     # Test creation of account.partial.reconcile/account.full.reconcile
     # during the reconciliation.
@@ -420,6 +434,23 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
             {'amount_residual': 0.0,        'amount_residual_currency': 0.0,    'reconciled': True},
             {'amount_residual': 0.0,        'amount_residual_currency': 0.0,    'reconciled': True},
         ])
+
+    def test_reconcile_lines_zero_amount_currency_line_dated_after(self):
+        """ Test that a line having nothing in foreign currency is matched even if dated after the other lines,
+        instead of creating an exchange difference and leaving this line open.
+        """
+        currency = self.other_currency
+
+        line_1 = self.create_line_for_reconciliation(-125.0, -100.0, currency, '2017-01-01')
+        line_2 = self.create_line_for_reconciliation(111.11, 100.0, currency, '2017-01-01')
+        line_3 = self.create_line_for_reconciliation(13.89, 0.0, currency, '2017-02-01')
+        amls = line_1 + line_2 + line_3
+
+        amls.reconcile()
+
+        self.assertTrue(amls.full_reconcile_id)
+        self.assertFalse(amls.full_reconcile_id.exchange_move_id)
+        self.assertRecordValues(amls, [{'amount_residual': 0.0, 'amount_residual_currency': 0.0, 'reconciled': True}] * 3)
 
     def test_reconcile_lines_corner_case_3_zero_balance_one_foreign_currency(self):
         """ Test the special case when one line (credit) has a zero residual amount in company currency probably due to
@@ -1142,6 +1173,7 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
     def test_reconcile_one_foreign_currency_fallback_company_currency(self):
         comp_curr = self.company_data['currency']
         foreign_curr = self.other_currency_3
+        foreign_curr.rounding = 0.001   # to be able to check the amounts up to the 3rd digit
 
         line_1 = self.create_line_for_reconciliation(-10.0, -10.0, comp_curr, '2017-01-01')
         line_2 = self.create_line_for_reconciliation(1000000.0, 100.0, foreign_curr, '2017-01-01')
@@ -3042,6 +3074,8 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
 
         self.assertFullReconcile(receivable_lines_1.full_reconcile_id, receivable_lines_1)
         self.assertEqual(len(tax_cash_basis_moves), 2)
+
+        caba_base_name = f'{cash_basis_move.name} - {payment_move.name}'
         self.assertRecordValues(tax_cash_basis_moves[0].line_ids, [
             # Base amount of tax_1 & tax_2:
             {'debit': 8.33,     'credit': 0.0,      'account_id': self.cash_basis_base_account.id},
@@ -3064,6 +3098,11 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
             {'debit': 0.0,      'credit': 0.0,      'account_id': self.cash_basis_transfer_account.id},
             {'debit': 0.0,      'credit': 0.0,      'account_id': self.tax_account_2.id},
         ])
+        caba_base_lines = tax_cash_basis_moves.line_ids.filtered(lambda l: l.account_id.id == self.cash_basis_base_account.id)
+        self.assertTrue(
+            all(name == caba_base_name for name in caba_base_lines.mapped('name')),
+            'All cash basis basis base journal items should have the name of the moves that triggered them'
+        )
 
         self.assertAmountsGroupByAccount([
             # Account                               Balance     Amount Currency
@@ -3118,6 +3157,11 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
             {'debit': 0.0,      'credit': 0.0,      'account_id': self.cash_basis_transfer_account.id},
             {'debit': 0.0,      'credit': 0.0,      'account_id': self.tax_account_2.id},
         ])
+        caba_base_lines = tax_cash_basis_moves.line_ids.filtered(lambda l: l.account_id.id == self.cash_basis_base_account.id)
+        self.assertTrue(
+            all(name == caba_base_name for name in caba_base_lines.mapped('name')),
+            'All cash basis basis base journal items should have the name of the moves that triggered them'
+        )
 
         self.assertAmountsGroupByAccount([
             # Account                               Balance     Amount Currency
@@ -3148,6 +3192,11 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
             {'debit': 0.0,      'credit': 0.0,      'account_id': self.cash_basis_transfer_account.id},
             {'debit': 0.0,      'credit': 0.0,      'account_id': self.tax_account_2.id},
         ])
+        caba_base_lines = tax_cash_basis_moves.line_ids.filtered(lambda l: l.account_id.id == self.cash_basis_base_account.id)
+        self.assertTrue(
+            all(name == caba_base_name for name in caba_base_lines.mapped('name')),
+            'All cash basis basis base journal items should have the name of the moves that triggered them'
+        )
 
         self.assertRecordValues(payable_lines_1.full_reconcile_id.exchange_move_id.line_ids, [
             {'account_id': self.tax_account_2.id,               'debit': 0.0,   'credit': 0.01, 'tax_ids': [],          'tax_line_id': self.cash_basis_tax_tiny_amount.id},
@@ -3246,7 +3295,7 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
         })
 
         (cash_basis_move + payment_move).action_post()
-
+        caba_base_name = f'{cash_basis_move.name} - {payment_move.name}'
         # Initial amounts by accounts:
 
         self.assertAmountsGroupByAccount([
@@ -3290,6 +3339,11 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
             {'debit': 0.0,      'credit': 0.0,      'amount_currency': 0.003,   'currency_id': currency_id,     'account_id': self.cash_basis_transfer_account.id},
             {'debit': 0.0,      'credit': 0.0,      'amount_currency': -0.003,  'currency_id': currency_id,     'account_id': self.tax_account_2.id},
         ])
+        caba_base_lines = tax_cash_basis_moves.line_ids.filtered(lambda l: l.account_id.id == self.cash_basis_base_account.id)
+        self.assertTrue(
+            all(name == caba_base_name for name in caba_base_lines.mapped('name')),
+            'All cash basis basis base journal items should have the name of the moves that triggered them'
+        )
 
         caba_transition_lines_1 = tax_cash_basis_moves.line_ids.filtered(lambda x: x.account_id == self.cash_basis_transfer_account)
         caba_transition_exchange_moves_1 = caba_transition_lines_1.matched_credit_ids.exchange_move_id
@@ -3356,6 +3410,11 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
             {'debit': 0.0,      'credit': 0.0,      'amount_currency': 0.003,   'currency_id': currency_id,     'account_id': self.cash_basis_transfer_account.id},
             {'debit': 0.0,      'credit': 0.0,      'amount_currency': -0.003,  'currency_id': currency_id,     'account_id': self.tax_account_2.id},
         ])
+        caba_base_lines = tax_cash_basis_moves.line_ids.filtered(lambda l: l.account_id.id == self.cash_basis_base_account.id)
+        self.assertTrue(
+            all(name == caba_base_name for name in caba_base_lines.mapped('name')),
+            'All cash basis basis base journal items should have the name of the moves that triggered them'
+        )
 
         caba_transition_lines_2 = tax_cash_basis_moves.line_ids.filtered(lambda x: x.account_id == self.cash_basis_transfer_account)
         caba_transition_exchange_moves_2 = caba_transition_lines_2.matched_credit_ids.exchange_move_id
@@ -3402,6 +3461,12 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
             {'debit': 0.0,      'credit': 0.0,      'amount_currency': 0.0,     'currency_id': currency_id,     'account_id': self.cash_basis_transfer_account.id},
             {'debit': 0.0,      'credit': 0.0,      'amount_currency': 0.0,     'currency_id': currency_id,     'account_id': self.tax_account_2.id},
         ])
+        caba_base_lines = tax_cash_basis_moves.line_ids.filtered(lambda l: l.account_id.id == self.cash_basis_base_account.id)
+        self.assertTrue(
+            all(name == caba_base_name for name in caba_base_lines.mapped('name')),
+            'All cash basis basis base journal items should have the name of the moves that triggered them'
+        )
+
 
         self.assertRecordValues(payable_lines_1.full_reconcile_id.exchange_move_id.line_ids, [
             {'account_id': self.cash_basis_base_account.id,     'debit': 0.0,   'credit': 0.0,      'amount_currency': -0.001,   'tax_ids': taxes.ids,   'tax_line_id': False},
@@ -3848,9 +3913,11 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
             .filtered(lambda x: x.account_id.account_type == 'asset_receivable')\
             .reconcile()
 
+        invoice_caba_base_name = f'{invoice.name} - {refund.name}'
+        invoice_caba_moves = self._get_caba_moves(invoice)
         # Check the cash basis moves
         self.assertRecordValues(
-            self.env['account.move'].search([('tax_cash_basis_origin_move_id', '=', invoice.id)]).line_ids,
+            invoice_caba_moves.line_ids,
             [
                 {
                     'debit': 200,
@@ -3890,9 +3957,16 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
                 },
             ]
         )
+        caba_base_lines = invoice_caba_moves.line_ids.filtered(lambda l: l.account_id.id == self.cash_basis_base_account.id)
+        self.assertTrue(
+            all(name == invoice_caba_base_name for name in caba_base_lines.mapped('name')),
+            'All cash basis basis base journal items should have the name of the moves that triggered them'
+        )
 
+        refund_caba_base_name = f'{refund.name} - {invoice.name}'
+        refund_caba_moves = self._get_caba_moves(refund)
         self.assertRecordValues(
-            self.env['account.move'].search([('tax_cash_basis_origin_move_id', '=', refund.id)]).line_ids,
+            refund_caba_moves.line_ids,
             [
                 {
                     'debit': 0,
@@ -3932,7 +4006,11 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
                 },
             ]
         )
-
+        refund_caba_base_lines = refund_caba_moves.line_ids.filtered(lambda l: l.account_id.id == self.cash_basis_base_account.id)
+        self.assertTrue(
+            all(name == refund_caba_base_name for name in refund_caba_base_lines.mapped('name')),
+            'All cash basis basis base journal items should have the name of the moves that triggered them'
+        )
         # Check the exchange difference move, to be sure no cash basis rounding data was added into it
         self.assertRecordValues(
             invoice.line_ids.filtered(lambda x: x.account_id.account_type == 'asset_receivable').matched_credit_ids.exchange_move_id.line_ids,
@@ -4005,7 +4083,6 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
         })
 
         (invoice_move + payment_move).action_post()
-
         receivable_lines = (invoice_move + payment_move).line_ids\
             .filtered(lambda line: line.account_id == self.extra_receivable_account_1)
         receivable_lines.reconcile()
@@ -4015,6 +4092,13 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
 
         self.assertFullReconcile(receivable_lines.full_reconcile_id, receivable_lines)
         self.assertEqual(len(tax_cash_basis_moves), 1)
+        caba_base_name = f'{invoice_move.name} - {payment_move.name}'
+
+        caba_base_lines = tax_cash_basis_moves.line_ids.filtered(lambda l: l.account_id.id == self.cash_basis_base_account.id)
+        self.assertTrue(
+            all(name == caba_base_name for name in caba_base_lines.mapped('name')),
+            'All cash basis basis base journal items should have the name of the moves that triggered them'
+        )
 
         # == Check the reconciliation of invoice with tax cash basis journal entry.
         # /!\ We make the assumption the tax cash basis journal entry is well created.
@@ -4031,6 +4115,11 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
         # == Check the reconciliation after the reverse ==
 
         tax_cash_basis_move_reverse = tax_cash_basis_move._reverse_moves(cancel=True)
+        reverse_caba_base_lines = tax_cash_basis_move_reverse.line_ids.filtered(lambda l: l.account_id.id == self.cash_basis_base_account.id)
+        self.assertTrue(
+            all(name == caba_base_name for name in reverse_caba_base_lines.mapped('name')),
+            'The reversal of the cash basis basis base journal items should have the name of the moves that triggered the originals'
+        )
 
         self.assertFullReconcile(receivable_lines.full_reconcile_id, receivable_lines)
 
@@ -4957,6 +5046,48 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
         ]
         self.assertRecordValues(caba_move.line_ids, expected_values)
 
+    def test_cash_basis_base_account_not_most_frequent_account(self):
+        """ Test that the lines of the cash basis entries on the cash basis base account are ignored when
+        looking for the most frequent account of a partner.
+        """
+        self.env.company.tax_exigibility = True
+        tax_account = self.company_data['default_account_tax_sale']
+        tax = self.env['account.tax'].create({
+            'name': 'cash basis 15%',
+            'amount': 15.0,
+            'tax_exigibility': 'on_payment',
+            'cash_basis_transition_account_id': self.copy_account(tax_account).id,
+            'invoice_repartition_line_ids': [
+                Command.create({'repartition_type': 'base'}),
+                Command.create({'repartition_type': 'tax', 'account_id': tax_account.id}),
+            ],
+            'refund_repartition_line_ids': [
+                Command.create({'repartition_type': 'base'}),
+                Command.create({'repartition_type': 'tax', 'account_id': tax_account.id}),
+            ],
+        })
+        partner = self.env['res.partner'].create({'name': 'Cash basis partner'})
+        invoice = self.env['account.move'].create({
+            'move_type': 'out_invoice',
+            'partner_id': partner.id,
+            'invoice_date': fields.Date.today(),
+            'invoice_line_ids': [Command.create({
+                'price_unit': 300.0,
+                'account_id': self.revenue_account.id,
+                'tax_ids': [Command.set(tax.ids)],
+            })],
+        })
+        invoice.action_post()
+        for amount in (100.0, 100.0):
+            self.env['account.payment.register'].with_context(active_model='account.move', active_ids=invoice.ids).create({
+                'amount': amount,
+            })._create_payments()
+
+        self.assertEqual(
+            self.env['account.account']._get_most_frequent_account_for_partner(self.env.company.id, partner.id, 'out_invoice'),
+            self.revenue_account.id,
+        )
+
     def test_cash_basis_full_refund(self):
         """ Ensure the caba entry and the exchange difference journal entry for caba are not created in case of full
         refund.
@@ -5015,6 +5146,25 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
         (line_1 + line_4).reconcile()
         self.assertRegex(line_1.matching_number, r'^\d+')
         self.assertTrue(line_1.full_reconcile_id)
+
+    def test_reconcile_import_same_matching_different_account(self):
+        """Test that matching upon posting does not clear other same import matching not reconciled yet"""
+        comp_curr = self.company_data['currency']
+
+        line_1 = self.create_line_for_reconciliation(100.0, 100.0, comp_curr, '2016-01-01', self.receivable_account)
+        line_2 = self.create_line_for_reconciliation(-100.0, -100.0, comp_curr, '2016-01-01', self.receivable_account)
+        line_3 = self.create_line_for_reconciliation(200.0, 200.0, comp_curr, '2016-01-01', self.extra_receivable_account_1)
+        line_4 = self.create_line_for_reconciliation(-200.0, -200.0, comp_curr, '2016-01-01', self.extra_receivable_account_1)
+        (line_1 + line_2 + line_3 + line_4).move_id.button_draft()
+        (line_1 + line_2 + line_3 + line_4).matching_number = '11111'  # Will be converted to a temporary number
+        # posting triggers the matching of the imported values
+        (line_1 + line_2).move_id.action_post()
+        self.assertRegex(line_1.matching_number, r'^\d+')
+        self.assertTrue(line_1.full_reconcile_id)
+        # reconciliation of line 1 and 2 should not remove import matching on line 3 and 4
+        self.assertEqual(line_3.matching_number, 'I11111')
+        (line_3 + line_4).move_id.action_post()
+        self.assertTrue(line_3.full_reconcile_id)
 
     def test_reconcile_payment_custom_rate(self):
         """When reconciling a payment we want to take the accounting rate and not the odoo rate.
@@ -5486,19 +5636,6 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
             'payment_method_id': self.env.ref('account.account_payment_method_manual_in').id,
         })
         with patch.object(self.env.registry['account.move'], '_get_invoice_in_payment_state', return_value='in_payment'):
-            def create_move_payment(move, payment_amount, with_outstanding_account=False):
-                payment = self.env['account.payment.register'].with_context(
-                    active_model='account.move',
-                    active_ids=move.ids
-                ).create({
-                    'amount': payment_amount,
-                    'payment_method_line_id': self.company_data['default_journal_bank'].inbound_payment_method_line_ids.filtered_domain([
-                        ('payment_account_id', '!=' if with_outstanding_account else "=", False),
-                    ])[0].id,
-                })._create_payments()
-                self.assertEqual(payment.state, 'in_process')
-                return payment
-
             def reconcile_move(move, transaction_amount, balance=None, date='2023-09-30', currency=None, lines_filter=None):
                 lines_filter = lines_filter or (lambda l: l.account_id.account_type in ('asset_receivable', 'liability_payable'))
                 move_line = move.line_ids.filtered(lines_filter)[0]
@@ -5508,16 +5645,20 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
                 amls.reconcile()
 
             vendor_bill = self.init_invoice(move_type='in_invoice', amounts=[1000], post=True)
-            payment = create_move_payment(vendor_bill, 10)
+            payment = self.create_move_payment(vendor_bill, 10)
+            self.assertEqual(payment.state, 'in_process')
             reconcile_move(vendor_bill, -12)
             self.assertEqual(payment.state, 'in_process')
             reconcile_move(vendor_bill, -10)
             self.assertEqual(payment.state, 'paid')
 
             customer_invoice = self.init_invoice(move_type='out_invoice', amounts=[400], post=True)
-            payment1 = create_move_payment(customer_invoice, 200)
-            payment2 = create_move_payment(customer_invoice, 50)
-            payment3 = create_move_payment(customer_invoice, 10)
+            payment1 = self.create_move_payment(customer_invoice, 200)
+            self.assertEqual(payment1.state, 'in_process')
+            payment2 = self.create_move_payment(customer_invoice, 50)
+            self.assertEqual(payment2.state, 'in_process')
+            payment3 = self.create_move_payment(customer_invoice, 10)
+            self.assertEqual(payment3.state, 'in_process')
             reconcile_move(customer_invoice, 50)
             self.assertEqual(payment1.state, 'in_process')
             self.assertEqual(payment2.state, 'paid')
@@ -5525,9 +5666,12 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
 
             foreign_currency = self.other_currency_2
             customer_invoice_foreign = self.init_invoice(move_type='out_invoice', amounts=[200], post=True, currency=foreign_currency)
-            payment1 = create_move_payment(customer_invoice_foreign, 30)
-            payment2 = create_move_payment(customer_invoice_foreign, 60)
-            payment3 = create_move_payment(customer_invoice_foreign, 15)
+            payment1 = self.create_move_payment(customer_invoice_foreign, 30)
+            self.assertEqual(payment1.state, 'in_process')
+            payment2 = self.create_move_payment(customer_invoice_foreign, 60)
+            self.assertEqual(payment2.state, 'in_process')
+            payment3 = self.create_move_payment(customer_invoice_foreign, 15)
+            self.assertEqual(payment3.state, 'in_process')
             reconcile_move(customer_invoice_foreign, 30, 15)
             self.assertEqual(payment1.state, 'paid')
             self.assertEqual(payment2.state, 'in_process')
@@ -5535,17 +5679,22 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
 
             foreign_currency2 = self.other_currency
             customer_invoice_different_currencies = self.init_invoice(move_type='out_invoice', amounts=[100], post=True)
-            payment1 = create_move_payment(customer_invoice_different_currencies, 5)
-            payment2 = create_move_payment(customer_invoice_different_currencies, 10)
-            payment3 = create_move_payment(customer_invoice_different_currencies, 20)
+            payment1 = self.create_move_payment(customer_invoice_different_currencies, 5)
+            self.assertEqual(payment1.state, 'in_process')
+            payment2 = self.create_move_payment(customer_invoice_different_currencies, 10)
+            self.assertEqual(payment2.state, 'in_process')
+            payment3 = self.create_move_payment(customer_invoice_different_currencies, 20)
+            self.assertEqual(payment3.state, 'in_process')
             reconcile_move(customer_invoice_different_currencies, 10, currency=foreign_currency2)
             self.assertEqual(payment1.state, 'paid')
             self.assertEqual(payment2.state, 'in_process')
             self.assertEqual(payment3.state, 'in_process')
 
             customer_invoice_outstanding = self.init_invoice(move_type='out_invoice', amounts=[300], post=True)
-            payment1 = create_move_payment(customer_invoice_outstanding, 12, True)
-            payment2 = create_move_payment(customer_invoice_outstanding, 12)
+            payment1 = self.create_move_payment(customer_invoice_outstanding, 12, True)
+            self.assertEqual(payment1.state, 'in_process')
+            payment2 = self.create_move_payment(customer_invoice_outstanding, 12)
+            self.assertEqual(payment2.state, 'in_process')
             reconcile_move(customer_invoice_outstanding, 12)
             reconcile_move(customer_invoice_outstanding, 12)
             self.assertEqual(payment1.state, 'in_process')
@@ -5648,3 +5797,141 @@ class TestAccountMoveReconcile(AccountTestInvoicingCommon):
             {'amount': 1001.0, 'debit_move_id': line_2.id, 'credit_move_id': line_5.id},
             {'amount': 1002.0, 'debit_move_id': line_3.id, 'credit_move_id': line_4.id},
         ])
+
+    def test_matched_payment_ids_unreconcile_payment(self):
+        """ Unreconciling a payment from an invoice removes the Many2many link between them
+        (`matched_payment_ids` on the invoice, `invoice_ids` on the payment). """
+        invoice_1, invoice_2 = [self._create_invoice_one_line(price_unit=1000, date='2024-01-01', post=True) for _ in range(2)]
+
+        # Payment created from Invoice 1, unreconciled from the payment widget, then reconciled with Invoice 2
+        payment = self.create_move_payment(invoice_1, 500, with_outstanding_account=True)
+        self.assertRecordValues(invoice_1 | invoice_2, [
+            {'matched_payment_ids': payment.ids, 'reconciled_payment_ids': payment.ids},
+            {'matched_payment_ids': [], 'reconciled_payment_ids': []},
+        ])
+        self.assertEqual(payment.reconciled_invoice_ids, invoice_1)
+
+        invoice_1.js_remove_outstanding_partial((invoice_1.line_ids.matched_debit_ids | invoice_1.line_ids.matched_credit_ids).id)
+        self.assertRecordValues(invoice_1, [{'matched_payment_ids': [], 'reconciled_payment_ids': []}])
+        self.assertFalse(payment.reconciled_invoice_ids)
+
+        _liquidity_lines, counterpart_lines, _writeoff_lines = payment._seek_for_lines()
+        invoice_2.js_assign_outstanding_line(counterpart_lines.id)
+        self.assertRecordValues(invoice_1 | invoice_2, [
+            {'reconciled_payment_ids': []},
+            {'reconciled_payment_ids': payment.ids},
+        ])
+        self.assertEqual(payment.reconciled_invoice_ids, invoice_2)
+
+    def test_matched_payment_ids_unreconcile_grouped_payment(self):
+        """ Unreconciling a grouped payment from one invoice only removes the Many2many link with this invoice
+        (`matched_payment_ids` on the invoice, `invoice_ids` on the payment). """
+        invoice_a, invoice_b = [self._create_invoice_one_line(price_unit=price_unit, date='2024-01-01', post=True) for price_unit in (200, 300)]
+
+        grouped_payment = self.create_move_payment(invoice_a | invoice_b, 500, with_outstanding_account=True, group_payment=True)
+        self.assertRecordValues(invoice_a | invoice_b, [
+            {'matched_payment_ids': grouped_payment.ids, 'reconciled_payment_ids': grouped_payment.ids},
+            {'matched_payment_ids': grouped_payment.ids, 'reconciled_payment_ids': grouped_payment.ids},
+        ])
+
+        # Unreconciled from Invoice A only: only the link with Invoice A is removed
+        invoice_a.line_ids.filtered(lambda l: l.display_type == 'payment_term').remove_move_reconcile()
+        self.assertRecordValues(invoice_a | invoice_b, [
+            {'matched_payment_ids': [], 'reconciled_payment_ids': []},
+            {'matched_payment_ids': grouped_payment.ids, 'reconciled_payment_ids': grouped_payment.ids},
+        ])
+        self.assertEqual(grouped_payment.reconciled_invoice_ids, invoice_b)
+
+    def test_matched_payment_ids_unreconcile_one_installment(self):
+        """ The Many2many link between an invoice and a payment (`matched_payment_ids` on the invoice, `invoice_ids` on
+        the payment) is kept as long as they are still reconciled through another partial. """
+        invoice = self._create_invoice_one_line(price_unit=1000, partner_id=self.partner_b.id, date='2024-01-01', post=True)
+        installment_lines = invoice.line_ids.filtered(lambda l: l.display_type == 'payment_term')
+        self.assertEqual(len(installment_lines), 2)
+
+        payment = self.create_move_payment(invoice, 1000, with_outstanding_account=True)
+        self.assertEqual(len(installment_lines.matched_credit_ids), 2)
+        self.assertRecordValues(invoice, [{'matched_payment_ids': payment.ids, 'reconciled_payment_ids': payment.ids}])
+
+        # Unreconciled from the first installment only: still reconciled through the second one, the link is kept
+        installment_lines[0].remove_move_reconcile()
+        self.assertRecordValues(invoice, [{'matched_payment_ids': payment.ids, 'reconciled_payment_ids': payment.ids}])
+        self.assertEqual(payment.reconciled_invoice_ids, invoice)
+
+        # Unreconciled from the second installment as well: the link is removed
+        installment_lines[1].remove_move_reconcile()
+        self.assertRecordValues(invoice, [{'matched_payment_ids': [], 'reconciled_payment_ids': []}])
+        self.assertFalse(payment.reconciled_invoice_ids)
+
+    def test_matched_payment_ids_unreconcile_draft_payment(self):
+        """ Resetting a payment to draft removes its reconciliation, and so the Many2many links with all its invoices
+        (`matched_payment_ids` on the invoices, `invoice_ids` on the payment). """
+        invoice_a, invoice_b = [self._create_invoice_one_line(price_unit=price_unit, date='2024-01-01', post=True) for price_unit in (200, 300)]
+
+        grouped_payment = self.create_move_payment(invoice_a | invoice_b, 500, with_outstanding_account=True, group_payment=True)
+        self.assertRecordValues(invoice_a | invoice_b, [
+            {'matched_payment_ids': grouped_payment.ids, 'reconciled_payment_ids': grouped_payment.ids},
+            {'matched_payment_ids': grouped_payment.ids, 'reconciled_payment_ids': grouped_payment.ids},
+        ])
+
+        # Reset to draft: no invoice is linked anymore
+        grouped_payment.action_draft()
+        self.assertRecordValues(invoice_a | invoice_b, [
+            {'matched_payment_ids': [], 'reconciled_payment_ids': []},
+            {'matched_payment_ids': [], 'reconciled_payment_ids': []},
+        ])
+        self.assertFalse(grouped_payment.reconciled_invoice_ids)
+
+    def test_matched_payment_ids_unreconcile_entry(self):
+        """ Unreconciling a payment from a journal entry paid from its journal items (e.g. a payslip) removes the Many2many
+        link between them (`matched_payment_ids` on the entry, `invoice_ids` on the payment). """
+        entry = self.env['account.move'].create({
+            'move_type': 'entry',
+            'date': '2024-01-01',
+            'line_ids': [
+                Command.create({
+                    'account_id': self.company_data['default_account_receivable'].id,
+                    'partner_id': self.partner_a.id,
+                    'balance': 100.0,
+                }),
+                Command.create({
+                    'account_id': self.company_data['default_account_revenue'].id,
+                    'balance': -100.0,
+                }),
+            ],
+        })
+        entry.action_post()
+        receivable_line = entry.line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable')
+
+        payment = self.env['account.payment.register'].with_context(
+            active_model='account.move.line',
+            active_ids=receivable_line.ids,
+        ).create({
+            'payment_method_line_id': self.company_data['default_journal_bank'].inbound_payment_method_line_ids.filtered('payment_account_id')[0].id,
+        })._create_payments()
+        self.assertRecordValues(entry, [{'matched_payment_ids': payment.ids, 'reconciled_payment_ids': payment.ids}])
+
+        # Unreconciled from the journal items: the link is removed
+        receivable_line.remove_move_reconcile()
+        self.assertRecordValues(entry, [{'matched_payment_ids': [], 'reconciled_payment_ids': []}])
+
+    def test_matched_payment_ids_unreconcile_without_move(self):
+        """ The Many2many link with a payment without journal entry (`matched_payment_ids` on the invoice,
+        `invoice_ids` on the payment) is kept when the invoice is unreconciled from a credit note. """
+        invoice = self._create_invoice_one_line(price_unit=500, date='2024-01-01', post=True)
+
+        # No outstanding account, so no journal entry on the payment
+        self.company_data['default_journal_bank'].inbound_payment_method_line_ids += self.env['account.payment.method.line'].create({
+            'name': 'Manual without outstanding',
+            'payment_method_id': self.env.ref('account.account_payment_method_manual_in').id,
+        })
+        with patch.object(self.env.registry['account.move'], '_get_invoice_in_payment_state', lambda _: 'in_payment'):
+            payment = self.create_move_payment(invoice, 500)
+        self.assertFalse(payment.move_id)
+
+        # Credit note applied on the invoice then removed: the link with the payment is kept
+        credit_note = self._create_invoice_one_line(move_type='out_refund', price_unit=100, date='2024-01-01', post=True)
+        (invoice + credit_note).line_ids.filtered(lambda l: l.display_type == 'payment_term').reconcile()
+        credit_note.line_ids.remove_move_reconcile()
+        self.assertRecordValues(invoice, [{'matched_payment_ids': payment.ids, 'reconciled_payment_ids': payment.ids}])
+        self.assertEqual(payment.reconciled_invoice_ids, invoice)

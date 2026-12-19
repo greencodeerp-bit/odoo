@@ -49,6 +49,13 @@ class LeadTest(models.Model):
             else:
                 record.deadline = record.create_date + relativedelta.relativedelta(days=3)
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        leads = super().create(vals_list)
+        if self.env.context.get('test_base_automation_read_stage_on_create'):
+            leads.mapped('stage_id')
+        return leads
+
     def write(self, vals):
         result = super().write(vals)
         # force recomputation of field 'deadline' via 'employee': the action
@@ -108,12 +115,29 @@ class Task(models.Model):
         'test_base_automation.project',
         compute='_compute_project_id', recursive=True, store=True, readonly=False,
     )
+    allocated_hours = fields.Float()
+    trigger_hours = fields.Float("Save time to trigger effective hours")
+    remaining_hours = fields.Float("Time Remaining", compute='_compute_remaining_hours', store=True, readonly=True, help="Number of allocated hours minus the number of hours spent.")
+    effective_hours = fields.Float("Time Spent", compute='_compute_effective_hours', compute_sudo=True, store=True)
 
     @api.depends('parent_id.project_id')
     def _compute_project_id(self):
         for task in self:
             if not task.project_id:
                 task.project_id = task.parent_id.project_id
+
+    @api.depends('trigger_hours')
+    def _compute_effective_hours(self):
+        for task in self:
+            task.effective_hours = task.trigger_hours
+
+    @api.depends('effective_hours')
+    def _compute_remaining_hours(self):
+        for task in self:
+            if not task.allocated_hours:
+                task.remaining_hours = 0.0
+            else:
+                task.remaining_hours = task.allocated_hours - task.effective_hours
 
 
 class Stage(models.Model):
@@ -129,6 +153,21 @@ class LeadThread(models.Model):
     _inherit = ["base.automation.lead.test", "mail.thread"]
     _name = "base.automation.lead.thread.test"
     _description = "Threaded Lead Test"
+
+
+class ReadOnlyTest(models.Model):
+    _name = "base.automation.readonly.test"
+    _description = "Automated Rule Read-Only Test"
+
+    name = fields.Char()
+    tag_id = fields.Many2one('test_base_automation.tag')
+    tag_name = fields.Char(compute='_compute_tag_name', store=True, compute_sudo=False)
+    date_automation_last = fields.Datetime(readonly=True)
+
+    @api.depends('tag_id.name')
+    def _compute_tag_name(self):
+        for record in self:
+            record.tag_name = record.tag_id.name
 
 
 class ModelWithCharRecName(models.Model):

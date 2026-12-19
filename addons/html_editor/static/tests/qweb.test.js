@@ -1,11 +1,14 @@
 import { describe, expect, test } from "@odoo/hoot";
 import { click, dblclick, queryAll, queryAllTexts, queryOne, select } from "@odoo/hoot-dom";
 import { animationFrame, tick } from "@odoo/hoot-mock";
-import { setupEditor } from "./_helpers/editor";
+import { setupEditor, testEditor } from "./_helpers/editor";
 import { getContent, setSelection } from "./_helpers/selection";
 import { QWebPlugin } from "@html_editor/others/qweb_plugin";
 import { MAIN_PLUGINS } from "@html_editor/plugin_sets";
 import { dispatchClean } from "./_helpers/dispatch";
+
+import { bold, setColor, setFontSize } from "./_helpers/user_actions";
+import { unformat } from "./_helpers/format";
 
 const config = { Plugins: [...MAIN_PLUGINS, QWebPlugin] };
 describe("qweb picker", () => {
@@ -306,4 +309,301 @@ test("cleaning removes content editable", async () => {
             <t t-esc="test">Hello</t>
             <t t-raw="test">Hello</t>
         </div>`);
+});
+
+describe("toolbar visibility on contenteditable false elements", () => {
+    test("should open the toolbar when the selected t-out is contenteditable false", async () => {
+        const { el } = await setupEditor(
+            '<div contenteditable="false"><t t-out="">a[]bc</t></div>',
+            { config }
+        );
+        await dblclick("t");
+        await animationFrame();
+        expect(".o-we-toolbar").toHaveCount(1);
+        expect(getContent(el)).toBe(
+            `[<div contenteditable="false"><t t-out="" data-oe-t-inline="true" data-oe-protected="true" contenteditable="false">abc</t></div>]`
+        );
+    });
+
+    test("should open the toolbar when the selected t-field is contenteditable false", async () => {
+        const { el } = await setupEditor(
+            '<div contenteditable="false"><t t-field="">a[]bc</t></div>',
+            { config }
+        );
+        await dblclick("t");
+        await animationFrame();
+        expect(".o-we-toolbar").toHaveCount(1);
+        expect(getContent(el)).toBe(
+            `[<div contenteditable="false"><t t-field="" data-oe-t-inline="true" data-oe-protected="true" contenteditable="false">abc</t></div>]`
+        );
+    });
+
+    test("should open the toolbar when the selected t-esc is contenteditable=false", async () => {
+        const { el } = await setupEditor(
+            '<div contenteditable="false"><t t-esc="">a[]bc</t></div>',
+            { config }
+        );
+        await dblclick("t");
+        await animationFrame();
+        expect(".o-we-toolbar").toHaveCount(1);
+        expect(getContent(el)).toBe(
+            `[<div contenteditable="false"><t t-esc="" data-oe-t-inline="true" data-oe-protected="true" contenteditable="false">abc</t></div>]`
+        );
+    });
+});
+
+test("should create a history step when applying bold to a QWeb tag", async () => {
+    const { editor, el } = await setupEditor(
+        `<div><p t-esc="'Test'" contenteditable="false">T[e]st</p></div>`,
+        { config }
+    );
+    await dblclick("[t-esc]");
+    await animationFrame();
+    bold(editor);
+    expect(getContent(el)).toBe(
+        `<div>[<p t-esc="'Test'" contenteditable="false" data-oe-protected="true" style="font-weight: bolder;">Test</p>]</div>`
+    );
+    expect(queryOne(`p[contenteditable="false"]`).childNodes.length).toBe(1);
+    const historySteps = editor.shared.history.getHistorySteps();
+    expect(historySteps.length).toBe(2);
+    const lastStep = historySteps.at(-1);
+    expect(lastStep.mutations.length).toBe(1);
+    expect(lastStep.mutations[0].type).toBe("attributes");
+    expect(lastStep.mutations[0].attributeName).toBe("style");
+    expect(lastStep.mutations[0].value).toBe("font-weight: bolder;");
+});
+
+test("should wrap `t` in `span and be able to remove it`", async () => {
+    const { editor, el } = await setupEditor(`<p>x[<t t-out="hello">abc</t>]x</p>`, { config });
+    expect(getContent(el)).toBe(
+        `<p>x[<t t-out="hello" data-oe-t-inline="true" data-oe-protected="true" contenteditable="false">abc</t>]x</p>`
+    );
+    setFontSize("10px")(editor);
+    expect(getContent(el)).toBe(
+        `<p>x[<span style="font-size: 10px;"><t t-out="hello" data-oe-t-inline="true" data-oe-protected="true" contenteditable="false">abc</t></span>]x</p>`
+    );
+    setFontSize("")(editor);
+    expect(getContent(el)).toBe(
+        `<p>x[<t t-out="hello" data-oe-protected="true" contenteditable="false" data-oe-t-inline="true">abc</t>]x</p>`
+    );
+});
+
+test("should apply font size to the span parent when `t` tag is the sole child of a span and be able to remove it", async () => {
+    const { editor, el } = await setupEditor(`<p><span>[<t t-out="'Test'">Test</t>]</span></p>`, {
+        config,
+    });
+    expect(getContent(el)).toBe(
+        `<p><span>[<t t-out="'Test'" data-oe-t-inline="true" data-oe-protected="true" contenteditable="false">Test</t>]</span></p>`
+    );
+    setFontSize("10px")(editor);
+    expect(getContent(el)).toBe(
+        `<p><span style="font-size: 10px;">[<t t-out="'Test'" data-oe-protected="true" contenteditable="false" data-oe-t-inline="true">Test</t>]</span></p>`
+    );
+    setFontSize("")(editor);
+    expect(getContent(el)).toBe(
+        `<p>[<t t-out="'Test'" data-oe-protected="true" contenteditable="false" data-oe-t-inline="true">Test</t>]</p>`
+    );
+});
+
+test("should color `t` with `span` and be able to remove it", async () => {
+    const { editor, el } = await setupEditor(
+        `<p>x<span style="color: rgb(255, 0, 0)">[<t t-out="hello">abc</t>]</span>x</p>`,
+        { config }
+    );
+    expect(getContent(el)).toBe(
+        `<p>x<span style="color: rgb(255, 0, 0)">[<t t-out="hello" data-oe-t-inline="true" data-oe-protected="true" contenteditable="false">abc</t>]</span>x</p>`
+    );
+    setColor("", "color")(editor);
+    expect(getContent(el)).toBe(
+        `<p>x[<t t-out="hello" data-oe-t-inline="true" data-oe-protected="true" contenteditable="false">abc</t>]x</p>`
+    );
+});
+
+test("should not apply font tag to t nodes (protects if else nodes separation)", async () => {
+    const { editor, el } = await setupEditor(
+        unformat(`[
+            <p>
+                <t t-if="object.partner_id.parent_id">
+                   <t t-out="object.partner_id.parent_id.name or ''">Azure Interior</t>
+                </t>
+                <t t-else="">
+                    <t t-out="object.partner_id.name or ''">Brandon Freeman</t>
+                </t>
+            </p>
+        ]`),
+        { config }
+    );
+    expect(getContent(el)).toBe(
+        unformat(`[
+            <p>
+                <t t-if="object.partner_id.parent_id" data-oe-t-inline="true" data-oe-t-group="0" data-oe-t-selectable="true" data-oe-t-group-active="true">
+                    <t t-out="object.partner_id.parent_id.name or ''" data-oe-t-inline="true" data-oe-protected="true" contenteditable="false">AzureInterior</t>
+                </t>
+                <t t-else="" data-oe-t-inline="true" data-oe-t-selectable="true" data-oe-t-group="0">
+                    <t t-out="object.partner_id.name or ''" data-oe-t-inline="true" data-oe-protected="true" contenteditable="false">BrandonFreeman</t>
+                </t>
+            </p>
+        ]`)
+    );
+    setColor("red", "color")(editor);
+    expect(getContent(el)).toBe(
+        unformat(`[
+            <p>
+                <t t-if="object.partner_id.parent_id" data-oe-t-inline="true" data-oe-t-group="1" data-oe-t-selectable="true" data-oe-t-group-active="true">
+                    <font style="color: red;">
+                        <t t-out="object.partner_id.parent_id.name or ''" data-oe-t-inline="true" data-oe-protected="true" contenteditable="false">AzureInterior</t>
+                    </font>
+                </t>
+                <t t-else="" data-oe-t-inline="true" data-oe-t-selectable="true" data-oe-t-group="1">
+                    <font style="color: red;">
+                        <t t-out="object.partner_id.name or ''" data-oe-t-inline="true" data-oe-protected="true" contenteditable="false">BrandonFreeman</t>
+                    </font>
+                </t>
+            </p>
+        ]`)
+    );
+});
+describe("formatting QWeb conditional branches (t-if, t-elif, t-else)", () => {
+    describe("font size", () => {
+        test("formatting `t-if` also wraps multiple `t-elif` and the `t-else`", async () => {
+            await testEditor({
+                contentBefore: `<p>[<t t-if="a" t-out="a">A</t>]<t t-elif="b" t-out="b">B</t><t t-elif="c" t-out="c">C</t><t t-else="" t-out="d">D</t></p>`,
+                stepFunction: (editor) => setFontSize("12px")(editor),
+                contentAfter: `<p><span style="font-size: 12px;">[<t t-if="a" t-out="a">A</t>]<t t-elif="b" t-out="b">B</t><t t-elif="c" t-out="c">C</t><t t-else="" t-out="d">D</t></span></p>`,
+                config,
+            });
+        });
+
+        test("formatting `t-else` after multiple `t-elif` wraps the whole group", async () => {
+            await testEditor({
+                contentBefore: `<p><t t-if="a" t-out="a">A</t><t t-elif="b" t-out="b">B</t><t t-elif="c" t-out="c">C</t>[<t t-else="" t-out="d">D</t>]</p>`,
+                stepFunction: (editor) => setFontSize("12px")(editor),
+                contentAfter: `<p><span style="font-size: 12px;"><t t-if="a" t-out="a">A</t><t t-elif="b" t-out="b">B</t><t t-elif="c" t-out="c">C</t>[<t t-else="" t-out="d">D</t></span>]</p>`,
+                config,
+            });
+        });
+
+        test("formatting the first group leaves the second group outside the wrapper", async () => {
+            await testEditor({
+                contentBefore: `<p>[<t t-if="a" t-out="a">A</t>]<t t-else="" t-out="b">B</t><t t-if="c" t-out="c">C</t><t t-else="" t-out="d">D</t></p>`,
+                stepFunction: (editor) => setFontSize("12px")(editor),
+                contentAfter: `<p><span style="font-size: 12px;">[<t t-if="a" t-out="a">A</t>]<t t-else="" t-out="b">B</t></span><t t-if="c" t-out="c">C</t><t t-else="" t-out="d">D</t></p>`,
+                config,
+            });
+        });
+
+        test("removing it restores `t-if` and `t-else` without any wrapper", async () => {
+            await testEditor({
+                contentBefore: `<p>[<t t-if="cond" t-out="a">A</t>]<t t-else="" t-out="b">B</t></p>`,
+                stepFunction: (editor) => {
+                    setFontSize("12px")(editor);
+                    setFontSize("")(editor);
+                },
+                contentAfter: `<p>[<t t-if="cond" t-out="a">A</t>]<t t-else="" t-out="b">B</t></p>`,
+                config,
+            });
+        });
+
+        test("formatting the middle of three consecutive `t-if` wraps only that one", async () => {
+            await testEditor({
+                contentBefore: `<p><t t-if="a" t-out="a">A</t>[<t t-if="b" t-out="b">B</t>]<t t-if="c" t-out="c">C</t></p>`,
+                stepFunction: (editor) => setFontSize("12px")(editor),
+                contentAfter: `<p><t t-if="a" t-out="a">A</t><span style="font-size: 12px;">[<t t-if="b" t-out="b">B</t></span>]<t t-if="c" t-out="c">C</t></p>`,
+                config,
+            });
+        });
+
+        test("formatting `t-else` does not wrap a following `t-if`", async () => {
+            await testEditor({
+                contentBefore: `<p><t t-if="a" t-out="a">A</t>[<t t-else="" t-out="b">B</t>]<t t-if="c" t-out="c">C</t></p>`,
+                stepFunction: (editor) => setFontSize("12px")(editor),
+                contentAfter: `<p><span style="font-size: 12px;"><t t-if="a" t-out="a">A</t>[<t t-else="" t-out="b">B</t></span>]<t t-if="c" t-out="c">C</t></p>`,
+                config,
+            });
+        });
+
+        test("formatting the `t-else` of a second group does not reach into the first group", async () => {
+            await testEditor({
+                contentBefore: `<p><t t-if="a" t-out="a">A</t><t t-else="" t-out="b">B</t><t t-if="c" t-out="c">C</t>[<t t-else="" t-out="d">D</t>]</p>`,
+                stepFunction: (editor) => setFontSize("12px")(editor),
+                contentAfter: `<p><t t-if="a" t-out="a">A</t><t t-else="" t-out="b">B</t><span style="font-size: 12px;"><t t-if="c" t-out="c">C</t>[<t t-else="" t-out="d">D</t></span>]</p>`,
+                config,
+            });
+        });
+
+        test("formatting `t-elif` does not wrap a following `t-if` group", async () => {
+            await testEditor({
+                contentBefore: `<p><t t-if="a" t-out="a">A</t>[<t t-elif="b" t-out="b">B</t>]<t t-else="" t-out="c">C</t><t t-if="d" t-out="d">D</t><t t-else="" t-out="e">E</t></p>`,
+                stepFunction: (editor) => setFontSize("12px")(editor),
+                contentAfter: `<p><span style="font-size: 12px;"><t t-if="a" t-out="a">A</t>[<t t-elif="b" t-out="b">B</t>]<t t-else="" t-out="c">C</t></span><t t-if="d" t-out="d">D</t><t t-else="" t-out="e">E</t></p>`,
+                config,
+            });
+        });
+
+        test("a selection spanning two groups wraps all nodes of both groups", async () => {
+            await testEditor({
+                contentBefore: `<p><t t-if="a" t-out="a">A</t>[<t t-else="" t-out="b">B</t><t t-if="c" t-out="c">C</t>]<t t-else="" t-out="d">D</t></p>`,
+                stepFunction: (editor) => setFontSize("12px")(editor),
+                contentAfter: `<p><span style="font-size: 12px;"><t t-if="a" t-out="a">A</t>[<t t-else="" t-out="b">B</t><t t-if="c" t-out="c">C</t>]<t t-else="" t-out="d">D</t></span></p>`,
+                config,
+            });
+        });
+    });
+
+    describe("bold", () => {
+        test("formatting `t-elif` wraps the whole group (`t-if`, `t-elif`, `t-else`)", async () => {
+            await testEditor({
+                contentBefore: `<p><t t-if="a" t-out="a">A</t>[<t t-elif="b" t-out="b">B</t>]<t t-else="" t-out="c">C</t></p>`,
+                stepFunction: (editor) => bold(editor),
+                contentAfter: `<p><strong><t t-if="a" t-out="a">A</t>[<t t-elif="b" t-out="b">B</t>]<t t-else="" t-out="c">C</t></strong></p>`,
+                config,
+            });
+        });
+
+        test("toggling it off restores `t-if` and `t-else` without any wrapper", async () => {
+            await testEditor({
+                contentBefore: `<p>[<t t-if="a" t-out="a">A</t>]<t t-else="" t-out="b">B</t></p>`,
+                stepFunction: (editor) => {
+                    bold(editor);
+                    bold(editor);
+                },
+                contentAfter: `<p>[<t t-if="a" t-out="a">A</t>]<t t-else="" t-out="b">B</t></p>`,
+                config,
+            });
+        });
+    });
+
+    describe("color", () => {
+        test("formatting `t-elif` wraps the whole group (`t-if`, `t-elif`, `t-else`)", async () => {
+            await testEditor({
+                contentBefore: `<p><t t-if="a" t-out="a">A</t>[<t t-elif="b" t-out="b">B</t>]<t t-else="" t-out="c">C</t></p>`,
+                stepFunction: (editor) => setColor("red", "color")(editor),
+                contentAfter: `<p><font style="color: red;"><t t-if="a" t-out="a">A</t>[<t t-elif="b" t-out="b">B</t>]<t t-else="" t-out="c">C</t></font></p>`,
+                config,
+            });
+        });
+
+        test("removing it restores `t-if` and `t-else` without any wrapper", async () => {
+            await testEditor({
+                contentBefore: `<p>[<t t-if="a" t-out="a">A</t>]<t t-else="" t-out="b">B</t></p>`,
+                stepFunction: (editor) => {
+                    setColor("red", "color")(editor);
+                    setColor("", "color")(editor);
+                },
+                contentAfter: `<p>[<t t-if="a" t-out="a">A</t>]<t t-else="" t-out="b">B</t></p>`,
+                config,
+            });
+        });
+    });
+
+    describe("background color", () => {
+        test("formatting `t-if` also wraps its `t-else`", async () => {
+            await testEditor({
+                contentBefore: `<p>[<t t-if="a" t-out="a">A</t>]<t t-else="" t-out="b">B</t></p>`,
+                stepFunction: (editor) => setColor("red", "backgroundColor")(editor),
+                contentAfter: `<p><font style="background-color: red;">[<t t-if="a" t-out="a">A</t>]<t t-else="" t-out="b">B</t></font></p>`,
+                config,
+            });
+        });
+    });
 });

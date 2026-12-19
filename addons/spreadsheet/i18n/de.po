@@ -9,14 +9,15 @@
 # Wil Odoo, 2025
 # Larissa Manderfeld, 2025
 #
-# "Larissa Manderfeld (lman)" <lman@odoo.com>, 2025.
+# "Larissa Manderfeld (lman)" <lman@odoo.com>, 2025, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-05 18:40+0000\n"
-"PO-Revision-Date: 2025-09-10 13:57+0000\n"
-"Last-Translator: \"Larissa Manderfeld (lman)\" <lman@odoo.com>\n"
+"POT-Creation-Date: 2026-10-24 17:38+0000\n"
+"PO-Revision-Date: 2026-11-09 17:33+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: German <https://translate.odoo.com/projects/odoo-18/"
 "spreadsheet/de/>\n"
 "Language: de\n"
@@ -24,7 +25,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -268,29 +269,24 @@ msgstr "%s Übereinstimmungen in allen Blättern"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
-"(0) Exact match. \n"
-"        (-1) Return next smaller item if no match. \n"
-"        (1) Return next greater item if no match. \n"
-"        (2) Wildcard match."
+"(0) Exact match.         (-1) Return next smaller item if no match.         "
+"(1) Return next greater item if no match.         (2) Wildcard match."
 msgstr ""
-"(0) Exakte Übereinstimmung. \n"
-"        (-1) Rückgabe des nächstkleineren Elements, wenn keine "
-"Übereinstimmung. \n"
-"        (1) Rückgabe des nächstgrößeren Elements, wenn keine "
-"Übereinstimmung. \n"
-"        (2) Wildcard-Übereinstimmung."
+"(0) Exakte Übereinstimmung.         (-1) Das nächstkleinere Element "
+"zurückgeben, wenn keine Übereinstimmung vorliegt.         (1) Das "
+"nächstgrößere Element zurückgeben, wenn keine Übereinstimmung "
+"vorliegt.         (2) Platzhalterübereinstimmung."
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
-"(1) Search starting at first item. \n"
-"      (-1) Search starting at last item. \n"
-"      (2) Perform a binary search that relies on lookup_array being sorted "
-"in ascending order. If not sorted, invalid results will be returned. \n"
-"      (-2) Perform a binary search that relies on lookup_array being sorted "
-"in descending order. If not sorted, invalid results will be returned.\n"
-"      "
+"(1) Search starting at first item.       (-1) Search starting at last "
+"item.       (2) Perform a binary search that relies on lookup_array being "
+"sorted in ascending order. If not sorted, invalid results will be "
+"returned.       (-2) Perform a binary search that relies on lookup_array "
+"being sorted in descending order. If not sorted, invalid results will be "
+"returned.      "
 msgstr ""
 "(1) Suche beim ersten Element starten. \n"
 "      (-1) Suche beim letzten Element starten. \n"
@@ -361,6 +357,12 @@ msgstr "2 Spalten"
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "2 rows"
 msgstr "2 Zeilen"
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
+msgid "A"
+msgstr "A"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -628,6 +630,12 @@ msgstr "Absoluter Wert"
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Absolute value of a number."
 msgstr "Absoluter Wert einer Zahl."
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/actions/spreadsheet_download_action.js:0
+msgid "Access Error"
+msgstr "Zugriffsfehler"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -1083,17 +1091,6 @@ msgstr ""
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "An unexpected error occurred during the image transfer"
 msgstr "Ein unerwarteter Fehler ist während der Bildübertragung aufgetreten."
-
-#. module: spreadsheet
-#. odoo-javascript
-#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
-msgid ""
-"An unexpected error occurred while pasting content.\n"
-"          This is probably due to a spreadsheet version mismatch."
-msgstr ""
-"Beim Einfügen von Inhalten ist ein unerwarteter Fehler aufgetreten.\n"
-"          Dies ist wahrscheinlich auf eine nicht übereinstimmende "
-"Tabellenkalkulationsversion zurückzuführen."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -1738,6 +1735,15 @@ msgstr ""
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
+msgid ""
+"Cannot perform this action on merged cells. Unmerge the cells and try again."
+msgstr ""
+"Diese Aktion kann nicht auf verbundenen Zellen ausgeführt werden. Heben Sie "
+"die Zellverbindung auf und versuchen Sie es erneut."
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Cannot remove duplicates for an unknown reason"
 msgstr "Duplikate können nicht ohne bekannten Grund entfernt werden."
 
@@ -2051,6 +2057,12 @@ msgstr "Komma"
 msgid "Compare two numeric values, returning 1 if they're equal."
 msgstr ""
 "Vergleicht zwei numerische Werte und gibt 1 zurück, wenn sie gleich sind."
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
+msgid "Compute from totals"
+msgstr "Aus Gesamtbeträgen berechnen"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -3181,8 +3193,6 @@ msgid "Doughnut"
 msgstr "Ringdiagramm"
 
 #. module: spreadsheet
-#. odoo-javascript
-#: code:addons/spreadsheet/static/src/public_readonly_app/public_readonly.js:0
 #: model_terms:ir.ui.view,arch_db:spreadsheet.public_spreadsheet_layout
 msgid "Download"
 msgstr "Herunterladen"
@@ -3738,27 +3748,29 @@ msgstr "Funktion [[FUNCTION_NAME]] hat keine Ergebnisse gefunden."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
-"Function [[FUNCTION_NAME]] expects criteria_range and criterion to be in "
-"pairs."
+"Function [[FUNCTION_NAME]] expects number values for %s, but got a boolean."
 msgstr ""
-"Die Funktion [[FUNCTION_NAME]] erwartet, dass criteria_range und criterion "
-"paarweise vorliegen."
+"Funktion [[FUNCTION_NAME]] erwartet Zahlenwerte für %s, aber es wurde ein "
+"boolescher Wert zurückgegeben."
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
-"Function [[FUNCTION_NAME]] expects criteria_range to have the same dimension"
+"Function [[FUNCTION_NAME]] expects number values for %s, but got a string."
 msgstr ""
-"Die Funktion [[FUNCTION_NAME]] erwartet, dass criteria_range die gleiche "
-"Dimension hat"
+"Funktion [[FUNCTION_NAME]] erwartet Zahlenwerte für %s, aber es wurde eine "
+"Zeichenkette zurückgegeben."
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
-msgid "Function [[FUNCTION_NAME]] expects number values for %s, but got a %s."
+msgid ""
+"Function [[FUNCTION_NAME]] expects number values for %s, but got an empty "
+"value."
 msgstr ""
-"Funktion [[FUNCTION_NAME]] erwartet Zahlenwerte für %s, aber hat %s erhalten."
+"Funktion [[FUNCTION_NAME]] erwartet Zahlenwerte für %s, aber es wurde ein "
+"leerer Wert zurückgegeben."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -4186,8 +4198,7 @@ msgstr ""
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
 "In [[FUNCTION_NAME]], the number of columns of the first matrix (%s) must be "
-"equal to the \n"
-"        number of rows of the second matrix (%s)."
+"equal to the         number of rows of the second matrix (%s)."
 msgstr ""
 "In [[FUNCTION_NAME]] muss die Anzahl der Spalten der ersten Matrix (%s) "
 "gleich der \n"
@@ -5065,7 +5076,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Merge cells"
-msgstr "Zellen zuasmmenführen"
+msgstr "Zellen zusammenführen"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -5361,6 +5372,12 @@ msgstr "Neue Pivot-Tabelle"
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Next coupon date after the settlement date."
 msgstr "Nächstes Kupondatum nach dem Abrechnungsdatum."
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/hooks.js:0
+msgid "No"
+msgstr "Nein"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -8665,7 +8682,7 @@ msgstr "Der Maxpoint muss eine Zahl sein"
 
 #. module: spreadsheet
 #. odoo-javascript
-#: code:addons/spreadsheet/static/src/chart/odoo_menu/figure_component.js:0
+#: code:addons/spreadsheet/static/src/helpers/helpers.js:0
 msgid ""
 "The menu linked to this chart doesn't have an corresponding action. Please "
 "link the chart to another menu."
@@ -10915,11 +10932,12 @@ msgstr "Dieser Vorgang ist bei Mehrfachauswahlen nicht zulässig."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
-"This operation is not possible due to a merge. Please remove the merges "
-"first than try again."
+"This operation would cause tables to overlap. Move or remove the conflicting "
+"table and try again."
 msgstr ""
-"Dieser Vorgang ist aufgrund einer Zusammenführung nicht möglich. Bitte "
-"entfernen Sie zuerst die Zusammenführungen und versuchen Sie es dann erneut."
+"Dieser Vorgang würde dazu führen, dass sich Tabellen überlappen. Verschieben "
+"oder entfernen Sie die in Konflikt stehende Tabelle und versuchen Sie es "
+"erneut."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -11265,12 +11283,8 @@ msgstr "Wertveränderung vom Schlüsselwert"
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
-msgid ""
-"Value for parameter %d is missing, while the function [[FUNCTION_NAME]] "
-"expect a number or a range."
-msgstr ""
-"Wert für Parameter %d fehlt, während die Funktion [[FUNCTION_NAME]] eine "
-"Zahl oder einen Bereich erwartet."
+msgid "Value for parameter %s is missing in [[FUNCTION_NAME]]."
+msgstr "Der Wert für den Parameter %s fehlt in [[FUNCTION_NAME]]."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -11641,9 +11655,8 @@ msgstr ""
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
 "Whether or not to remove empty text messages from the split results. The "
-"default behavior is to treat \n"
-"        consecutive delimiters as one (if TRUE). If FALSE, empty cells "
-"values are added between consecutive delimiters."
+"default behavior is to treat         consecutive delimiters as one (if "
+"TRUE). If FALSE, empty cells values are added between consecutive delimiters."
 msgstr ""
 "Ob leere Textnachrichten aus den Ergebnissen der Teilung entfernt werden "
 "sollen oder nicht. Das Standardverhalten ist es, \n"
@@ -11664,8 +11677,7 @@ msgstr ""
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
 "Whether the array should be scanned by column. True scans the array by "
-"column and false (default) \n"
-"      scans the array by row."
+"column and false (default)       scans the array by row."
 msgstr ""
 "Ob das Array spaltenweise gescannt werden soll. Wahr scannt das Array "
 "spaltenweise und Falsch (Standard) \n"
@@ -11835,6 +11847,12 @@ msgstr "Seit Jahresbeginn"
 
 #. module: spreadsheet
 #. odoo-javascript
+#: code:addons/spreadsheet/static/src/hooks.js:0
+msgid "Yes"
+msgstr "Ja"
+
+#. module: spreadsheet
+#. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "You can't merge cells inside of an existing filter."
 msgstr ""
@@ -11845,6 +11863,25 @@ msgstr ""
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "You cannot create overlapping tables."
 msgstr "Sie können keine sich überschneidenden Tabellen erstellen."
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
+msgid ""
+"You copied content from a different version of the application. Only text "
+"content will be pasted."
+msgstr ""
+"Sie haben Inhalte aus einer anderen Version der App kopiert. Es wird nur "
+"Textinhalt eingefügt."
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/actions/spreadsheet_download_action.js:0
+msgid ""
+"You don't have the rights to export data. Please contact an Administrator."
+msgstr ""
+"Sie haben nicht die Rechte, um Daten zu exportieren. Bitte wenden Sie sich "
+"an einen Administrator."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -11881,8 +11918,8 @@ msgid ""
 "[[FUNCTION_NAME]] expects the provided values of %(argName)s to be a non-"
 "empty matrix."
 msgstr ""
-"Die Funktion [[FUNCTION_NAME]] erwartet, dass die übergebenen Werte von "
-"%(argName)s eine Matriz ist, die nicht leer ist, sind."
+"Die Funktion [[FUNCTION_NAME]] erwartet, dass die übergebenen Werte von %"
+"(argName)s eine Matriz ist, die nicht leer ist, sind."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -12129,6 +12166,12 @@ msgstr "morgen"
 
 #. module: spreadsheet
 #. odoo-javascript
+#: code:addons/spreadsheet/static/src/public_readonly_app/public_readonly.xml:0
+msgid "x"
+msgstr "x"
+
+#. module: spreadsheet
+#. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "yesterday"
 msgstr "gestern"
@@ -12138,6 +12181,113 @@ msgstr "gestern"
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "zero"
 msgstr "null"
+
+#~ msgid ""
+#~ "This operation is not possible due to a merge. Please remove the merges "
+#~ "first than try again."
+#~ msgstr ""
+#~ "Dieser Vorgang ist aufgrund einer Zusammenführung nicht möglich. Bitte "
+#~ "entfernen Sie zuerst die Zusammenführungen und versuchen Sie es dann "
+#~ "erneut."
+
+#~ msgid ""
+#~ "(0) Exact match. \n"
+#~ "        (-1) Return next smaller item if no match. \n"
+#~ "        (1) Return next greater item if no match. \n"
+#~ "        (2) Wildcard match."
+#~ msgstr ""
+#~ "(0) Exakte Übereinstimmung. \n"
+#~ "        (-1) Rückgabe des nächstkleineren Elements, wenn keine "
+#~ "Übereinstimmung. \n"
+#~ "        (1) Rückgabe des nächstgrößeren Elements, wenn keine "
+#~ "Übereinstimmung. \n"
+#~ "        (2) Wildcard-Übereinstimmung."
+
+#~ msgid ""
+#~ "(1) Search starting at first item. \n"
+#~ "      (-1) Search starting at last item. \n"
+#~ "      (2) Perform a binary search that relies on lookup_array being "
+#~ "sorted in ascending order. If not sorted, invalid results will be "
+#~ "returned. \n"
+#~ "      (-2) Perform a binary search that relies on lookup_array being "
+#~ "sorted in descending order. If not sorted, invalid results will be "
+#~ "returned.\n"
+#~ "      "
+#~ msgstr ""
+#~ "(1) Suche beim ersten Element starten. \n"
+#~ "      (-1) Suche beim letzten Element starten. \n"
+#~ "      (2) Führt eine binäre Suche durch, die darauf beruht, dass "
+#~ "lookup_array in aufsteigender Reihenfolge sortiert ist. Wenn nicht "
+#~ "sortiert, werden ungültige Ergebnisse zurückgegeben. \n"
+#~ "      (-2) Führt eine binäre Suche durch, die darauf beruht, dass "
+#~ "lookup_array in absteigender Reihenfolge sortiert ist. Wenn nicht "
+#~ "sortiert, werden ungültige Ergebnisse zurückgegeben..\n"
+#~ "      "
+
+#~ msgid ""
+#~ "An unexpected error occurred while pasting content.\n"
+#~ "          This is probably due to a spreadsheet version mismatch."
+#~ msgstr ""
+#~ "Beim Einfügen von Inhalten ist ein unerwarteter Fehler aufgetreten.\n"
+#~ "          Dies ist wahrscheinlich auf eine nicht übereinstimmende "
+#~ "Tabellenkalkulationsversion zurückzuführen."
+
+#~ msgid ""
+#~ "Function [[FUNCTION_NAME]] expects criteria_range and criterion to be in "
+#~ "pairs."
+#~ msgstr ""
+#~ "Die Funktion [[FUNCTION_NAME]] erwartet, dass criteria_range und "
+#~ "criterion paarweise vorliegen."
+
+#~ msgid ""
+#~ "Function [[FUNCTION_NAME]] expects criteria_range to have the same "
+#~ "dimension"
+#~ msgstr ""
+#~ "Die Funktion [[FUNCTION_NAME]] erwartet, dass criteria_range die gleiche "
+#~ "Dimension hat"
+
+#~ msgid ""
+#~ "In [[FUNCTION_NAME]], the number of columns of the first matrix (%s) must "
+#~ "be equal to the \n"
+#~ "        number of rows of the second matrix (%s)."
+#~ msgstr ""
+#~ "In [[FUNCTION_NAME]] muss die Anzahl der Spalten der ersten Matrix (%s) "
+#~ "gleich der \n"
+#~ "        Anzahl der Zeilen der zweiten Matrix (%s) sein."
+
+#~ msgid ""
+#~ "Whether or not to remove empty text messages from the split results. The "
+#~ "default behavior is to treat \n"
+#~ "        consecutive delimiters as one (if TRUE). If FALSE, empty cells "
+#~ "values are added between consecutive delimiters."
+#~ msgstr ""
+#~ "Ob leere Textnachrichten aus den Ergebnissen der Teilung entfernt werden "
+#~ "sollen oder nicht. Das Standardverhalten ist es, \n"
+#~ "        aufeinanderfolgende Trennzeichen als eins zu behandeln (falls "
+#~ "TRUE). Bei FALSE werden die Werte leerer Zellen zwischen "
+#~ "aufeinanderfolgenden Trennzeichen hinzugefügt."
+
+#~ msgid ""
+#~ "Whether the array should be scanned by column. True scans the array by "
+#~ "column and false (default) \n"
+#~ "      scans the array by row."
+#~ msgstr ""
+#~ "Ob das Array spaltenweise gescannt werden soll. Wahr scannt das Array "
+#~ "spaltenweise und Falsch (Standard) \n"
+#~ "      scannt das Array zeilenweise."
+
+#~ msgid ""
+#~ "Function [[FUNCTION_NAME]] expects number values for %s, but got a %s."
+#~ msgstr ""
+#~ "Funktion [[FUNCTION_NAME]] erwartet Zahlenwerte für %s, aber hat %s "
+#~ "erhalten."
+
+#~ msgid ""
+#~ "Value for parameter %d is missing, while the function [[FUNCTION_NAME]] "
+#~ "expect a number or a range."
+#~ msgstr ""
+#~ "Wert für Parameter %d fehlt, während die Funktion [[FUNCTION_NAME]] eine "
+#~ "Zahl oder einen Bereich erwartet."
 
 #~ msgid "Cannot multiply matrices : incompatible matrices size."
 #~ msgstr ""

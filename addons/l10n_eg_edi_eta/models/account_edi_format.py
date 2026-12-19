@@ -7,8 +7,8 @@ import logging
 import requests
 from werkzeug.urls import url_quote
 from base64 import b64encode
+from json import JSONDecodeError
 from odoo.addons.account.tools import LegacyHTTPAdapter
-from json.decoder import JSONDecodeError
 
 from odoo import api, models, _
 from odoo.tools.float_utils import json_float_round
@@ -57,7 +57,7 @@ class AccountEdiFormat(models.Model):
         if not request_response.ok:
             try:
                 response_data = request_response.json()
-            except JSONDecodeError as ex:
+            except (JSONDecodeError, json.JSONDecodeError) as ex:
                 return {
                     'error': str(ex),
                     'blocking_level': 'error'
@@ -261,7 +261,7 @@ class AccountEdiFormat(models.Model):
         eta_invoice = {
             'issuer': self._l10n_eg_eta_prepare_address_data(invoice.journal_id.l10n_eg_branch_id, invoice, issuer=True,),
             'receiver': self._l10n_eg_eta_prepare_address_data(invoice.partner_id, invoice),
-            'documentType': 'i' if invoice.move_type == 'out_invoice' else 'c' if invoice.move_type == 'out_refund' else 'd' if invoice.move_type == 'in_refund' else '',
+            'documentType': invoice._get_l10n_eg_eta_document_type(),
             'documentTypeVersion': '1.0',
             'dateTimeIssued': date_string,
             'taxpayerActivityCode': invoice.journal_id.l10n_eg_activity_type_id.code,
@@ -319,7 +319,7 @@ class AccountEdiFormat(models.Model):
                     'amountEGP': price_unit,
                 },
                 'discount': {
-                    'rate': line.discount,
+                    'rate': self._l10n_eg_edi_round(line.discount),
                     'amount': discount_amount,
                 },
                 'taxableItems': [

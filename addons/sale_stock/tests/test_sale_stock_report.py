@@ -284,6 +284,40 @@ class TestSaleStockInvoices(TestSaleCommon):
         text = html2plaintext(html)
         self.assertRegex(text, r'Product By Lot\n4.00Units\nLOT0001', "There should be a line that specifies 4 x LOT0001")
 
+    def test_picking_description(self):
+        """
+        Verify that for a no-variant product, the product name is not included as the first element in the picking description,
+        as this avoids repeating the name on the delivery slip.
+        """
+
+        product_attr = self.env['product.attribute'].create({'name': 'Color', 'create_variant': 'no_variant'})
+        product_attrv1, product_attrv2 = self.env['product.attribute.value'].create([
+            {'name': 'Value1', 'attribute_id': product_attr.id},
+            {'name': 'Value2', 'attribute_id': product_attr.id},
+        ])
+        product_template_no_variant = self.env['product.template'].create({
+            'name': 'product name',
+            'attribute_line_ids': [
+                Command.create({
+                    'attribute_id': product_attr.id,
+                    'value_ids': [Command.set([product_attrv1.id, product_attrv2.id])],
+                })]
+        })
+        so = self.env['sale.order'].create({
+            'partner_id': self.partner_a.id,
+            'order_line': [
+                Command.create({'name': product_template_no_variant.name,
+                'product_id': product_template_no_variant.product_variant_id.id,
+                'product_uom_qty': 4,
+                'product_no_variant_attribute_value_ids': product_template_no_variant.product_variant_id.attribute_line_ids.product_template_value_ids
+                }),
+            ],
+        })
+        so.action_confirm()
+        picking = so.picking_ids[0]
+        picking_description = picking.move_ids._get_report_description_picking()
+        self.assertEqual(picking_description, 'Color: Value1\nColor: Value2')
+
     def test_backorder_and_several_invoices(self):
         """
         Suppose the lots are printed on the invoices.
@@ -347,6 +381,40 @@ class TestSaleStockInvoices(TestSaleCommon):
         text = html2plaintext(html)
         self.assertRegex(text, r'Product By USN\n1.00Units\nUSN0002', "There should be a line that specifies 1 x USN0002")
         self.assertNotIn('USN0001', text)
+
+    def test_backorder_and_invoicing_legacy_invoice(self):
+        """
+        Sell 2 products tracked by serial number. Deliver and invoice the first one(SN1).
+        The invoice then becomes 'invoicing_legacy' (Invoicing Switch Threshold).
+        Deliver and invoice the second product (SN2).
+        The second invoice should only contain its own serial number (SN2).
+        """
+        if self.env['ir.module.module']._get('account_accountant').state != 'installed':
+            self.skipTest("This test requires the installation of the account_accountant module")
+
+        self.product_by_usn.invoice_policy = 'delivery'
+        so = self.env['sale.order'].create({
+            'partner_id': self.partner_a.id,
+            'order_line': [
+                Command.create({'product_id': self.product_by_usn.id, 'product_uom_qty': 2}),
+            ],
+        })
+        so.action_confirm()
+
+        picking = so.picking_ids
+        picking.move_ids.quantity = 1
+        picking.with_context(skip_backorder=True).button_validate()
+        invoice01 = so._create_invoices()
+        invoice01.action_post()
+        self.env['res.config.settings'].create({
+            'invoicing_switch_threshold': invoice01.invoice_date + timedelta(days=1),
+        }).execute()
+
+        backorder = picking.backorder_ids
+        backorder.button_validate()
+        invoice02 = so._create_invoices()
+        invoice02.action_post()
+        self.assertEqual([lot['lot_id'] for lot in invoice02._get_invoiced_lot_values()], backorder.move_line_ids.lot_id.ids)
 
     def test_invoice_with_several_returns(self):
         """

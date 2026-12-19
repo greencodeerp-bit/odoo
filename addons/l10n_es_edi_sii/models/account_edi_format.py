@@ -86,6 +86,7 @@ class AccountEdiFormat(models.Model):
         tax_amount_retention = 0.0
         base_amount_not_subject = 0.0
         base_amount_not_subject_loc = 0.0
+        tax_amount_not_subject_loc = 0.0
         tax_subject_info_list = []
         tax_subject_isp_info_list = []
         for tax_values in tax_details['tax_details'].values():
@@ -124,12 +125,13 @@ class AccountEdiFormat(models.Model):
                     base_amount_not_subject += tax_values['base_amount']
                 elif tax_values['l10n_es_type'] == 'no_sujeto_loc':
                     base_amount_not_subject_loc += tax_values['base_amount']
+                    tax_amount_not_subject_loc += tax_values['tax_amount']
                 elif tax_values['l10n_es_type'] == 'ignore':
                     continue
 
             else:
                 # Vendor bills
-                if tax_values['l10n_es_type'] in ('sujeto', 'sujeto_isp', 'no_sujeto', 'no_sujeto_loc', 'dua'):
+                if tax_values['l10n_es_type'] in ('sujeto', 'sujeto_isp', 'no_sujeto', 'no_sujeto_loc', 'dua', 'sujeto_agricultura'):
                     tax_amount_deductible += tax_values['tax_amount']
                 elif tax_values['l10n_es_type'] == 'retencion':
                     tax_amount_retention += tax_values['tax_amount']
@@ -195,6 +197,7 @@ class AccountEdiFormat(models.Model):
             'tax_amount_deductible': tax_amount_deductible,
             'tax_amount_retention': tax_amount_retention,
             'base_amount_not_subject': base_amount_not_subject,
+            'tax_amount_not_subject_loc': tax_amount_not_subject_loc,
             'S1_list': tax_subject_info_list, #TBAI has separate sections for S1 and S2
             'S2_list': tax_subject_isp_info_list, #TBAI has separate sections for S1 and S2
         }
@@ -213,7 +216,7 @@ class AccountEdiFormat(models.Model):
             info = {
                 'PeriodoLiquidacion': {
                     'Ejercicio': str(invoice.date.year),
-                    'Periodo': str(invoice.date.month).zfill(2),
+                    'Periodo': invoice._l10n_es_edi_get_period(),
                 },
                 'IDFactura': {
                     'FechaExpedicionFacturaEmisor': invoice.invoice_date.strftime('%d-%m-%Y'),
@@ -244,7 +247,11 @@ class AccountEdiFormat(models.Model):
                         **partner_info,
                         'NombreRazon': com_partner.name[:120],
                     }
-                invoice_node['ClaveRegimenEspecialOTrascendencia'] = invoice.invoice_line_ids.tax_ids._l10n_es_get_regime_code()
+
+                regime_code = invoice.invoice_line_ids.tax_ids._l10n_es_get_regime_code()
+                if regime_code != '02' and com_partner.country_id.code == 'ES' and com_partner.state_id.code in ('TF', 'GC', 'CE', 'ME') and invoice.invoice_line_ids.tax_ids.filtered(lambda t: t.l10n_es_type == 'no_sujeto_loc'):
+                    regime_code = '08'
+                invoice_node['ClaveRegimenEspecialOTrascendencia'] = regime_code
             else:
                 if invoice._l10n_es_is_dua():
                     partner_info = self._l10n_es_edi_get_partner_info(invoice.company_id.partner_id)
@@ -306,6 +313,7 @@ class AccountEdiFormat(models.Model):
                         tax_details_info_vals['tax_details']['base_amount']
                         + tax_details_info_vals['tax_details']['tax_amount']
                         - tax_details_info_vals['tax_amount_retention']
+                        - tax_details_info_vals['tax_amount_not_subject_loc']
                     ), 2)
                 else:
                     tax_details_info_service_vals = self._l10n_es_edi_get_invoices_tax_details_info(
@@ -330,9 +338,11 @@ class AccountEdiFormat(models.Model):
                         tax_details_info_service_vals['tax_details']['base_amount']
                         + tax_details_info_service_vals['tax_details']['tax_amount']
                         - tax_details_info_service_vals['tax_amount_retention']
+                        - tax_details_info_service_vals['tax_amount_not_subject_loc']
                         + tax_details_info_consu_vals['tax_details']['base_amount']
                         + tax_details_info_consu_vals['tax_details']['tax_amount']
                         - tax_details_info_consu_vals['tax_amount_retention']
+                        - tax_details_info_consu_vals['tax_amount_not_subject_loc']
                     ), 2)
 
             else:
@@ -374,15 +384,20 @@ class AccountEdiFormat(models.Model):
         return info_list
 
     def _l10n_es_edi_web_service_aeat_vals(self, invoices):
+        # Electronic seal certificates are only accepted by dedicated AEAT endpoints.
+        is_sello = invoices.company_id.sudo().l10n_es_sii_certificate_id._l10n_es_edi_sii_is_sello_certificate()
+        test_host = 'https://prewww10.aeat.es' if is_sello else 'https://prewww1.aeat.es'
         if invoices[0].is_sale_document():
             return {
                 'url': 'https://www2.agenciatributaria.gob.es/static_files/common/internet/dep/aplicaciones/es/aeat/ssii_1_1/fact/ws/SuministroFactEmitidas.wsdl',
-                'test_url': 'https://prewww1.aeat.es/wlpl/SSII-FACT/ws/fe/SiiFactFEV1SOAP',
+                'test_url': f'{test_host}/wlpl/SSII-FACT/ws/fe/SiiFactFEV1SOAP',
+                'is_sello': is_sello,
             }
         else:
             return {
                 'url': 'https://www2.agenciatributaria.gob.es/static_files/common/internet/dep/aplicaciones/es/aeat/ssii_1_1/fact/ws/SuministroFactRecibidas.wsdl',
-                'test_url': 'https://prewww1.aeat.es/wlpl/SSII-FACT/ws/fr/SiiFactFRV1SOAP',
+                'test_url': f'{test_host}/wlpl/SSII-FACT/ws/fr/SiiFactFRV1SOAP',
+                'is_sello': is_sello,
             }
 
     def _l10n_es_edi_web_service_bizkaia_vals(self, invoices):
@@ -408,6 +423,15 @@ class AccountEdiFormat(models.Model):
                 'url': 'https://egoitza.gipuzkoa.eus/ogasuna/sii/ficheros/v1.1/SuministroFactRecibidas.wsdl',
                 'test_url': 'https://sii-prep.egoitza.gipuzkoa.eus/JBS/HACI/SSII-FACT/ws/fr/SiiFactFRV1SOAP',
             }
+
+    def _l10n_es_edi_web_service_navarra_vals(self, invoices):
+        wsdl = 'SuministroFactEmitidas' if invoices[0].is_sale_document() else 'SuministroFactRecibidas'
+        return {
+            'url': f'https://www2.agenciatributaria.gob.es/static_files/common/internet/dep/aplicaciones/es/aeat/ssii_1_1/fact/ws/{wsdl}.wsdl',
+            'address': 'https://siihacienda.navarra.es/SII_PRODUCCION.proxy/SiiMensajesXsdHandlet.ashx',
+            'test_url': 'https://siihacienda.navarra.es/SII_PRUEBAS.proxy/SiiMensajesXsdHandlet.ashx',
+            'custom_navarra': True,
+        }
 
     def _l10n_es_edi_call_web_service_sign(self, invoices, info_list):
         return self._l10n_es_edi_call_web_service_sign_common(invoices, info_list)
@@ -444,17 +468,29 @@ class AccountEdiFormat(models.Model):
 
         client = zeep.Client(connection_vals['url'], operation_timeout=60, timeout=60, session=session)
 
+        if connection_vals.get('custom_navarra'):
+            # We Inject the namespaces directly in the header dictionary
+            # This makes Odoo serializer to include them in the Envelope
+            header['_attributes'] = {
+                'xmlns:sum': 'https://www2.agenciatributaria.gob.es/static_files/common/internet/dep/aplicaciones/es/aeat/ssii/fact/ws/SuministroLR.xsd',
+                'xmlns:sum1': 'https://www2.agenciatributaria.gob.es/static_files/common/internet/dep/aplicaciones/es/aeat/ssii/fact/ws/SuministroInformacion.xsd',
+            }
+
         if invoices[0].is_sale_document():
             service_name = 'SuministroFactEmitidas'
         else:
             service_name = 'SuministroFactRecibidas'
         if company.l10n_es_sii_test_env and not connection_vals.get('test_url'):
             service_name += 'Pruebas'
+        if connection_vals.get('is_sello'):
+            service_name += 'Sello'
 
         # Establish the connection.
         serv = client.bind('siiService', service_name)
         if company.l10n_es_sii_test_env and connection_vals.get('test_url'):
             serv._binding_options['address'] = connection_vals['test_url']
+        elif not company.l10n_es_sii_test_env and connection_vals.get('address'):
+            serv._binding_options['address'] = connection_vals['address']
 
         error_msg = None
         try:

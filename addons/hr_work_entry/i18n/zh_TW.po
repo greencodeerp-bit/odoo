@@ -6,13 +6,13 @@
 # Wil Odoo, 2024
 # Tony Ng, 2024
 #
-# "Tony Ng (ngto)" <ngto@odoo.com>, 2025.
+# "Tony Ng (ngto)" <ngto@odoo.com>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-25 07:48+0000\n"
-"PO-Revision-Date: 2025-08-28 06:19+0000\n"
+"POT-Creation-Date: 2025-12-29 18:37+0000\n"
+"PO-Revision-Date: 2026-10-20 10:33+0000\n"
 "Last-Translator: \"Tony Ng (ngto)\" <ngto@odoo.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://translate.odoo.com/"
 "projects/odoo-18/hr_work_entry/zh_Hant/>\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: hr_work_entry
 #. odoo-python
@@ -447,7 +447,9 @@ msgstr "工時紀錄必須有起迄時間。請定義結束日期或持續時間
 msgid ""
 "You can't change the Country of this work entry type cause it's currently "
 "used by the system. You need to delete related working entries first."
-msgstr "你不可變更此工作記項類型的國家/地區，因為系統目前正在使用它。若要更改，需要先刪除相關的工作記項。"
+msgstr ""
+"你不可變更此工作記項類型的國家/地區，因為系統目前正在使用它。若要更改，需要先"
+"刪除相關的工作記項。"
 
 #. module: hr_work_entry
 #. odoo-python

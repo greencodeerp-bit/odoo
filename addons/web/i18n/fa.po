@@ -1,7 +1,7 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* web
-# 
+# * web
+#
 # Translators:
 # zakariya moradi, 2025
 # Tiffany Chang, 2025
@@ -9,20 +9,24 @@
 # Hamed Mohammadi <hamed@dehongi.com>, 2025
 # Mostafa Barmshory <mostafa.barmshory@gmail.com>, 2025
 # Naser mars, 2025
-# 
+# ebrahim khorami <ebrahim@farasat.co>, 2025, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
+# Odoo Translation Bot <c3p@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-05-23 18:39+0000\n"
-"PO-Revision-Date: 2024-09-25 09:42+0000\n"
-"Last-Translator: Naser mars, 2025\n"
-"Language-Team: Persian (https://app.transifex.com/odoo/teams/41243/fa/)\n"
+"POT-Creation-Date: 2026-12-18 17:56+0000\n"
+"PO-Revision-Date: 2026-12-19 14:13+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"Language-Team: Persian <https://translate.odoo.com/projects/odoo-18/web/fa/>"
+"\n"
+"Language: fa\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Language: fa\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: web
 #. odoo-javascript
@@ -163,135 +167,9 @@ msgstr "+ کلید"
 
 #. module: web
 #. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "00"
-msgstr ""
-"I'm sorry, the text you'd like translated wasn't provided. Could you please "
-"supply the original text for translation?"
-
-#. module: web
-#: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
-msgid "07/08/2020"
-msgstr "07/08/2020"
-
-#. module: web
-#: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
-msgid "08/07/2020"
-msgstr "08/07/2020"
-
-#. module: web
-#. odoo-javascript
 #: code:addons/web/static/src/views/fields/formatters.js:0
 msgid "1 record"
 msgstr "1 رکورد"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "1.30"
-msgstr "۱.۳۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "10"
-msgstr "10"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "10.30"
-msgstr "۱۰.۳۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "100"
-msgstr "100"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "10:00"
-msgstr "10:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "10:30"
-msgstr "۱۰:۳۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "11"
-msgstr "11"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "11.30"
-msgstr "۱۱.۳۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "11:00"
-msgstr "۱۱:۰۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "11:30"
-msgstr "۱۱:۳۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "12"
-msgstr "12"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "12.30"
-msgstr "۱۲.۳۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "1234"
-msgstr "۱۲۳۴"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "12:00"
-msgstr "۱۲:۰۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "12:30"
-msgstr "12:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "18"
-msgstr "18"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "1:00"
-msgstr "1:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "1:30"
-msgstr "۱:۳۰"
 
 #. module: web
 #. odoo-javascript
@@ -302,68 +180,14 @@ msgstr "مدال جایگاه اول"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "2.30"
-msgstr "2.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "2:00"
-msgstr "2:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "2:30"
-msgstr "۲:۳۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "2nd place medal"
 msgstr "مدال جایگاه دوم"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "3.30"
-msgstr "۳.۳۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "3:00"
-msgstr "3:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "3:30"
-msgstr "۳:۳۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "3rd place medal"
 msgstr "مدال مقام سوم"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "4.30"
-msgstr "۴.۳۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "4:00"
-msgstr "۴:۰۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "4:30"
-msgstr "۴:۳۰"
 
 #. module: web
 #. odoo-javascript
@@ -378,99 +202,6 @@ msgid "4x4"
 msgstr "۴x۴"
 
 #. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "5.30"
-msgstr "<p>۵.۳۰</p>"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "5:00"
-msgstr "۵:۰۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "5:30"
-msgstr "5:30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "6.30"
-msgstr "۶.۳۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "6:00"
-msgstr "6:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "6:30"
-msgstr "ساعت ۶:۳۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "7.30"
-msgstr "7.30"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "7:00"
-msgstr "۷:۰۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "7:30"
-msgstr "۷:۳۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "8.30"
-msgstr "۸.۳۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "8:00"
-msgstr "8:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "8:30"
-msgstr "8:۳۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "9.30"
-msgstr "۹٫۳۰"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "9:00"
-msgstr "9:00"
-
-#. module: web
-#. odoo-javascript
-#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
-msgid "9:30"
-msgstr ""
-"I'm sorry, but it seems that the text you want me to translate is missing. "
-"Please provide the specific text you would like translated into Persian, and"
-" I will assist you."
-
-#. module: web
 #: model_terms:ir.ui.view,arch_db:web.view_base_document_layout
 msgid "<i class=\"fa fa-repeat\"/> Reset"
 msgstr "<i class=\"fa fa-repeat\"/> تنظیم مجدد"
@@ -483,20 +214,20 @@ msgstr "<span class=\"text-nowrap\">$ 2,887.50</span>"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
-"<span class=\"text-nowrap\">$ <span "
-"class=\"oe_currency_value\">11,750.00</span></span>"
+"<span class=\"text-nowrap\">$ <span class=\"oe_currency_value\">11,750.00</"
+"span></span>"
 msgstr ""
-"<span class=\"text-nowrap\">$<span "
-"class=\"oe_currency_value\">11,750.00</span></span>"
+"<span class=\"text-nowrap\">$<span class=\"oe_currency_value\">11,750.00</"
+"span></span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
-"<span class=\"text-nowrap\">$ <span "
-"class=\"oe_currency_value\">7,500.00</span></span>"
+"<span class=\"text-nowrap\">$ <span class=\"oe_currency_value\">7,500.00</"
+"span></span>"
 msgstr ""
-"<span class=\"text-nowrap\">$<span "
-"class=\"oe_currency_value\">7,500.00</span></span>"
+"<span class=\"text-nowrap\">$<span class=\"oe_currency_value\">7,500.00</"
+"span></span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
@@ -516,8 +247,10 @@ msgstr "<span class=\"text-nowrap\">مالیات 15%</span>"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
-"<span class=\"w-100 o_force_ltr\" itemprop=\"streetAddress\">77 Santa Barbara\n"
-"                                       Rd<br/>Pleasant Hill CA 94523<br/>United States</span>"
+"<span class=\"w-100 o_force_ltr\" itemprop=\"streetAddress\">77 Santa "
+"Barbara\n"
+"                                       Rd<br/>Pleasant Hill CA 94523<br/"
+">United States</span>"
 msgstr ""
 "<span class=\"w-100 o_force_ltr\" itemprop=\"streetAddress\">۷۷ سانتا "
 "باربارا <br/>پلیزنت هیل، کالیفرنیا، ۹۴۵۲۳<br/>ایالات متحده</span>"
@@ -525,12 +258,12 @@ msgstr ""
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid "<span id=\"line_tax_ids\">15%</span>"
-msgstr ""
+msgstr "<span id=\"line_tax_ids\">15%</span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
-msgid "<span itemprop=\"name\">Deco Addict</span>"
-msgstr "<span itemprop=\"name\">دکو ادیکت</span>"
+msgid "<span itemprop=\"name\">Acme Corporation</span>"
+msgstr "<span itemprop=\"name\">Acme Corporation</span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
@@ -583,7 +316,8 @@ msgstr "<span>قیمت واحد</span>"
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
 "<span>[FURN_8220] Four Person Desk<br/>\n"
-"                                       Four person modern office workstation</span>"
+"                                       Four person modern office "
+"workstation</span>"
 msgstr ""
 "<span>[FURN_8220] میز چهارنفره<br/> ایستگاه کاری اداری مدرن چهارنفره</span>"
 
@@ -591,16 +325,18 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
 "<span>[FURN_8999] Three-Seat Sofa<br/>\n"
-"                                       Three Seater Sofa with Lounger in Steel Grey Colour</span>"
+"                                       Three Seater Sofa with Lounger in "
+"Steel Grey Colour</span>"
 msgstr ""
-"<span>[FURN_8999] مبل سه نفره<br/> مبل سه‌نفره به همراه لاونجر به رنگ "
-"خاکستری فولادی</span>"
+"<span>[FURN_8999] مبل سه نفره<br/> مبل سه‌نفره به همراه لاونجر به رنگ خاکستری "
+"فولادی</span>"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.report_invoice_wizard_preview
 msgid ""
 "<strong class=\"text-nowrap\">$ <span class=\"oe_currency_value\">\n"
-"                                                       22,137.50</span></strong>"
+"                                                       22,137.50</span></"
+"strong>"
 msgstr ""
 
 #. module: web
@@ -679,6 +415,12 @@ msgstr "@font-face { font-family: \"font\"; src: url(data:font/ttf;base64,"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "A"
+msgstr "م"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "A button (blood type)"
 msgstr "دکمه (گروه خونی)"
 
@@ -698,7 +440,7 @@ msgstr "یک نام برای فیلتر محبوب نیاز است."
 #. odoo-javascript
 #: code:addons/web/static/src/search/control_panel/control_panel.js:0
 msgid "A name for your new action is required."
-msgstr ""
+msgstr "برای عمل جدید وجود نام ضروری است."
 
 #. module: web
 #. odoo-javascript
@@ -707,16 +449,16 @@ msgid ""
 "A popup window has been blocked. You may need to change your browser "
 "settings to allow popup windows for this page."
 msgstr ""
-"پنجره‌ی پاپ‌آپ باز نشد. لازم است شما تغییراتی در تنظیمات مرورگرتان انجام "
-"دهید و به این وبسایت را مجاز به باز کردن پنجره‌ی پاپ‌آپ کنید."
+"پنجره‌ی پاپ‌آپ باز نشد. لازم است شما تغییراتی در تنظیمات مرورگرتان انجام دهید "
+"و به این وبسایت را مجاز به باز کردن پنجره‌ی پاپ‌آپ کنید."
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "AB"
 msgstr ""
-"متن اصلی به درستی برای ترجمه ارائه نشده است. لطفاً متن کامل خود را برای "
-"ترجمه ارسال کنید."
+"متن اصلی به درستی برای ترجمه ارائه نشده است. لطفاً متن کامل خود را برای ترجمه "
+"ارسال کنید."
 
 #. module: web
 #. odoo-javascript
@@ -809,7 +551,7 @@ msgstr "کنش‌ها"
 #. odoo-javascript
 #: code:addons/web/static/src/core/debug/debug_menu_items.js:0
 msgid "Activate Test Mode"
-msgstr ""
+msgstr "فعال کردن حالت تست"
 
 #. module: web
 #. odoo-javascript
@@ -892,7 +634,7 @@ msgstr "یک مقدار اضافه کنید"
 #. odoo-javascript
 #: code:addons/web/static/src/search/search_bar/search_bar.js:0
 msgid "Add a custom filter"
-msgstr ""
+msgstr "افزودن یک فیلتر سفارشی"
 
 #. module: web
 #. odoo-javascript
@@ -958,7 +700,7 @@ msgstr "نشانی"
 #. odoo-javascript
 #: code:addons/web/static/src/views/view_dialogs/select_create_dialog.xml:0
 msgid "Adjust your filters or create a new record."
-msgstr ""
+msgstr "فیلترهای خود را تنظیم کنید یا یک رکورد جدید ایجاد کنید."
 
 #. module: web
 #. odoo-javascript
@@ -996,7 +738,7 @@ msgstr "همه"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/navbar/navbar.xml:0
 msgid "All Apps"
-msgstr ""
+msgstr "همه برنامه‌ها"
 
 #. module: web
 #. odoo-javascript
@@ -1014,7 +756,7 @@ msgstr "همه کاربر ان"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/domain/domain_field.js:0
 msgid "Allow expressions"
-msgstr ""
+msgstr "مجاز بودن عبارات"
 
 #. module: web
 #. odoo-javascript
@@ -1026,7 +768,7 @@ msgstr "بادام"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/image/image_field.js:0
 msgid "Alternative text"
-msgstr ""
+msgstr "متن جایگزین"
 
 #. module: web
 #. odoo-javascript
@@ -1050,7 +792,7 @@ msgstr "در بین"
 #. odoo-javascript
 #: code:addons/web/static/src/search/control_panel/control_panel.js:0
 msgid "An action with the same name already exists."
-msgstr ""
+msgstr "عملی با همان نام از قبل وجود دارد."
 
 #. module: web
 #. odoo-javascript
@@ -1074,7 +816,7 @@ msgstr "حیوانات و طبیعت"
 #. odoo-javascript
 #: code:addons/web/static/src/core/install_scoped_app/install_scoped_app.xml:0
 msgid "Application name"
-msgstr ""
+msgstr "نام برنامه"
 
 #. module: web
 #. odoo-javascript
@@ -1105,16 +847,14 @@ msgstr "بایگانی کردن همه"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/views/kanban/kanban_header.js:0
-msgid ""
-"Are you sure that you want to archive all the records from this column?"
+msgid "Are you sure that you want to archive all the records from this column?"
 msgstr "آیا مطمئن هستید که می خواهید تمام رکوردهای این ستون را بایگانی کنید؟"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/views/list/list_controller.js:0
 msgid "Are you sure that you want to archive all the selected records?"
-msgstr ""
-"آیا مطمئن هستید که می‌خواهید تمام رکوردهای انتخاب‌شده را بایگانی کنید؟"
+msgstr "آیا مطمئن هستید که می‌خواهید تمام رکوردهای انتخاب‌شده را بایگانی کنید؟"
 
 #. module: web
 #. odoo-javascript
@@ -1127,7 +867,7 @@ msgstr "آیا مطمئن هستید که می خواهید این رکورد ر
 #. odoo-javascript
 #: code:addons/web/static/src/search/control_panel/control_panel.js:0
 msgid "Are you sure that you want to remove this embedded action?"
-msgstr ""
+msgstr "از حذف عمل جایگذاری شده مطمئن هستید؟"
 
 #. module: web
 #. odoo-javascript
@@ -1163,6 +903,12 @@ msgstr ""
 #: code:addons/web/static/src/views/list/list_confirmation_dialog.xml:0
 msgid "Are you sure you want to perform the following update on those"
 msgstr "آیا مطمئن هستید که می‌خواهید به‌روزرسانی زیر را روی آن‌ها انجام دهید"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Are you sure you want to run"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -1264,6 +1010,12 @@ msgstr "آواتار"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "B"
+msgstr "B"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "B button (blood type)"
 msgstr "دکمه B (گروه خونی)"
 
@@ -1289,13 +1041,13 @@ msgstr "بازگشت"
 #. odoo-javascript
 #: code:addons/web/static/src/search/breadcrumbs/breadcrumbs.js:0
 msgid "Back to “%s”"
-msgstr ""
+msgstr "برگشت به %s"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/search/breadcrumbs/breadcrumbs.js:0
 msgid "Back to “%s” form"
-msgstr ""
+msgstr "برگشت به فرم %s"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.view_base_document_layout
@@ -1347,7 +1099,7 @@ msgstr "اسکنر بارکد"
 #. odoo-javascript
 #: code:addons/web/static/src/core/barcode/barcode_video_scanner.js:0
 msgid "Barcode Video Scanner could not be mounted properly."
-msgstr ""
+msgstr "اسکنر ویدیوی بارکد به درستی نصب نشد."
 
 #. module: web
 #: model:ir.model,name:web.model_base
@@ -1364,8 +1116,8 @@ msgstr "کاربر ارشد بشو"
 #. odoo-python
 #: code:addons/web/controllers/export.py:0
 msgid ""
-"Binary fields can not be exported to Excel unless their content is "
-"base64-encoded. That does not seem to be the case for %s."
+"Binary fields can not be exported to Excel unless their content is base64-"
+"encoded. That does not seem to be the case for %s."
 msgstr ""
 "فیلدهای دودویی نمی‌توانند به اکسل صادر شوند مگر اینکه محتوای آنها به صورت "
 "base64 رمزگذاری شده باشد. به نظر نمی‌رسد که این مورد در مورد %s صدق کند."
@@ -1402,8 +1154,8 @@ msgid ""
 "Boolean field from the model used in the relation, which indicates whether "
 "the state is folded or not."
 msgstr ""
-"فیلد بولین از الگوی استفاده شده در رابطه که نشان می‌دهد آیا حالت جمع‌شده است"
-" یا خیر."
+"فیلد بولین از الگوی استفاده شده در رابطه که نشان می‌دهد آیا حالت جمع‌شده است "
+"یا خیر."
 
 #. module: web
 #. odoo-javascript
@@ -1412,8 +1164,8 @@ msgid ""
 "Bootstrap classname to customize the style of the progress bar when the "
 "maximum value is exceeded"
 msgstr ""
-"کلاس نام بوت‌استرپ برای سفارشی‌سازی سبک نوار پیشرفت وقتی که مقدار حداکثر "
-"تجاوز می‌کند"
+"کلاس نام بوت‌استرپ برای سفارشی‌سازی سبک نوار پیشرفت وقتی که مقدار حداکثر تجاوز "
+"می‌کند"
 
 #. module: web
 #. odoo-javascript
@@ -1443,13 +1195,13 @@ msgstr "نوع دکمه:"
 #. odoo-javascript
 #: code:addons/web/static/src/core/signature/signature_dialog.xml:0
 msgid ""
-"By clicking Adopt & Sign, I agree that the chosen signature/initials will be"
-" a valid electronic representation of my hand-written signature/initials for"
-" all purposes when it is used on documents, including legally binding "
+"By clicking Adopt & Sign, I agree that the chosen signature/initials will be "
+"a valid electronic representation of my hand-written signature/initials for "
+"all purposes when it is used on documents, including legally binding "
 "contracts."
 msgstr ""
-"با کلیک کردن بر روی پذیرش و امضا، موافقت خود را اعلام می‌کنم که امضا/ابتدایی"
-" انتخاب‌شده، نماینده الکترونیکی معتبر از امضای دست‌نویس من برای تمامی اهداف "
+"با کلیک کردن بر روی پذیرش و امضا، موافقت خود را اعلام می‌کنم که امضا/ابتدایی "
+"انتخاب‌شده، نماینده الکترونیکی معتبر از امضای دست‌نویس من برای تمامی اهداف "
 "خواهد بود، هنگامی که بر روی اسناد استفاده می‌شود، شامل قراردادهای قانونی "
 "الزام‌آور."
 
@@ -1478,6 +1230,12 @@ msgstr ""
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "C"
+msgstr "بستانکار"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "CD"
 msgstr "CD"
 
@@ -1486,8 +1244,8 @@ msgstr "CD"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "CL"
 msgstr ""
-"متن ارائه‌شده برای ترجمه وجود ندارد. لطفاً متن کامل را ارائه دهید تا بتوانم "
-"به شما کمک کنم."
+"متن ارائه‌شده برای ترجمه وجود ندارد. لطفاً متن کامل را ارائه دهید تا بتوانم به "
+"شما کمک کنم."
 
 #. module: web
 #. odoo-javascript
@@ -1499,7 +1257,7 @@ msgstr "دکمه CL"
 #. odoo-javascript
 #: code:addons/web/static/src/search/search_panel/search_panel.xml:0
 msgid "CLEAR ALL"
-msgstr ""
+msgstr "پاکسازی همه"
 
 #. module: web
 #. odoo-javascript
@@ -1600,7 +1358,7 @@ msgstr "بررسی دوباره"
 #. odoo-javascript
 #: code:addons/web/static/src/core/barcode/barcode_dialog.js:0
 msgid "Check your browser permissions"
-msgstr ""
+msgstr "مجوزهای مرورگر خود را چک کنید"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
@@ -1640,7 +1398,7 @@ msgstr "یک دستور دیباگ انتخاب کنید ..."
 #. odoo-javascript
 #: code:addons/web/static/src/core/user_switch/user_switch.xml:0
 msgid "Choose a user"
-msgstr ""
+msgstr "انتخاب کاربر"
 
 #. module: web
 #. odoo-javascript
@@ -1649,6 +1407,8 @@ msgid ""
 "Choose which maximal precision (days, months, ...) you want in the datetime "
 "picker."
 msgstr ""
+"دقت نهایی (روزها، ماه‌ها و ...) مورد نظر خود را در انتخابگر تاریخ و زمان "
+"انتخاب کنید."
 
 #. module: web
 #. odoo-javascript
@@ -1657,6 +1417,8 @@ msgid ""
 "Choose which minimal precision (days, months, ...) you want in the datetime "
 "picker."
 msgstr ""
+"دقت حداقل (روزها، ماه‌ها و ...) مورد نظر خود را در انتخابگر تاریخ و زمان "
+"انتخاب کنید."
 
 #. module: web
 #. odoo-javascript
@@ -1703,7 +1465,7 @@ msgstr "پاک کردن"
 #. odoo-javascript
 #: code:addons/web/static/src/search/search_panel/search_panel.xml:0
 msgid "Clear All"
-msgstr ""
+msgstr "پاک کردن همه"
 
 #. module: web
 #. odoo-javascript
@@ -1749,7 +1511,7 @@ msgstr "بستن منو"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/kanban_color_picker/kanban_color_picker_field.js:0
 msgid "Color Picker"
-msgstr ""
+msgstr "انتخاب رنگ"
 
 #. module: web
 #. odoo-javascript
@@ -1834,8 +1596,8 @@ msgid ""
 "Company tagline, which is included in a printed document's header or footer "
 "(depending on the selected layout)."
 msgstr ""
-"برچسب شرکت، که در سربرگ یا پانوشت یک سند چاپ شده درج می‌شود (بسته به "
-"طرح‌بندی انتخابی)."
+"برچسب شرکت، که در سربرگ یا پانوشت یک سند چاپ شده درج می‌شود (بسته به طرح‌بندی "
+"انتخابی)."
 
 #. module: web
 #. odoo-javascript
@@ -1847,7 +1609,7 @@ msgstr "مقایسه"
 #. odoo-javascript
 #: code:addons/web/static/src/views/debug_items.js:0
 msgid "Computed Arch"
-msgstr ""
+msgstr "معماری (Arch) محاسبه شده"
 
 #. module: web
 #. odoo-javascript
@@ -1876,6 +1638,7 @@ msgstr "پیکربندی طرح بندی اسناد شرکت خود"
 #: code:addons/web/static/src/core/domain_selector_dialog/domain_selector_dialog.js:0
 #: code:addons/web/static/src/core/expression_editor_dialog/expression_editor_dialog.xml:0
 #: code:addons/web/static/src/views/list/list_confirmation_dialog.xml:0
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
 #: code:addons/web/static/src/webclient/switch_company_menu/switch_company_menu.xml:0
 msgid "Confirm"
 msgstr "تایید کردن"
@@ -1959,7 +1722,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/image/image_field.js:0
 msgid "Convert to webp"
-msgstr ""
+msgstr "تبدیل به webp"
 
 #. module: web
 #. odoo-javascript
@@ -2034,7 +1797,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/core/barcode/barcode_video_scanner.js:0
 msgid "Could not start scanning. %(message)s"
-msgstr ""
+msgstr "شروع اسکن امکان‌پذیر نبود. %(message)s"
 
 #. module: web
 #. odoo-javascript
@@ -2143,7 +1906,7 @@ msgstr "رنگهای سفارشی"
 #. odoo-javascript
 #: code:addons/web/static/src/search/control_panel/control_panel.js:0
 msgid "Custom Embedded Action"
-msgstr ""
+msgstr "عمل سفارشی جایگذاری شده"
 
 #. module: web
 #. odoo-python
@@ -2179,7 +1942,7 @@ msgstr "داده"
 #. odoo-javascript
 #: code:addons/web/static/src/views/debug_items.js:0
 msgid "Data: %(model)s(%(id)s)"
-msgstr ""
+msgstr "داده‌ها: %(model)s(%(id)s)"
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.login
@@ -2252,7 +2015,7 @@ msgstr "ابزار دیباگ ..."
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/datetime/datetime_field.js:0
 msgid "Decades"
-msgstr ""
+msgstr "دهه‌ها"
 
 #. module: web
 #. odoo-javascript
@@ -2428,6 +2191,7 @@ msgstr "غیرفعال کردن حالت فقط خواندنی"
 #: code:addons/web/static/src/views/form/form_controller.xml:0
 #: code:addons/web/static/src/views/kanban/kanban_cover_image_dialog.xml:0
 #: code:addons/web/static/src/views/list/list_controller.xml:0
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
 #: code:addons/web/static/src/webclient/settings_form_view/settings_confirmation_dialog.xml:0
 #: model_terms:ir.ui.view,arch_db:web.view_base_document_layout
 msgid "Discard"
@@ -2437,7 +2201,7 @@ msgstr "رها کردن"
 #. odoo-javascript
 #: code:addons/web/static/src/views/form/form_status_indicator/form_status_indicator.xml:0
 msgid "Discard all changes"
-msgstr ""
+msgstr "لغو همه تغییرات"
 
 #. module: web
 #. odoo-javascript
@@ -2492,7 +2256,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/datetime/datetime_field.js:0
 msgid "Displays or hides the time in the datetime value."
-msgstr ""
+msgstr "در مقدار تاریخ-زمان (datetime) زمان را مخفی می‌کند یا نمایش می‌دهد."
 
 #. module: web
 #. odoo-javascript
@@ -2501,6 +2265,8 @@ msgid ""
 "Displays the value of the selected field as a textual hint. If the selected "
 "field is empty, the static placeholder attribute is displayed instead."
 msgstr ""
+"مقدار فیلد انتخاب شده را به شکل نکته متنی نمایش می‌دهد. اگر فیلد انتخاب شده "
+"خالی باشد، به‌جای آن ویژگی ثابت متغیر جایگزین (Placeholder) نمایش داده می‌شود."
 
 #. module: web
 #. odoo-javascript
@@ -2552,6 +2318,12 @@ msgstr "گره دامنه"
 #: code:addons/web/static/src/views/fields/field_tooltip.xml:0
 msgid "Domain:"
 msgstr "دامنه:"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Don't ask me again for this action"
+msgstr ""
 
 #. module: web
 #. odoo-javascript
@@ -2649,7 +2421,7 @@ msgstr "ویرایش"
 #. odoo-javascript
 #: code:addons/web/static/src/core/expression_editor_dialog/expression_editor_dialog.xml:0
 msgid "Edit Condition"
-msgstr ""
+msgstr "ویرایش شرط"
 
 #. module: web
 #. odoo-javascript
@@ -2661,7 +2433,7 @@ msgstr "ویرایش دامنه"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/many2many_tags/many2many_tags_field.js:0
 msgid "Edit Tags"
-msgstr ""
+msgstr "ویرایش برچسب‌ها"
 
 #. module: web
 #. odoo-javascript
@@ -2718,13 +2490,13 @@ msgstr "فیلد تاریخ پایان"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/dynamic_placeholder_popover.xml:0
 msgid "Enter a default value"
-msgstr ""
+msgstr "مقدار پیش‌فرضی را وارد کنید"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/widgets/res_config_invite_users.xml:0
 msgid "Enter an email"
-msgstr ""
+msgstr "ایمیل کاربر را وارد کنید"
 
 #. module: web
 #. odoo-javascript
@@ -2736,7 +2508,7 @@ msgstr "بنگاه"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/debug/profiling/profiling_item.xml:0
 msgid "Entry Count"
-msgstr ""
+msgstr "تعداد ورودی"
 
 #. module: web
 #. odoo-javascript
@@ -2937,8 +2709,8 @@ msgid ""
 "Field that holds the maximum value of the progress bar. If set, will be "
 "displayed next to the progress bar (e.g. 10 / 200)."
 msgstr ""
-"فیلدی که حداکثر مقدار نوار پیشرفت را نگه می‌دارد. اگر تنظیم شود، در کنار "
-"نوار پیشرفت نمایش داده می‌شود (مثال: ۱۰ / ۲۰۰)."
+"فیلدی که حداکثر مقدار نوار پیشرفت را نگه می‌دارد. اگر تنظیم شود، در کنار نوار "
+"پیشرفت نمایش داده می‌شود (مثال: ۱۰ / ۲۰۰)."
 
 #. module: web
 #. odoo-javascript
@@ -3039,13 +2811,16 @@ msgstr "متن پاورقی نمایش داده شده در همه گزارشه�
 #. odoo-javascript
 #: code:addons/web/static/src/views/pivot/pivot_renderer.js:0
 msgid ""
-"For Excel compatibility, data cannot be exported if there are more than 16384 columns.\n"
+"For Excel compatibility, data cannot be exported if there are more than "
+"16384 columns.\n"
 "\n"
 "Tip: try to flip axis, filter further or reduce the number of measures."
 msgstr ""
-"برای سازگاری با Excel، داده‌ها نمی‌توانند صادر شوند اگر بیش از ۱۶۳۸۴ ستون وجود داشته باشد.\n"
+"برای سازگاری با Excel، داده‌ها نمی‌توانند صادر شوند اگر بیش از ۱۶۳۸۴ ستون وجود "
+"داشته باشد.\n"
 "\n"
-"نکته: سعی کنید محور را برعکس کنید، بیشتر فیلتر کنید و یا تعداد معیارها را کاهش دهید."
+"نکته: سعی کنید محور را برعکس کنید، بیشتر فیلتر کنید و یا تعداد معیارها را "
+"کاهش دهید."
 
 #. module: web
 #. odoo-javascript
@@ -3108,7 +2883,7 @@ msgstr "فریزبی"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/actions/action_install_kiosk_pwa.xml:0
 msgid "From your Kiosk, open this URL:"
-msgstr ""
+msgstr "از کیوسک، این آدرس URL را باز کنید:"
 
 #. module: web
 #. odoo-javascript
@@ -3157,7 +2932,7 @@ msgstr "به URL بروید"
 #: code:addons/web/static/src/views/fields/google_slide_viewer/google_slide_viewer.js:0
 #: code:addons/web/static/src/views/fields/google_slide_viewer/google_slide_viewer.xml:0
 msgid "Google Slide Viewer"
-msgstr ""
+msgstr "نمایشگر گوگل اسلاید"
 
 #. module: web
 #. odoo-javascript
@@ -3239,7 +3014,7 @@ msgstr "پنهان کردن نماد"
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
 msgid "Hide technical details"
-msgstr ""
+msgstr "عدم نمایش جزئیات فنی"
 
 #. module: web
 #. odoo-javascript
@@ -3251,7 +3026,7 @@ msgstr "هندو"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/navbar/navbar.xml:0
 msgid "Home Menu"
-msgstr ""
+msgstr "منوی صفحه اصلی"
 
 #. module: web
 #. odoo-python
@@ -3317,11 +3092,10 @@ msgstr "شمایل"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/url/url_field.js:0
-msgid ""
-"If True, the url will be used as it is, without any prefix added to it."
+msgid "If True, the url will be used as it is, without any prefix added to it."
 msgstr ""
-"اگر صحیح باشد، آدرس اینترنتی همانطور که هست استفاده خواهد شد، بدون اینکه هیچ"
-" پیشوندی به آن اضافه شود."
+"اگر صحیح باشد، آدرس اینترنتی همانطور که هست استفاده خواهد شد، بدون اینکه هیچ "
+"پیشوندی به آن اضافه شود."
 
 #. module: web
 #. odoo-javascript
@@ -3331,6 +3105,10 @@ msgid ""
 "edit it. Note that if a color field is also set, the tag edition will "
 "prevail. So, the color picker will not be displayed on click on the tag."
 msgstr ""
+"با فعال بودن این گزینه، کلیک روی برچسب فرم را باز می‌کند و امکان ویرایش "
+"مستقیم آن فراهم است. توجه داشته باشید که اگر فیلد رنگ نیز تنظیم شده باشد، "
+"ویرایش برچسب اولویت خواهد داشت. بنابراین، انتخابگر رنگ با کلیک روی برچسب "
+"نمایش داده نخواهد شد."
 
 #. module: web
 #. odoo-javascript
@@ -3350,8 +3128,8 @@ msgid ""
 "If checked, users will not be able to create records based on the text "
 "input; they will still be able to create records via a popup form."
 msgstr ""
-"اگر علامت‌گذاری شود، کاربران نمی‌توانند رکوردهای جدیدی براساس متن ورودی "
-"ایجاد کنند؛ اما هنوز می‌توانند از طریق فرم پاپ‌آپ رکورد ایجاد کنند."
+"اگر علامت‌گذاری شود، کاربران نمی‌توانند رکوردهای جدیدی براساس متن ورودی ایجاد "
+"کنند؛ اما هنوز می‌توانند از طریق فرم پاپ‌آپ رکورد ایجاد کنند."
 
 #. module: web
 #. odoo-javascript
@@ -3361,8 +3139,8 @@ msgid ""
 "If checked, users will not be able to create records based through a popup "
 "form; they will still be able to create records based on the text input."
 msgstr ""
-"اگر علامت زده شود، کاربران نمی توانند از طریق یک فرم بازشو رکورد ایجاد کنند."
-" آنها همچنان قادر به ایجاد رکورد بر اساس ورودی متن خواهند بود."
+"اگر علامت زده شود، کاربران نمی توانند از طریق یک فرم بازشو رکورد ایجاد کنند. "
+"آنها همچنان قادر به ایجاد رکورد بر اساس ورودی متن خواهند بود."
 
 #. module: web
 #. odoo-javascript
@@ -3379,7 +3157,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/domain/domain_field.js:0
 msgid "If true, non-literals are accepted"
-msgstr ""
+msgstr "اگر فعال (True) باشد، مقادیر غیر ثابت پذیرفته می‌شوند"
 
 #. module: web
 #. odoo-javascript
@@ -3423,7 +3201,7 @@ msgstr "درج"
 #: code:addons/web/static/src/views/fields/char/char_field.xml:0
 #: code:addons/web/static/src/views/fields/text/text_field.xml:0
 msgid "Insert Field"
-msgstr ""
+msgstr "درج فیلد"
 
 #. module: web
 #. odoo-javascript
@@ -3451,6 +3229,7 @@ msgid ""
 "Install the app on your device to access it easily. Here are the steps to "
 "follow:"
 msgstr ""
+"برای دسترسی مستقیم، برنامه را در دستگاه خود نصب کنید. مراحل نصب عبارتند از:"
 
 #. module: web
 #. odoo-javascript
@@ -3488,7 +3267,7 @@ msgstr "داده نا معتبر"
 #. odoo-python
 #: code:addons/web/controllers/json.py:0
 msgid "Invalid default search filter name for %s"
-msgstr ""
+msgstr "نام فیلتر جستجوی پیش‌فرض %s نامعتبر است"
 
 #. module: web
 #. odoo-javascript
@@ -3550,7 +3329,7 @@ msgstr "شناسه رکورد نامعتبر: %s"
 #. odoo-python
 #: code:addons/web/controllers/json.py:0
 msgid "Invalid view type '%(view_type)s' for action id=%(action)s"
-msgstr ""
+msgstr "نوع نما «%(view_type)s» برای عمل id=%(action)s نامعتبر است"
 
 #. module: web
 #. odoo-javascript
@@ -3598,16 +3377,21 @@ msgstr "اسلام"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/debug/profiling/profiling_qweb.xml:0
 msgid ""
-"It is possible that the \"t-call\" time does not correspond to the overall time of the\n"
-"            template. Because the global time (in the drop down) does not take into account the\n"
-"            duration which is not in the rendering (look for the template, read, inheritance,\n"
-"            compilation...). During rendering, the global time also takes part of the time to make\n"
-"            the profile as well as some part not logged in the function generated by the qweb."
+"It is possible that the \"t-call\" time does not correspond to the overall "
+"time of the\n"
+"            template. Because the global time (in the drop down) does not "
+"take into account the\n"
+"            duration which is not in the rendering (look for the template, "
+"read, inheritance,\n"
+"            compilation...). During rendering, the global time also takes "
+"part of the time to make\n"
+"            the profile as well as some part not logged in the function "
+"generated by the qweb."
 msgstr ""
 "این امکان وجود دارد که زمان \"t-call\" با زمان کلی قالب مطابقت نداشته باشد. "
-"زیرا زمان کلی (در منوی کشویی) مدت زمانی را که در رندرینگ نسخه‌برداری نمی‌شود"
-" (به دنبال قالب، خواندن، وراثت، کامپایل...) در نظر نمی‌گیرد. در طول رندرینگ،"
-" زمان کلی نیز بخشی از زمان را برای ایجاد پروفایل و همچنین بخشی که در تابع "
+"زیرا زمان کلی (در منوی کشویی) مدت زمانی را که در رندرینگ نسخه‌برداری نمی‌شود "
+"(به دنبال قالب، خواندن، وراثت، کامپایل...) در نظر نمی‌گیرد. در طول رندرینگ، "
+"زمان کلی نیز بخشی از زمان را برای ایجاد پروفایل و همچنین بخشی که در تابع "
 "تولید شده توسط qweb به ثبت نرسیده است، در بر می‌گیرد."
 
 #. module: web
@@ -3616,7 +3400,7 @@ msgstr ""
 msgid ""
 "It seems the records with IDs %s cannot be found. They might have been "
 "deleted."
-msgstr ""
+msgstr "رکوردهای دارای شناسه %s یافت نشدند. ممکن است حذف شده باشند."
 
 #. module: web
 #. odoo-javascript
@@ -3808,7 +3592,7 @@ msgstr "مثال‌های کانبان"
 #. odoo-javascript
 #: code:addons/web/static/src/views/kanban/kanban_record.js:0
 msgid "Kanban: no action for type: %(type)s"
-msgstr ""
+msgstr "کانبان: عملی برای نوع %(type)s وجود ندارد"
 
 #. module: web
 #. odoo-javascript
@@ -3903,7 +3687,7 @@ msgstr "پس‌زمینه چیدمان"
 #. odoo-javascript
 #: code:addons/web/static/src/core/debug/debug_menu_items.js:0
 msgid "Leave Debug Mode"
-msgstr ""
+msgstr "خروج از حالت خطایابی"
 
 #. module: web
 #. odoo-javascript
@@ -3945,7 +3729,7 @@ msgstr "بارگیری داده های نمایشی"
 #. odoo-javascript
 #: code:addons/web/static/src/views/graph/graph_controller.xml:0
 msgid "Load everything anyway."
-msgstr ""
+msgstr "همه‌چیز بارگذاری شود."
 
 #. module: web
 #. odoo-javascript
@@ -4022,6 +3806,12 @@ msgstr "رنگ ثانویه لوگو"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "M"
+msgstr "M"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "Mahjong"
 msgstr "ماهجونگ"
 
@@ -4050,7 +3840,7 @@ msgstr "اقدامات اصلی"
 #. odoo-javascript
 #: code:addons/web/static/src/search/control_panel/control_panel.xml:0
 msgid "Make this embedded action available to other users"
-msgstr ""
+msgstr "عمل جایگذاری شده را در اختیار سایر کاربران نیز قرار دهید"
 
 #. module: web
 #. odoo-javascript
@@ -4073,13 +3863,13 @@ msgstr "بسیاری2یکبارکد"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/many2one_reference/many2one_reference_field.js:0
 msgid "Many2OneReference"
-msgstr ""
+msgstr "Many2OneReference"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/many2one_reference_integer/many2one_reference_integer_field.js:0
 msgid "Many2OneReferenceInteger"
-msgstr ""
+msgstr "Many2OneReferenceInteger"
 
 #. module: web
 #. odoo-javascript
@@ -4105,7 +3895,7 @@ msgstr "همخوانی"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/gauge/gauge_field.js:0
 msgid "Max value"
-msgstr ""
+msgstr "حداکثر مقدار"
 
 #. module: web
 #. odoo-javascript
@@ -4118,13 +3908,13 @@ msgstr "فیلد حداکثر مقدار"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/gauge/gauge_field.js:0
 msgid "Max: %(max)s"
-msgstr ""
+msgstr "حداکثر: %(max)s"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/datetime/datetime_field.js:0
 msgid "Maximal precision"
-msgstr ""
+msgstr "حداکثر دقت"
 
 #. module: web
 #. odoo-javascript
@@ -4194,7 +3984,13 @@ msgstr "کهکشان راه شیری"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/datetime/datetime_field.js:0
 msgid "Minimal precision"
-msgstr ""
+msgstr "حداقل دقت"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/float/float_field.js:0
+msgid "Minimum Digits"
+msgstr "حداقل ارقام"
 
 #. module: web
 #. odoo-javascript
@@ -4206,7 +4002,7 @@ msgstr "عنوان ناهماهنگ"
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
 msgid "Missing Action"
-msgstr ""
+msgstr "عمل وجود ندارد"
 
 #. module: web
 #. odoo-javascript
@@ -4218,7 +4014,7 @@ msgstr "رکورد گم شده"
 #. odoo-python
 #: code:addons/web/controllers/json.py:0
 msgid "Missing record id"
-msgstr ""
+msgstr "شناسه رکورد وجود ندارد"
 
 #. module: web
 #. odoo-javascript
@@ -4256,7 +4052,7 @@ msgstr "فیلد مدل"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/field_tooltip.xml:0
 msgid "Model field:"
-msgstr ""
+msgstr "فیلد مدل:"
 
 #. module: web
 #. odoo-javascript
@@ -4268,7 +4064,7 @@ msgstr "مدل:"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/actions/debug_items.js:0
 msgid "Model: %s"
-msgstr ""
+msgstr "مدل: %s"
 
 #. module: web
 #: model:ir.model,name:web.model_ir_model
@@ -4285,7 +4081,7 @@ msgstr "تغییر شرایط"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/domain/domain_field.xml:0
 msgid "Modify filter"
-msgstr ""
+msgstr "ویرایش فیلتر"
 
 #. module: web
 #. odoo-javascript
@@ -4323,7 +4119,7 @@ msgstr "بیشتر"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/navbar/navbar.xml:0
 msgid "More Menu"
-msgstr ""
+msgstr "منوی بیشتر"
 
 #. module: web
 #. odoo-javascript
@@ -4551,6 +4347,7 @@ msgstr "خیر"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/model/relational_model/record.js:0
+#: code:addons/web/static/src/views/fields/domain/domain_field.xml:0
 #: code:addons/web/static/src/views/fields/properties/property_value.js:0
 #: code:addons/web/static/src/views/fields/properties/property_value.xml:0
 msgid "No Access"
@@ -4599,6 +4396,12 @@ msgid "No data to display"
 msgstr "داده‌ای برای نمایش نیست"
 
 #. module: web
+#. odoo-python
+#: code:addons/web/controllers/pivot.py:0
+msgid "No data to export"
+msgstr "داده‌ای برای اکسپورت وجود ندارد"
+
+#. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/debug/debug_menu.js:0
 msgid "No debug command found"
@@ -4632,7 +4435,7 @@ msgstr "هیچ منویی یافت نشد"
 #. odoo-javascript
 #: code:addons/web/static/src/views/view_dialogs/select_create_dialog.xml:0
 msgid "No record found"
-msgstr ""
+msgstr "رکوردی یافت نشد"
 
 #. module: web
 #. odoo-javascript
@@ -4647,7 +4450,7 @@ msgstr "رکوردی نیست"
 #. odoo-javascript
 #: code:addons/web/static/src/search/action_menus/action_menus.js:0
 msgid "No report available."
-msgstr ""
+msgstr "گزارشی موجود نیست."
 
 #. module: web
 #. odoo-javascript
@@ -4727,6 +4530,12 @@ msgstr "تعداد فایل ها"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "O"
+msgstr "O"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "O button (blood type)"
 msgstr "O دکمه (گروه خونی)"
 
@@ -4802,7 +4611,7 @@ msgstr "خطای کلاینت اودو"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/settings_form_view/fields/upgrade_dialog.xml:0
 msgid "Odoo Enterprise"
-msgstr ""
+msgstr "اودوو اینترپرایز"
 
 #. module: web
 #. odoo-javascript
@@ -4823,8 +4632,8 @@ msgid ""
 "Odoo Push notifications have been blocked. Go to your browser settings to "
 "allow them."
 msgstr ""
-"اعلان‌های فشاری اودوو مسدود شده‌اند. به تنظیمات مرورگر خود بروید تا آن‌ها را"
-" فعال کنید."
+"اعلان‌های فشاری اودوو مسدود شده‌اند. به تنظیمات مرورگر خود بروید تا آن‌ها را "
+"فعال کنید."
 
 #. module: web
 #. odoo-javascript
@@ -4870,6 +4679,8 @@ msgid ""
 "Of the %(selectedRecord)s selected records, only the first %(firstRecords)s "
 "have been archived/unarchived."
 msgstr ""
+"از %(selectedRecord)s رکورد انتخاب شده، فقط %(firstRecords)s رکورد اول "
+"بایگانی شده یا از بایگانی خارج شده است."
 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.webclient_offline
@@ -4931,21 +4742,21 @@ msgstr "فقط اولین %(count)s رکورد حذف شد (از %(total)s رک�
 #. odoo-python
 #: code:addons/web/models/models.py:0
 msgid ""
-"Only types %(supported_types)s are supported for category (found type "
-"%(field_type)s)"
+"Only types %(supported_types)s are supported for category (found type %"
+"(field_type)s)"
 msgstr ""
-"فقط انواع %(supported_types)s برای دسته‌بندی پشتیبانی شده اند (یافت شد نوع "
-"%(field_type)s)"
+"فقط انواع %(supported_types)s برای دسته‌بندی پشتیبانی شده اند (یافت شد نوع %"
+"(field_type)s)"
 
 #. module: web
 #. odoo-python
 #: code:addons/web/models/models.py:0
 msgid ""
-"Only types %(supported_types)s are supported for filter (found type "
-"%(field_type)s)"
+"Only types %(supported_types)s are supported for filter (found type %"
+"(field_type)s)"
 msgstr ""
-"فقط انواع %(supported_types)s برای فیلتر پشتیبانی می شوند (یافت شد نوع "
-"%(field_type)s)"
+"فقط انواع %(supported_types)s برای فیلتر پشتیبانی می شوند (یافت شد نوع %"
+"(field_type)s)"
 
 #. module: web
 #. odoo-javascript
@@ -5041,6 +4852,12 @@ msgstr "سبک سرریز"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "P"
+msgstr "P"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "P button"
 msgstr "دکمه P"
 
@@ -5072,7 +4889,7 @@ msgstr "فایل PDF"
 #: model_terms:ir.ui.view,arch_db:web.external_layout_striped
 #: model_terms:ir.ui.view,arch_db:web.external_layout_wave
 msgid "Page <span class=\"page\"/> / <span class=\"topage\"/>"
-msgstr ""
+msgstr "صفحه <span class=\"page\"/> / <span class=\"topage\"/>"
 
 #. module: web
 #. odoo-javascript
@@ -5144,8 +4961,8 @@ msgid ""
 "Pie chart cannot mix positive and negative numbers. Try to change your "
 "domain to only display positive results"
 msgstr ""
-"نمودار دایره‌ای نمی‌تواند اعداد مثبت و منفی را با هم ترکیب کند. سعی کنید "
-"دامنه خود را تغییر دهید تا فقط نتایج مثبت نمایش داده شود."
+"نمودار دایره‌ای نمی‌تواند اعداد مثبت و منفی را با هم ترکیب کند. سعی کنید دامنه "
+"خود را تغییر دهید تا فقط نتایج مثبت نمایش داده شود."
 
 #. module: web
 #. odoo-javascript
@@ -5187,7 +5004,7 @@ msgstr "لطفا نام لیست فیلد ذخیره را وارد کنید"
 #. odoo-javascript
 #: code:addons/web/static/src/views/list/list_renderer.js:0
 msgid "Please save your changes first"
-msgstr ""
+msgstr "ابتدا تغییرات را ذخیره کنید"
 
 #. module: web
 #. odoo-javascript
@@ -5391,25 +5208,25 @@ msgstr "بنفش"
 #. odoo-javascript
 #: code:addons/web/static/src/search/utils/dates.js:0
 msgid "Q1"
-msgstr "س۱"
+msgstr "سه ماهه اول"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/search/utils/dates.js:0
 msgid "Q2"
-msgstr "Q2"
+msgstr "سه ماهه دوم"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/search/utils/dates.js:0
 msgid "Q3"
-msgstr "Q3"
+msgstr "سه ماهه سوم"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/search/utils/dates.js:0
 msgid "Q4"
-msgstr "Q4"
+msgstr "سه ماهه چهارم"
 
 #. module: web
 #. odoo-javascript
@@ -5436,6 +5253,12 @@ msgstr "جستجوی سریع: %s"
 #: model:ir.model,name:web.model_ir_qweb_field_image_url
 msgid "Qweb Field Image"
 msgstr "تصویر فیلد کیو وب"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "R"
+msgstr "R"
 
 #. module: web
 #. odoo-javascript
@@ -5552,7 +5375,7 @@ msgstr "تازه سازی"
 #. odoo-javascript
 #: code:addons/web/static/src/core/debug/debug_menu_items.js:0
 msgid "Regenerate Assets"
-msgstr ""
+msgstr "بازسازی Assetها"
 
 #. module: web
 #. odoo-javascript
@@ -5628,7 +5451,7 @@ msgstr "این محبوب از لیست حذف کن"
 #. odoo-javascript
 #: code:addons/web/static/src/core/user_switch/user_switch.xml:0
 msgid "Remove user from switcher"
-msgstr ""
+msgstr "حذف کاربر از سوئیچ‌کننده"
 
 #. module: web
 #. odoo-javascript
@@ -5704,14 +5527,14 @@ msgstr "چرخاندن (r)"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/clickbot/clickbot_loader.js:0
 msgid "Run Click Everywhere"
-msgstr ""
+msgstr "اجرای کلیک در همه جا"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/debug/debug_providers.js:0
 #: code:addons/web/static/src/webclient/debug/debug_items.js:0
 msgid "Run Unit Tests"
-msgstr ""
+msgstr "اجرای تست‌های واحد"
 
 #. module: web
 #. odoo-javascript
@@ -5803,7 +5626,7 @@ msgstr "دخیره و جدید:"
 #. odoo-javascript
 #: code:addons/web/static/src/search/control_panel/control_panel.xml:0
 msgid "Save View"
-msgstr ""
+msgstr "ذخیره نما"
 
 #. module: web
 #. odoo-javascript
@@ -5828,6 +5651,12 @@ msgstr "ذخیر به عنوان پیش فرض"
 #: code:addons/web/static/src/views/form/form_status_indicator/form_status_indicator.xml:0
 msgid "Save manually"
 msgstr "ذخیره دستی"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/translation_button.js:0
+msgid "Save this record and its parent to translate"
+msgstr "برای ترجمه، این رکورد و رکورد والد آن را ذخیره کنید"
 
 #. module: web
 #. odoo-javascript
@@ -5865,9 +5694,15 @@ msgstr "جستجوی بیشتر..."
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/views/fields/reference/reference_field.js:0
+msgid "Search a record..."
+msgstr "جستجوی یک رکورد..."
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_picker.xml:0
 msgid "Search emoji"
-msgstr ""
+msgstr "جستجوی ایموجی"
 
 #. module: web
 #. odoo-javascript
@@ -5917,7 +5752,7 @@ msgstr "جستجو: %s"
 #. odoo-javascript
 #: code:addons/web/static/src/views/debug_items.js:0
 msgid "SearchView"
-msgstr ""
+msgstr "نمای جستجو"
 
 #. module: web
 #: model:ir.model.fields,field_description:web.field_base_document_layout__secondary_color
@@ -5940,7 +5775,7 @@ msgstr "دیدن نمونه ها"
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.js:0
 msgid "See technical details"
-msgstr ""
+msgstr "مشاهده جزئیات فنی"
 
 #. module: web
 #. odoo-javascript
@@ -5980,7 +5815,7 @@ msgstr "انتخاب پیش فرض"
 #. odoo-javascript
 #: code:addons/web/static/src/core/model_field_selector/model_field_selector_popover.js:0
 msgid "Select a field"
-msgstr ""
+msgstr "فیلدی را انتخاب کنید"
 
 #. module: web
 #. odoo-javascript
@@ -6004,7 +5839,7 @@ msgstr "انتخاب همه"
 #. odoo-javascript
 #: code:addons/web/static/src/views/list/list_controller.xml:0
 msgid "Select all records matching the search"
-msgstr ""
+msgstr "انتخاب همه رکوردهای مطابق با جستجو"
 
 #. module: web
 #. odoo-javascript
@@ -6076,10 +5911,16 @@ msgstr "جداکننده"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Server action execution"
+msgstr ""
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/core/debug/debug_menu_items.xml:0
 #: code:addons/web/static/src/views/debug_items.js:0
 msgid "Set Default Values"
-msgstr ""
+msgstr "تنظیم مقادیر پیش‌فرض"
 
 #. module: web
 #. odoo-javascript
@@ -6115,8 +5956,7 @@ msgstr "تنظیم اولویت..."
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/datetime/datetime_field.js:0
 msgid ""
-"Set to true the full range input has to be display by default, even if "
-"empty."
+"Set to true the full range input has to be display by default, even if empty."
 msgstr ""
 "نمایش کامل محدوده ورودی را به طور پیش‌فرض روی true تنظیم کنید، حتی اگر خالی "
 "باشد."
@@ -6181,13 +6021,13 @@ msgstr "نمایش نمای %s"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/domain/domain_field.xml:0
 msgid "Show matching records"
-msgstr ""
+msgstr "نمایش رکوردهای دارای تطابق"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/datetime/datetime_field.js:0
 msgid "Show seconds"
-msgstr ""
+msgstr "نمایش ثانیه‌ها"
 
 #. module: web
 #. odoo-javascript
@@ -6248,6 +6088,8 @@ msgid ""
 "Something went wrong... If you really are stuck, share the report with your "
 "friendly support service"
 msgstr ""
+"خطایی رخ داده است... اگر واقعاً گیر کرده‌اید، گزارش را با خدمات پشتیبانی خود "
+"در میان بگذارید"
 
 #. module: web
 #. odoo-javascript
@@ -6315,7 +6157,7 @@ msgstr "وضعیت"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/statusbar/statusbar_field.xml:0
 msgid "Statusbar"
-msgstr ""
+msgstr "نوار وضعیت"
 
 #. module: web
 #. odoo-javascript
@@ -6376,7 +6218,7 @@ msgstr "پشتیبانی"
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/switch_company_menu/switch_company_menu.js:0
 msgid "Switch Company"
-msgstr ""
+msgstr "تغییر شرکت"
 
 #. module: web
 #. odoo-javascript
@@ -6408,8 +6250,8 @@ msgstr "نکته"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "TM"
 msgstr ""
-"متاسفم، اما شما هیچ متنی برای ترجمه ارائه نکرده‌اید. لطفاً متن مورد نظر خود "
-"را جهت ترجمه ارسال کنید."
+"متاسفم، اما شما هیچ متنی برای ترجمه ارائه نکرده‌اید. لطفاً متن مورد نظر خود را "
+"جهت ترجمه ارسال کنید."
 
 #. module: web
 #. odoo-javascript
@@ -6443,7 +6285,7 @@ msgstr "برچسب"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.view_base_document_layout
 msgid "Tagline"
-msgstr ""
+msgstr "شعار"
 
 #. module: web
 #. odoo-javascript
@@ -6546,25 +6388,25 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/controllers/action.py:0
 msgid "The action “%s” does not exist"
-msgstr ""
+msgstr "عمل «%s» وجود ندارد"
 
 #. module: web
 #. odoo-python
 #: code:addons/web/controllers/action.py:0
 msgid "The action “%s” does not exist."
-msgstr ""
+msgstr "عمل «%s» وجود ندارد."
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/install_scoped_app/install_scoped_app.xml:0
 msgid "The app cannot be installed with this browser"
-msgstr ""
+msgstr "این برنامه را نمی‌توان با این مرورگر نصب کرد"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/install_scoped_app/install_scoped_app.xml:0
 msgid "The app seems to be installed on your device"
-msgstr ""
+msgstr "به نظر می‌رسد این برنامه در دستگاه شما نصب شده است"
 
 #. module: web
 #. odoo-python
@@ -6581,23 +6423,41 @@ msgstr ""
 #: code:addons/web/static/src/views/fields/domain/domain_field.js:0
 msgid "The domain involves non-literals. Their evaluation might fail."
 msgstr ""
+"دامنه شامل مقادیر غیر ثابت است. ارزیابی آن‌ها ممکن است با شکست مواجه شود."
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/domain/domain_field.js:0
 msgid "The domain should not involve non-literals"
-msgstr ""
+msgstr "دامنه نباید شامل مقادیر غیر ثابت باشد"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/utils/files.js:0
+msgid "The file is not an image, resizing is not possible"
+msgstr "این فایل، فایل تصویری نیست و تغییر سایز امکان‌پذیر نیست"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/errors/error_dialogs.xml:0
 #: code:addons/web/static/src/public/error_notifications.js:0
 msgid ""
-"The operation was interrupted. This usually means that the current operation"
-" is taking too much time."
+"The operation was interrupted. This usually means that the current operation "
+"is taking too much time."
 msgstr ""
-"عملیات متوقف شد. این معمولا به این معنی است که عملیات فعلی زمان زیادی "
-"می‌گیرد."
+"عملیات متوقف شد. این معمولا به این معنی است که عملیات فعلی زمان زیادی می‌گیرد."
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/errors/error_dialogs.js:0
+msgid "The request sent to the server was too large"
+msgstr "درخواست ارسال شده به سرور بیش از حد بزرگ بود"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/utils/files.js:0
+msgid "The resizing of the image failed"
+msgstr "تغییر سایز تصویر با خطا مواجه شد"
 
 #. module: web
 #. odoo-javascript
@@ -6609,9 +6469,11 @@ msgstr "فیلد انتخاب شده برای تکمیل پیش‌فرض امض�
 #. odoo-javascript
 #: code:addons/web/static/src/core/utils/files.js:0
 msgid ""
-"The selected file (%(size)sB) is larger than the maximum allowed file size "
-"(%(maxSize)sB)."
+"The selected file (%(size)sB) is larger than the maximum allowed file size (%"
+"(maxSize)sB)."
 msgstr ""
+"سایز فایل انتخاب شده (%(size)sB) بیشتر از حداکثر سایز مجاز برای فایل (%"
+"(maxSize)sB) است."
 
 #. module: web
 #. odoo-javascript
@@ -6632,6 +6494,8 @@ msgid ""
 "There are too many data. The graph only shows a sample. Use the filters to "
 "refine the scope."
 msgstr ""
+"داده‌ها بسیار زیاد هستند. نمودار تنها نمونه‌ای از داده‌ها را نمایش می‌دهد. برای "
+"محدود کردن محدوده داده از فیلترها استفاده کنید."
 
 #. module: web
 #. odoo-python
@@ -6677,7 +6541,7 @@ msgstr "این دامنه پشتیبانی نشده است."
 #. odoo-javascript
 #: code:addons/web/static/src/search/control_panel/control_panel.js:0
 msgid "This embedded action is global and will be removed for everyone."
-msgstr ""
+msgstr "عمل جایگذاری شده سراسری است و برای همه حذف خواهد شد."
 
 #. module: web
 #. odoo-javascript
@@ -6755,6 +6619,12 @@ msgstr "زمان"
 
 #. module: web
 #. odoo-javascript
+#: code:addons/web/static/src/webclient/debug/profiling/profiling_item.xml:0
+msgid "Time Limit (seconds)"
+msgstr "محدودیت زمانی (ثانیه)"
+
+#. module: web
+#. odoo-javascript
 #: code:addons/web/static/src/views/fields/datetime/datetime_field.js:0
 msgid "Time interval"
 msgstr "بازه زمانی"
@@ -6764,10 +6634,12 @@ msgstr "بازه زمانی"
 #: code:addons/web/static/src/views/fields/timezone_mismatch/timezone_mismatch_field.js:0
 msgid ""
 "Timezone Mismatch : This timezone is different from that of your browser.\n"
-"Please, set the same timezone as your browser's to avoid time discrepancies in your system."
+"Please, set the same timezone as your browser's to avoid time discrepancies "
+"in your system."
 msgstr ""
 "Timezone Mismatch : این منطقه زمانی با منطقه زمانی مرورگر شما متفاوت است.\n"
-"لطفاً برای جلوگیری از تفاوت‌های زمانی در سیستم شما، همان منطقه زمانی مرورگر خود را تنظیم کنید."
+"لطفاً برای جلوگیری از تفاوت‌های زمانی در سیستم شما، همان منطقه زمانی مرورگر "
+"خود را تنظیم کنید."
 
 #. module: web
 #. odoo-javascript
@@ -6792,13 +6664,13 @@ msgstr "عنوان"
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_picker.xml:0
 msgid "To next categories"
-msgstr ""
+msgstr "دسته‌بندی بعد"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_picker.xml:0
 msgid "To previous categories"
-msgstr ""
+msgstr "دسته‌بندی قبل"
 
 #. module: web
 #. odoo-javascript
@@ -6998,21 +6870,23 @@ msgstr "US12345671"
 #. odoo-javascript
 #: code:addons/web/static/src/core/barcode/barcode_dialog.xml:0
 msgid "Unable to access camera"
-msgstr ""
+msgstr "دسترسی به دوربین امکان‌پذیر نیست"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/webclient/actions/reports/utils.js:0
 msgid ""
-"Unable to find Wkhtmltopdf on this system. The report will be shown in "
-"html.%(link)s"
+"Unable to find Wkhtmltopdf on this system. The report will be shown in html.%"
+"(link)s"
 msgstr ""
+"Wkhtmltopdf در این سیستم یافت نشد. گزارش به‌صورت HTML نمایش داده خواهد شد.%"
+"(link)s"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/views/form/form_status_indicator/form_status_indicator.xml:0
 msgid "Unable to save. Correct the issue or discard all changes"
-msgstr ""
+msgstr "امکان ذخیره وجود ندارد. مشکل را برطرف کنید یا تمام تغییرات را لغو کنید"
 
 #. module: web
 #. odoo-javascript
@@ -7068,7 +6942,7 @@ msgstr "عدم انتخاب همه"
 #. odoo-python
 #: code:addons/web/controllers/json.py:0
 msgid "Unsupported server action"
-msgstr ""
+msgstr "عملیات سرور پشتیبانی نمی‌شود"
 
 #. module: web
 #. odoo-javascript
@@ -7164,7 +7038,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web/static/src/core/user_switch/user_switch.xml:0
 msgid "Use another user"
-msgstr ""
+msgstr "استفاده از کاربر دیگر"
 
 #. module: web
 #. odoo-javascript
@@ -7173,14 +7047,13 @@ msgstr ""
 msgid ""
 "Use it with the 'User-friendly format' option to customize the formatting."
 msgstr ""
-"از آن با گزینه 'قالب‌بندی کاربرپسند' برای سفارشی‌سازی قالب‌بندی استفاده "
-"کنید."
+"از آن با گزینه 'قالب‌بندی کاربرپسند' برای سفارشی‌سازی قالب‌بندی استفاده کنید."
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/search/custom_favorite_item/custom_favorite_item.xml:0
 msgid "Use this filter by default when opening this view"
-msgstr ""
+msgstr "به هنگام باز کردن این نما به صورت پیش‌فرض از این فیلتر استفاده شود"
 
 #. module: web
 #. odoo-javascript
@@ -7262,7 +7135,7 @@ msgstr "مقدار پشتیبانی نمی‌شود"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/gauge/gauge_field.js:0
 msgid "Value: %(value)s"
-msgstr ""
+msgstr "مقدار:‌ %(value)s"
 
 #. module: web
 #. odoo-javascript
@@ -7300,13 +7173,13 @@ msgstr "نما"
 #. odoo-javascript
 #: code:addons/web/static/src/views/list/list_renderer.xml:0
 msgid "View Button"
-msgstr ""
+msgstr "نمایش دکمه"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/views/widgets/documentation_link/documentation_link.xml:0
 msgid "View Documentation"
-msgstr ""
+msgstr "مشاهده اسناد راهنما"
 
 #. module: web
 #. odoo-javascript
@@ -7396,7 +7269,7 @@ msgstr "آزمایشهای وب"
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.unit_tests_suite
 msgid "Web Unit Tests"
-msgstr ""
+msgstr "تست‌های واحد وب"
 
 #. module: web
 #: model:ir.model.fields,field_description:web.field_base_document_layout__website
@@ -7433,7 +7306,7 @@ msgstr "آفرین!"
 #. odoo-javascript
 #: code:addons/web/static/src/views/fields/dynamic_placeholder_popover.xml:0
 msgid "What should we write if the field is empty"
-msgstr ""
+msgstr "اگر فیلد خالی باشد چه چیزی نوشته شود؟"
 
 #. module: web
 #. odoo-javascript
@@ -7442,8 +7315,7 @@ msgid ""
 "Whether or not this Property Field is displayed in the Calendar, Cards & "
 "Kanban views"
 msgstr ""
-"آیا این فیلد ویژگی در نماهای تقویم، کارت‌ها و کانبان نمایش داده می‌شود یا "
-"خیر؟"
+"آیا این فیلد ویژگی در نماهای تقویم، کارت‌ها و کانبان نمایش داده می‌شود یا خیر؟"
 
 #. module: web
 #. odoo-javascript
@@ -7472,7 +7344,7 @@ msgstr "برای ایجاد سوابق به صورت مشروط یک دامنه 
 #. module: web
 #: model_terms:ir.ui.view,arch_db:web.view_base_document_layout
 msgid "Write your phone, email, bank account, tax ID, ..."
-msgstr ""
+msgstr "شماره تلفن، ایمیل، حساب بانکی، شناسه مالیاتی و... را بنویسید"
 
 #. module: web
 #. odoo-python
@@ -7541,7 +7413,7 @@ msgstr "شما آفلاین هستید"
 #. odoo-javascript
 #: code:addons/web/static/src/core/install_scoped_app/install_scoped_app.xml:0
 msgid "You can install the app from the browser menu"
-msgstr ""
+msgstr "می‌توانید از منوی مرورگر برنامه را نصب کنید"
 
 #. module: web
 #. odoo-javascript
@@ -7553,7 +7425,7 @@ msgstr "شما به مدل \"%s\" دسترسی ندارید."
 #. odoo-python
 #: code:addons/web/models/models.py:0
 msgid "You don't have access to this record"
-msgstr ""
+msgstr "شما به این رکورد دسترسی ندارید"
 
 #. module: web
 #. odoo-javascript
@@ -7574,7 +7446,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/web/controllers/json.py:0
 msgid "You need export permissions to use the /json route"
-msgstr ""
+msgstr "برای استفاده از مسیر /json نیازمند مجوز اکسپورت هستید"
 
 #. module: web
 #. odoo-javascript
@@ -7604,9 +7476,11 @@ msgstr ""
 #: code:addons/web/static/src/webclient/actions/reports/utils.js:0
 msgid ""
 "You should upgrade your version of Wkhtmltopdf to at least 0.12.0 in order "
-"to get a correct display of headers and footers as well as support for "
-"table-breaking between pages.%(link)s"
+"to get a correct display of headers and footers as well as support for table-"
+"breaking between pages.%(link)s"
 msgstr ""
+"باید نسخه Wkhtmltopdf خود را حداقل به 0.12.0 ارتقاء دهید تا سربرگ‌ها و "
+"پابرگ‌ها درست نمایش داده شوند و تقسیم جدول بین صفحات پشتیبانی شود.%(link)s"
 
 #. module: web
 #. odoo-javascript
@@ -7622,14 +7496,16 @@ msgid ""
 "Your installation of Wkhtmltopdf seems to be broken. The report will be "
 "shown in html.%(link)s"
 msgstr ""
+"به نظر می‌رسد نصب Wkhtmltopdf شما دچار مشکل شده است. گزارش به‌صورت HTML نمایش "
+"داده خواهد شد.%(link)s"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "ZZZ"
 msgstr ""
-"متاسفانه، متنی که باید ترجمه شود در درخواست شما وجود ندارد. لطفاً متن اصلی "
-"را ارائه دهید تا بتوانم آن را به فارسی ترجمه کنم."
+"متاسفانه، متنی که باید ترجمه شود در درخواست شما وجود ندارد. لطفاً متن اصلی را "
+"ارائه دهید تا بتوانم آن را به فارسی ترجمه کنم."
 
 #. module: web
 #. odoo-javascript
@@ -10686,7 +10562,9 @@ msgstr "تابوت"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "cog"
 msgstr ""
-"متن ارائه شده برای ترجمه به زبان فارسی شامل تنها یک کلمه \"cog\" است و هیچ برچسب HTML یا محتوای اضافی دیگری ندارد. برای حفظ ساختار و قالب متن اصلی، تنها ترجمه کلمه ارائه شده در زیر آمده است:\n"
+"متن ارائه شده برای ترجمه به زبان فارسی شامل تنها یک کلمه \"cog\" است و هیچ "
+"برچسب HTML یا محتوای اضافی دیگری ندارد. برای حفظ ساختار و قالب متن اصلی، "
+"تنها ترجمه کلمه ارائه شده در زیر آمده است:\n"
 "\n"
 "چرخ‌دنده"
 
@@ -12651,8 +12529,8 @@ msgstr "عینک‌ها"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "eyeroll"
 msgstr ""
-"<! - واژه \"eyeroll\" در اینجا عنصر خاصی مانند یک تکه کد یا نام متغیر بوده و"
-" نیازی به ترجمه ندارد - !>"
+"<! - واژه \"eyeroll\" در اینجا عنصر خاصی مانند یک تکه کد یا نام متغیر بوده و "
+"نیازی به ترجمه ندارد - !>"
 
 #. module: web
 #. odoo-javascript
@@ -15301,6 +15179,12 @@ msgstr "هُنگبائو"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "i"
+msgstr "i"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "ice"
 msgstr "یخ"
 
@@ -15387,8 +15271,8 @@ msgstr "بیماری"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "imp"
 msgstr ""
-"متاسفانه، متن \"imp\" بسیار کوتاه است و اطلاعات دقیق یا کاربرد خاصی مرتبط با"
-" ماژول Odoo به همراه ندارد که قابل ترجمه باشد. در صورت امکان، لطفاً متن "
+"متاسفانه، متن \"imp\" بسیار کوتاه است و اطلاعات دقیق یا کاربرد خاصی مرتبط با "
+"ماژول Odoo به همراه ندارد که قابل ترجمه باشد. در صورت امکان، لطفاً متن "
 "کامل‌تری ارائه دهید تا به ترجمه مناسب و دقیق‌تری دست یابیم."
 
 #. module: web
@@ -16609,8 +16493,8 @@ msgstr "مارمولک"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "llama"
 msgstr ""
-"متأسفانه به نظر می‌رسد متنی به غیر از \"llama\" جهت ترجمه ارائه نشده است. در"
-" صورت امکان، لطفاً متن کامل را برای ترجمه ارائه دهید."
+"متأسفانه به نظر می‌رسد متنی به غیر از \"llama\" جهت ترجمه ارائه نشده است. در "
+"صورت امکان، لطفاً متن کامل را برای ترجمه ارائه دهید."
 
 #. module: web
 #. odoo-javascript
@@ -17470,25 +17354,25 @@ msgstr "ماژول /home/esmaeil/m_t/web از اودو"
 #. odoo-javascript
 #: code:addons/web/static/src/core/tree_editor/tree_editor_operator_editor.js:0
 msgid "match"
-msgstr ""
+msgstr "مطابق است"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/tree_editor/tree_editor_operator_editor.js:0
 msgid "match none of"
-msgstr ""
+msgstr "مطابقت با هیچ‌کدام"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/tree_editor/tree_editor_operator_editor.js:0
 msgid "matches"
-msgstr ""
+msgstr "مطابق است"
 
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/tree_editor/tree_editor_operator_editor.js:0
 msgid "matches none of"
-msgstr ""
+msgstr "مطابقت با هیچ‌کدام"
 
 #. module: web
 #. odoo-javascript
@@ -18661,6 +18545,12 @@ msgstr "آجیل"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "o"
+msgstr "o"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "ocean"
 msgstr "اقیانوس"
 
@@ -19385,9 +19275,16 @@ msgstr "پاستا"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "pastie"
 msgstr ""
-"<p>این متن مربوط به ماژول‌های Odoo است، به‌ویژه ماژول /home/esmaeil/m_t/web. لطفاً متن را به زبان <b>فارسی</b> ترجمه کنید، به طوری که تمامی محتوا، از جمله متن‌های درون تگ‌های HTML، به طور کامل ترجمه شوند. برای مثال، اگر متنی بین دو تگ قرار گرفته است، مطمئن شوید که متن ترجمه شده هم بین همان دو تگ باشد.</p>\n"
+"<p>این متن مربوط به ماژول‌های Odoo است، به‌ویژه ماژول /home/esmaeil/m_t/web. "
+"لطفاً متن را به زبان <b>فارسی</b> ترجمه کنید، به طوری که تمامی محتوا، از جمله "
+"متن‌های درون تگ‌های HTML، به طور کامل ترجمه شوند. برای مثال، اگر متنی بین دو "
+"تگ قرار گرفته است، مطمئن شوید که متن ترجمه شده هم بین همان دو تگ باشد.</p>\n"
 "\n"
-"<p>تگ‌های HTML اصلی، کاراکترهای ویژه مانند % و جای‌نگهدارهایی مانند %s یا %d را حفظ کنید. اطمینان حاصل کنید که تعداد خطوط در متن ترجمه شده دقیقاً با تعداد خطوط در متن اصلی مطابقت دارد. به زمینه خاص ماژول‌های Odoo توجه کنید، زیرا معانی کلمات ممکن است در ماژول‌ها متفاوت باشد و اطمینان حاصل کنید که ترجمه به‌طور دقیق نیت اصلی را بازتاب می‌دهد.</p>"
+"<p>تگ‌های HTML اصلی، کاراکترهای ویژه مانند % و جای‌نگهدارهایی مانند %s یا %d "
+"را حفظ کنید. اطمینان حاصل کنید که تعداد خطوط در متن ترجمه شده دقیقاً با تعداد "
+"خطوط در متن اصلی مطابقت دارد. به زمینه خاص ماژول‌های Odoo توجه کنید، زیرا "
+"معانی کلمات ممکن است در ماژول‌ها متفاوت باشد و اطمینان حاصل کنید که ترجمه "
+"به‌طور دقیق نیت اصلی را بازتاب می‌دهد.</p>"
 
 #. module: web
 #. odoo-javascript
@@ -19430,8 +19327,8 @@ msgstr "پنجه‌ها"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "pc"
 msgstr ""
-"متاسفانه متن \"pc\" به اندازه کافی محتوا ندارد تا بتوان آن را به فارسی ترجمه"
-" کرد. لطفاً متن کامل‌تری ارائه دهید تا ترجمه دقیق صورت گیرد."
+"متاسفانه متن \"pc\" به اندازه کافی محتوا ندارد تا بتوان آن را به فارسی ترجمه "
+"کرد. لطفاً متن کامل‌تری ارائه دهید تا ترجمه دقیق صورت گیرد."
 
 #. module: web
 #. odoo-javascript
@@ -20723,18 +20620,17 @@ msgstr "<پذیرش>"
 msgid "query"
 msgstr ""
 "متن: \\n در اینجا ماژول Odoo خاصی به نام /home/esmaeil/m_t/web را بررسی "
-"می‌کنیم. این متن نشان‌دهنده ویژگی‌ها و قابلیت‌های این ماژول است که در زیر "
-"بررسی خواهند شد. \\n ویژگی‌های کلیدی \\n - قابلیت اجرای فرایندهای پیچیده "
-"تجاری \\n - رابط کاربری ساده و کاربرپسند \\n - یکپارچگی با دیگر ماژول‌های "
-"Odoo \\n - امکانات گزارش‌دهی و تحلیل \\n نحوه نصب \\n برای نصب این ماژول، "
-"ابتدا باید به مسیر /home/esmaeil/m_t/web رفته و سپس دستورات نصب را اجرا "
-"کنید. \\n نحوه استفاده \\n پس از نصب، به منوی تنظیمات رفته و ماژول را فعال "
-"کنید. پس از فعال‌سازی، می‌توانید از ویژگی‌های کاربردی این ماژول بهره‌مند "
-"شوید.\\n \\n اگر در هر قسمت از نصب یا استفاده مشکل داشتید، به اسناد مربوطه "
-"مراجعه کنید و یا با پشتیبانی فنی تماس بگیرید. \\n نکات مهم \\n - قبل از نصب،"
-" اطمینان حاصل کنید که نسخه Odoo شما با این ماژول سازگار است. \\n - به "
-"روزرسانی‌های مرتب برای این ماژول منتشر می‌شود که می‌تواند قابلیت‌های جدیدی "
-"اضافه کند. \\n پایان متن:"
+"می‌کنیم. این متن نشان‌دهنده ویژگی‌ها و قابلیت‌های این ماژول است که در زیر بررسی "
+"خواهند شد. \\n ویژگی‌های کلیدی \\n - قابلیت اجرای فرایندهای پیچیده تجاری \\n "
+"- رابط کاربری ساده و کاربرپسند \\n - یکپارچگی با دیگر ماژول‌های Odoo \\n - "
+"امکانات گزارش‌دهی و تحلیل \\n نحوه نصب \\n برای نصب این ماژول، ابتدا باید به "
+"مسیر /home/esmaeil/m_t/web رفته و سپس دستورات نصب را اجرا کنید. \\n نحوه "
+"استفاده \\n پس از نصب، به منوی تنظیمات رفته و ماژول را فعال کنید. پس از "
+"فعال‌سازی، می‌توانید از ویژگی‌های کاربردی این ماژول بهره‌مند شوید.\\n \\n اگر در "
+"هر قسمت از نصب یا استفاده مشکل داشتید، به اسناد مربوطه مراجعه کنید و یا با "
+"پشتیبانی فنی تماس بگیرید. \\n نکات مهم \\n - قبل از نصب، اطمینان حاصل کنید "
+"که نسخه Odoo شما با این ماژول سازگار است. \\n - به روزرسانی‌های مرتب برای این "
+"ماژول منتشر می‌شود که می‌تواند قابلیت‌های جدیدی اضافه کند. \\n پایان متن:"
 
 #. module: web
 #. odoo-javascript
@@ -20747,6 +20643,12 @@ msgstr "پرسش"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "quiet"
 msgstr "ساکت"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "r"
+msgstr "r"
 
 #. module: web
 #. odoo-javascript
@@ -23234,7 +23136,7 @@ msgstr "ستاره-زده"
 #. odoo-javascript
 #: code:addons/web/static/src/core/tree_editor/tree_editor_operator_editor.js:0
 msgid "starts with"
-msgstr ""
+msgstr "شروع می‌شود با"
 
 #. module: web
 #. odoo-javascript
@@ -23627,8 +23529,8 @@ msgstr "ریل معلق"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "swan"
 msgstr ""
-"قو<button>ن<bold>iپ</bold><csv>لiخا</csv>ن</button><input>%s<button> ارا "
-"</button></input>ن<bold>قلابiرا</bold>سiفخ<snap>0٪</snap>"
+"قو<button>ن<bold>iپ</bold><csv>لiخا</csv>ن</button><input>%s<button> ارا </"
+"button></input>ن<bold>قلابiرا</bold>سiفخ<snap>0٪</snap>"
 
 #. module: web
 #. odoo-javascript
@@ -24594,8 +24496,8 @@ msgstr "تی‌شرت"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "tub"
 msgstr ""
-"متاسفم، متن کامل با برچسب‌های HTML برای ترجمه ارائه نشده است. لطفاً متن کامل"
-" و ساختار HTML را برای دریافت ترجمه دقیق ارائه دهید."
+"متاسفم، متن کامل با برچسب‌های HTML برای ترجمه ارائه نشده است. لطفاً متن کامل و "
+"ساختار HTML را برای دریافت ترجمه دقیق ارائه دهید."
 
 #. module: web
 #. odoo-javascript
@@ -24664,8 +24566,8 @@ msgid "tv"
 msgstr ""
 "متن ارائه شده کوتاه و تنها شامل حروف \"tv\" است که احتمالاً به عنوان یک "
 "شناسه‌ی خاص یا نام متغیر در متن اصلی به کار رفته است. برای چنین مواردی که "
-"مربوط به شناسه یا نام خاصی است، معمولاً نیاز به ترجمه نیست و بهتر است "
-"همانطور که هست حفظ شود."
+"مربوط به شناسه یا نام خاصی است، معمولاً نیاز به ترجمه نیست و بهتر است همانطور "
+"که هست حفظ شود."
 
 #. module: web
 #. odoo-javascript
@@ -24984,6 +24886,12 @@ msgstr ""
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "v"
+msgstr "v"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "vague"
 msgstr "مبهم"
 
@@ -25046,8 +24954,8 @@ msgstr "چراغ‌های راهنمایی عمودی"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "vest"
 msgstr ""
-"<div> <p>ماژول</p> <p>مسیر: /home/esmaeil/m_t/web</p> <p>ودریافت فصل</p> "
-"</div>"
+"<div> <p>ماژول</p> <p>مسیر: /home/esmaeil/m_t/web</p> <p>ودریافت فصل</p> </"
+"div>"
 
 #. module: web
 #. odoo-javascript
@@ -26372,6 +26280,12 @@ msgstr "wry"
 #. module: web
 #. odoo-javascript
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "x"
+msgstr "x"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "yacht"
 msgstr "یادداشت"
 
@@ -26409,7 +26323,7 @@ msgstr "یای"
 #. odoo-javascript
 #: code:addons/web/static/src/core/tree_editor/tree_editor_components.js:0
 msgid "years"
-msgstr ""
+msgstr "سال"
 
 #. module: web
 #. odoo-javascript
@@ -26656,3 +26570,242 @@ msgstr "\"جای خالی\""
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "ココ"
 msgstr "ココ"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "サ"
+msgstr "サ"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "割"
+msgstr "割"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "可"
+msgstr "可"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "合"
+msgstr "合"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "営"
+msgstr "営"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "得"
+msgstr "得"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "指"
+msgstr "指"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "月"
+msgstr "月"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "有"
+msgstr "有"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "満"
+msgstr "満"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "無"
+msgstr "無"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "申"
+msgstr "申"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "祝"
+msgstr "祝"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "禁"
+msgstr "禁"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "秘"
+msgstr "秘"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
+msgid "空"
+msgstr "空"
+
+#~ msgid "00"
+#~ msgstr ""
+#~ "I'm sorry, the text you'd like translated wasn't provided. Could you "
+#~ "please supply the original text for translation?"
+
+#~ msgid "07/08/2020"
+#~ msgstr "07/08/2020"
+
+#~ msgid "08/07/2020"
+#~ msgstr "08/07/2020"
+
+#~ msgid "1.30"
+#~ msgstr "۱.۳۰"
+
+#~ msgid "10"
+#~ msgstr "10"
+
+#~ msgid "10.30"
+#~ msgstr "۱۰.۳۰"
+
+#~ msgid "100"
+#~ msgstr "100"
+
+#~ msgid "10:00"
+#~ msgstr "10:00"
+
+#~ msgid "10:30"
+#~ msgstr "۱۰:۳۰"
+
+#~ msgid "11"
+#~ msgstr "11"
+
+#~ msgid "11.30"
+#~ msgstr "۱۱.۳۰"
+
+#~ msgid "11:00"
+#~ msgstr "۱۱:۰۰"
+
+#~ msgid "11:30"
+#~ msgstr "۱۱:۳۰"
+
+#~ msgid "12"
+#~ msgstr "12"
+
+#~ msgid "12.30"
+#~ msgstr "۱۲.۳۰"
+
+#~ msgid "1234"
+#~ msgstr "۱۲۳۴"
+
+#~ msgid "12:00"
+#~ msgstr "۱۲:۰۰"
+
+#~ msgid "12:30"
+#~ msgstr "12:30"
+
+#~ msgid "18"
+#~ msgstr "18"
+
+#~ msgid "1:00"
+#~ msgstr "1:00"
+
+#~ msgid "1:30"
+#~ msgstr "۱:۳۰"
+
+#~ msgid "2.30"
+#~ msgstr "2.30"
+
+#~ msgid "2:00"
+#~ msgstr "2:00"
+
+#~ msgid "2:30"
+#~ msgstr "۲:۳۰"
+
+#~ msgid "3.30"
+#~ msgstr "۳.۳۰"
+
+#~ msgid "3:00"
+#~ msgstr "3:00"
+
+#~ msgid "3:30"
+#~ msgstr "۳:۳۰"
+
+#~ msgid "4.30"
+#~ msgstr "۴.۳۰"
+
+#~ msgid "4:00"
+#~ msgstr "۴:۰۰"
+
+#~ msgid "4:30"
+#~ msgstr "۴:۳۰"
+
+#~ msgid "5.30"
+#~ msgstr "<p>۵.۳۰</p>"
+
+#~ msgid "5:00"
+#~ msgstr "۵:۰۰"
+
+#~ msgid "5:30"
+#~ msgstr "5:30"
+
+#~ msgid "6.30"
+#~ msgstr "۶.۳۰"
+
+#~ msgid "6:00"
+#~ msgstr "6:00"
+
+#~ msgid "6:30"
+#~ msgstr "ساعت ۶:۳۰"
+
+#~ msgid "7.30"
+#~ msgstr "7.30"
+
+#~ msgid "7:00"
+#~ msgstr "۷:۰۰"
+
+#~ msgid "7:30"
+#~ msgstr "۷:۳۰"
+
+#~ msgid "8.30"
+#~ msgstr "۸.۳۰"
+
+#~ msgid "8:00"
+#~ msgstr "8:00"
+
+#~ msgid "8:30"
+#~ msgstr "8:۳۰"
+
+#~ msgid "9.30"
+#~ msgstr "۹٫۳۰"
+
+#~ msgid "9:00"
+#~ msgstr "9:00"
+
+#~ msgid "9:30"
+#~ msgstr ""
+#~ "I'm sorry, but it seems that the text you want me to translate is "
+#~ "missing. Please provide the specific text you would like translated into "
+#~ "Persian, and I will assist you."
+
+#~ msgid "<span itemprop=\"name\">Deco Addict</span>"
+#~ msgstr "<span itemprop=\"name\">دکو ادیکت</span>"

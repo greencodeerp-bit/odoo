@@ -12,7 +12,16 @@ export function pickSelect(name) {
         {
             content: `picking select attribute with name ${name}`,
             trigger: `.modal .configurator_select:has(option:contains('${name}'))`,
-            run: `select ${name}`,
+            run: `selectByLabel ${name}`,
+        },
+    ];
+}
+export function pickMulti(name) {
+    return [
+        {
+            content: `picking multi attribute with name ${name}`,
+            trigger: `.modal .form-check-label:contains('${name}')`,
+            run: "click",
         },
     ];
 }

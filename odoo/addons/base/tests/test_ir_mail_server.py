@@ -3,16 +3,18 @@
 
 import email.message
 import email.policy
+import smtplib
 
 from unittest.mock import patch
 
 import psycopg2.errors
 
 from odoo import tools
+from odoo.addons.base.models.ir_mail_server import MailDeliveryException
 from odoo.addons.base.tests import test_mail_examples
 from odoo.addons.base.tests.common import MockSmtplibCase
 from odoo.tests import tagged, users
-from odoo.tests.common import TransactionCase
+from odoo.tests.common import Like, TransactionCase
 from odoo.tools import mute_logger
 from odoo.tools import config
 
@@ -298,6 +300,25 @@ class TestIrMailServer(TransactionCase, MockSmtplibCase):
                 from_filter=False,
             )
 
+    def test_mail_server_send_email_error_shows_server_name(self):
+        message = self._build_email(mail_from='specific_user@test.mycompany.com')
+
+        with (
+            self.mock_smtplib_connection(),
+            patch.object(self.testing_smtp_session, 'send_message', side_effect=smtplib.SMTPDataError(550, b'failure')),
+            self.assertRaisesRegex(MailDeliveryException, r"User specific server"),
+            self.assertLogs('odoo.addons.base.models.ir_mail_server', 'INFO') as capture,
+        ):
+            self.env['ir.mail_server'].send_email(message, mail_server_id=self.mail_server_user.id)
+
+        self.assertEqual(capture.output, [
+            Like(
+                "INFO:odoo.addons.base.models.ir_mail_server:"
+                "Mail delivery failed via SMTP server 'User specific server'.\n"
+                "SMTPDataError: ..."
+            ),
+        ])
+
     @mute_logger('odoo.models.unlink', 'odoo.addons.base.models.ir_mail_server')
     def test_mail_server_send_email_context_force(self):
         """ Allow to force notifications_email / bounce_address from context
@@ -341,6 +362,25 @@ class TestIrMailServer(TransactionCase, MockSmtplibCase):
             message_from='"specific_user" <test@custom_domain.com>',
             from_filter='random.domain',
         )
+
+    @patch.dict(config.options, {'smtp_user': 'config-user', 'smtp_password': 'config-password', 'smtp_server': 'config-host.com'})
+    def test_mail_server_send_email_explicit_host(self):
+        # use the CLI server
+        with self.subTest("Use CLI server"), self.mock_smtplib_connection(), patch.object(self.testing_smtp_session, 'login') as login:
+            message = self._build_email(mail_from='specific_user@test.com')
+            self.env['ir.mail_server'].send_email(message, smtp_server='config-host.com')
+            login.assert_called_once_with('config-user', 'config-password')
+
+        # don't use the CLI server
+        for user in (None, 'explicit-user'):
+            with self.subTest(user=user), self.mock_smtplib_connection(), patch.object(self.testing_smtp_session, 'login') as login:
+                message = self._build_email(mail_from='specific_user@test.com')
+                self.env['ir.mail_server'].send_email(message, smtp_server='example.com', smtp_user=user)
+                if user:
+                    login.assert_called_once_with(user, '')
+                else:
+                    login.assert_not_called()
+                self.assertEqual(len(self.emails), 1)
 
     @mute_logger('odoo.models.unlink')
     def test_mail_server_send_email_IDNA(self):
@@ -474,7 +514,7 @@ class TestIrMailServer(TransactionCase, MockSmtplibCase):
                 )
 
     def test_eml_attachment_encoding(self):
-        """Test that message/rfc822 attachments are encoded using 7bit, 8bit, or binary encoding."""
+        """Test that message/rfc822 attachments are encoded using 7bit, 8bit, or binary encoding per RFC."""
         IrMailServer = self.env['ir.mail_server']
 
         # Create a sample .eml file content
@@ -490,12 +530,43 @@ class TestIrMailServer(TransactionCase, MockSmtplibCase):
             attachments=attachments,
         )
 
-        # Verify that the attachment is correctly encoded
         acceptable_encodings = {'7bit', '8bit', 'binary'}
+        found_rfc822_part = False
+
         for part in message.iter_attachments():
             if part.get_content_type() == 'message/rfc822':
+                found_rfc822_part = True
+                # Get Content-Transfer-Encoding, defaulting to '7bit' if not present (per RFC)
+                encoding = part.get('Content-Transfer-Encoding', '7bit').lower()
+
                 self.assertIn(
-                    part.get('Content-Transfer-Encoding'),
+                    encoding,
                     acceptable_encodings,
-                    "The message/rfc822 attachment should be encoded using 7bit, 8bit, or binary encoding.",
+                    f"RFC violation: message/rfc822 attachment has Content-Transfer-Encoding '{encoding}'. "
+                    f"Only 7bit, 8bit, or binary encoding is permitted per RFC 2046 Section 5.2.1."
                 )
+
+        self.assertTrue(found_rfc822_part, "No message/rfc822 attachment found in the built email")
+
+    def test_eml_message_serialization_with_non_ascii(self):
+        """Ensure an email with a message/rfc822 attachment containing non-ASCII chars can be serialized."""
+        IrMailServer = self.env['ir.mail_server']
+
+        # .eml content with non-ASCII character
+        eml_content = "From: user@example.com\nTo: user2@example.com\nSubject: Test\n\nBody with é"
+        attachments = [('test.eml', eml_content.encode(), 'message/rfc822')]
+
+        message = IrMailServer.build_email(
+            email_from='john.doe@from.example.com',
+            email_to='destinataire@to.example.com',
+            subject='Serialization test',
+            body='This email contains a .eml attachment.',
+            attachments=attachments,
+        )
+
+        try:
+            serialized = message.as_string().encode('utf-8')
+        except UnicodeEncodeError as e:
+            raise AssertionError("Email with non-ASCII .eml attachment could not be serialized") from e
+
+        self.assertIsInstance(serialized, bytes)

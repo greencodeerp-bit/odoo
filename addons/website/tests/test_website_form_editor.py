@@ -2,11 +2,13 @@
 
 from unittest.mock import patch
 
-from odoo.http import request
+from odoo.exceptions import AccessError, ValidationError
+from odoo.http import GeoIP, request
+from odoo.tests.common import TransactionCase, tagged
+
 from odoo.addons.base.tests.common import HttpCaseWithUserPortal
 from odoo.addons.website.controllers.form import WebsiteForm
 from odoo.addons.website.tools import MockRequest
-from odoo.tests.common import tagged, TransactionCase
 
 
 @tagged('post_install', '-at_install')
@@ -44,6 +46,16 @@ class TestWebsiteFormEditor(HttpCaseWithUserPortal):
             self.env.company.email,
             'The email was not edited, the form should still have been sent to the company email')
 
+    def test_website_form_phone_geoip_prefix(self):
+        contactus = self.env.ref('website.contactus')
+        contactus.arch_db = contactus.arch_db.replace('name="phone"', 'name="phone" required="1"')
+        with patch.object(GeoIP, 'country_code', 'BE'):
+            self.start_tour('/contactus', 'website_form_phone_geoip_prefix')
+        mail = self.env['mail.mail'].search([], order='id desc', limit=1)
+        self.assertIn('john@doe.example.com', mail.body_html)
+        self.assertIn('0470123456', mail.body_html)
+        self.assertNotIn('+32', mail.body_html, "A phone left at the prefilled country code should not be sent")
+
     def test_website_form_conditional_required_checkboxes(self):
         self.start_tour('/', 'website_form_conditional_required_checkboxes', login="admin")
 
@@ -66,8 +78,19 @@ class TestWebsiteFormEditor(HttpCaseWithUserPortal):
     def test_website_form_nested_forms(self):
         self.start_tour('/my/account', 'website_form_nested_forms', login='admin')
 
+
 @tagged('post_install', '-at_install')
 class TestWebsiteForm(TransactionCase):
+
+    def setUp(self):
+        super().setUp()
+        self.partner_model = self.env['ir.model'].search([('model', '=', 'res.partner')])
+        self.test_field = self.env['ir.model.fields'].create({
+            'name': 'x_test_field',
+            'model_id': self.partner_model.id,
+            'ttype': 'char',
+            'field_description': 'test',
+        })
 
     def test_website_form_html_escaping(self):
         website = self.env['website'].browse(1)
@@ -105,3 +128,55 @@ class TestWebsiteForm(TransactionCase):
                 )
             self.assertEqual(response.status_code, 200)
             self.assertTrue(response.data.startswith(b'{"id":'))
+
+    def test_cannot_delete_field_used_in_website_form(self):
+        """
+        Test that deleting a field used in a website form raises a ValidationError.
+        """
+        self.env['ir.ui.view'].create({
+            'name': 'Test Form for Deletion Constraint',
+            'type': 'qweb',
+            'arch_db': f'''
+                <template id="test_form_template_for_deletion">
+                    <form action="/website/form/" data-model_name="res.partner">
+                        <label for="my_input">Test Input</label>
+                        <input type="text" name="{self.test_field.name}" id="my_input"/>
+                        <button type="submit">Submit</button>
+                    </form>
+                </template>
+            ''',
+        })
+        with self.assertRaises(ValidationError):
+            self.test_field.unlink()
+        self.assertTrue(self.test_field.exists())
+
+    def test_can_delete_field_when_no_access_other_field(self):
+        """
+        Tests that a user without access to an html field checked by the website form delete hook can still delete other fields
+        """
+        self.test_field_2 = self.env['ir.model.fields'].create({
+            'name': 'x_test_field_2',
+            'model_id': self.partner_model.id,
+            'ttype': 'html',
+            'field_description': 'test2',
+            'sanitize': False,
+        })
+        user = self.env['res.users'].create({
+            'name': 'A User',
+            'login': 'a_user',
+            'email': 'a@user.com',
+            'groups_id': [(6, 0, [self.env.ref('base.group_system').id])],
+        })
+        self.env['ir.model.access'].search([('model_id', '=', self.partner_model.id)]).perm_read = False
+        with self.with_user(user.login):
+            with self.assertRaises(AccessError):
+                self.env['res.partner'].search([])
+            activity_model = self.env['ir.model'].search([('model', '=', 'mail.activity')])
+            other_test_field = self.env['ir.model.fields'].create({
+                'name': 'x_test_field',
+                'model_id': activity_model.id,
+                'ttype': 'char',
+                'field_description': 'test',
+            })
+            other_test_field.unlink()
+            self.assertFalse(other_test_field.exists())

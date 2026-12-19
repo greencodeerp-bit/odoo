@@ -24,7 +24,7 @@ class TestPaymentTransaction(NuveiCommon):
         webhook_url = self._build_url(NuveiController._webhook_url)
         cancel_url_params = {
             'tx_ref': tx.reference,
-            'error_access_token': self._generate_test_access_token(tx.reference),
+            'error_access_token': self._generate_test_access_token(tx.id),
         }
         cancel_url = f'{return_url}?{urls.url_encode(cancel_url_params)}'
         first_name, last_name = " ".join(tx.partner_name.split()[:-1]), tx.partner_name.split()[-1]
@@ -41,7 +41,7 @@ class TestPaymentTransaction(NuveiCommon):
                 'item_amount_1': tx.amount,
                 'item_name_1': tx.reference,
                 'item_quantity_1': 1,
-                'invoice_id': tx.reference,
+                'productId': tx.reference,
                 'last_name': last_name,
                 'merchantLocale': tx.partner_lang,
                 'merchant_id': self.provider.nuvei_merchant_identifier,
@@ -89,7 +89,7 @@ class TestPaymentTransaction(NuveiCommon):
             'item_amount_1',
             'item_name_1',
             'item_quantity_1',
-            'invoice_id',
+            'productId',
             'last_name',
             'merchantLocale',
             'merchant_id',

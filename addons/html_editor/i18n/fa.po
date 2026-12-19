@@ -1,26 +1,28 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* html_editor
-# 
+# * html_editor
+#
 # Translators:
 # zakariya moradi, 2025
 # Tiffany Chang, 2025
 # Mostafa Barmshory <mostafa.barmshory@gmail.com>, 2025
 # Naser mars, 2025
-# 
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-05-14 20:47+0000\n"
-"PO-Revision-Date: 2024-09-29 00:00+0000\n"
-"Last-Translator: Naser mars, 2025\n"
-"Language-Team: Persian (https://app.transifex.com/odoo/teams/41243/fa/)\n"
+"POT-Creation-Date: 2026-12-18 17:55+0000\n"
+"PO-Revision-Date: 2026-12-19 11:34+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"Language-Team: Persian <https://translate.odoo.com/projects/odoo-18/"
+"html_editor/fa/>\n"
+"Language: fa\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Language: fa\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: html_editor
 #. odoo-javascript
@@ -29,16 +31,16 @@ msgid ""
 "'Alt tag' specifies an alternate text for an image, if the image cannot be "
 "displayed (slow connection, missing image, screen reader ...)."
 msgstr ""
-"متن 'تگ Alt' متن جایگزینی را برای یک تصویر مشخص می‌کند، اگر تصویر قابل نمایش"
-" نباشد (اتصال کند، تصویر گم شده، خواننده صفحه ...)."
+"متن 'تگ Alt' متن جایگزینی را برای یک تصویر مشخص می‌کند، اگر تصویر قابل نمایش "
+"نباشد (اتصال کند، تصویر گم شده، خواننده صفحه ...)."
 
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/media/image_description.xml:0
 msgid "'Title tag' is shown as a tooltip when you hover the picture."
 msgstr ""
-"«برچسب عنوان» زمانی که نشانگر را روی تصویر قرار دهید به‌صورت یک ابزارک "
-"نمایان می‌شود."
+"«برچسب عنوان» زمانی که نشانگر را روی تصویر قرار دهید به‌صورت یک ابزارک نمایان "
+"می‌شود."
 
 #. module: html_editor
 #. odoo-javascript
@@ -98,7 +100,7 @@ msgstr "AI"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/chatgpt/chatgpt_alternatives_dialog.xml:0
 msgid "AI Copywriter"
-msgstr ""
+msgstr "تالیف هوش مصنوعی"
 
 #. module: html_editor
 #. odoo-javascript
@@ -116,15 +118,17 @@ msgstr "قبول می کند"
 #. odoo-python
 #: code:addons/html_editor/controllers/main.py:0
 msgid "Action %s is not a window action, link preview is not available"
-msgstr ""
+msgstr "عمل %s به ویندوز مربوط نمی‌شود، و پیش‌نمایش لینک در دسترس نیست"
 
 #. module: html_editor
 #. odoo-python
 #: code:addons/html_editor/controllers/main.py:0
 msgid ""
-"Action %s not found, link preview is not available, please check your url is"
-" correct"
+"Action %s not found, link preview is not available, please check your url is "
+"correct"
 msgstr ""
+"عمل %s یافت نشد. پیش‌نمایش لینک در دسترس نیست. از صحت URL وارد شده اطمینان "
+"حاصل کنید"
 
 #. module: html_editor
 #. odoo-javascript
@@ -161,7 +165,7 @@ msgstr "اضافه کردن بخش کد"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/media/file_plugin.js:0
 msgid "Add a download box"
-msgstr ""
+msgstr "درج باکس دانلود"
 
 #. module: html_editor
 #. odoo-javascript
@@ -261,12 +265,6 @@ msgstr "پخش خودکار"
 
 #. module: html_editor
 #. odoo-javascript
-#: code:addons/html_editor/static/src/main/column_plugin.js:0
-msgid "Back to one column"
-msgstr "بازگشت به یک ستون"
-
-#. module: html_editor
-#. odoo-javascript
 #: code:addons/html_editor/static/src/main/font/color_plugin.js:0
 #: code:addons/html_editor/static/src/main/media/icon_plugin.js:0
 msgid "Background Color"
@@ -362,14 +360,16 @@ msgstr "توضیح رسانه و راهنمای ابزار را تغییر ده�
 msgid "ChatGPT"
 msgstr ""
 "<h1>وب ویرایشگر</h1>\n"
-"<p>این ماژول Odoo به شما اجازه می‌دهد تا تنها با کشیدن و رها کردن (drag and drop) اجزای HTML را ویرایش کنید.</p>\n"
+"<p>این ماژول Odoo به شما اجازه می‌دهد تا تنها با کشیدن و رها کردن (drag and "
+"drop) اجزای HTML را ویرایش کنید.</p>\n"
 "<p>ویژگی‌ها شامل:</p>\n"
 "<ul>\n"
 "    <li>ویرایش مستقیم در صفحه</li>\n"
 "    <li>تنظیمات پیشرفته برای توسعه‌دهندگان</li>\n"
 "    <li>پشتیبانی از قالب‌های مختلف و تم‌های سفارشی</li>\n"
 "</ul>\n"
-"<p>برای شروع، به سادگی یک صفحه باز کرده و ویرایش را با ابزارهای موجود آغاز کنید.</p>"
+"<p>برای شروع، به سادگی یک صفحه باز کرده و ویرایش را با ابزارهای موجود آغاز "
+"کنید.</p>"
 
 #. module: html_editor
 #. odoo-javascript
@@ -400,13 +400,13 @@ msgstr "کد"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/fields/html_field.js:0
 msgid "Code view"
-msgstr ""
+msgstr "نمای کد"
 
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/column_plugin.js:0
 msgid "Columnize"
-msgstr ""
+msgstr "ستون‌بندی"
 
 #. module: html_editor
 #. odoo-javascript
@@ -425,6 +425,12 @@ msgstr "محتوا"
 #: code:addons/html_editor/static/src/main/chatgpt/chatgpt_dialog.js:0
 msgid "Content generated"
 msgstr "محتوا تولید شده"
+
+#. module: html_editor
+#. odoo-javascript
+#: code:addons/html_editor/static/src/main/column_plugin.js:0
+msgid "Convert columns to regular content"
+msgstr "تبدیل ستون‌ها به محتوای عادی"
 
 #. module: html_editor
 #. odoo-javascript
@@ -448,7 +454,7 @@ msgstr "تبدیل به ۴ ستون"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/column_plugin.js:0
 msgid "Convert into columns"
-msgstr ""
+msgstr "تبدیل به ستون"
 
 #. module: html_editor
 #. odoo-javascript
@@ -496,7 +502,7 @@ msgstr "ایجاد یک URL."
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/media/image_crop_plugin.js:0
 msgid "Crop image"
-msgstr ""
+msgstr "برش تصویر"
 
 #. module: html_editor
 #. odoo-javascript
@@ -551,8 +557,8 @@ msgid ""
 "Discover a world of awesomeness in our copyright-free image haven. No legal "
 "drama, just nice images!"
 msgstr ""
-"کشف دنیایی از شگفتی‌ها در مخزن تصاویر بدون کپی‌رایت ما. بدون دردسر قانونی، "
-"فقط تصاویر زیبا!"
+"کشف دنیایی از شگفتی‌ها در مخزن تصاویر بدون کپی‌رایت ما. بدون دردسر قانونی، فقط "
+"تصاویر زیبا!"
 
 #. module: html_editor
 #. odoo-javascript
@@ -583,7 +589,7 @@ msgstr "ویرایش"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/link/link_popover.xml:0
 msgid "Edit Link"
-msgstr ""
+msgstr "ویرایش لینک"
 
 #. module: html_editor
 #. odoo-javascript
@@ -631,7 +637,7 @@ msgstr "ایموجی"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/column_plugin.js:0
 msgid "Empty column"
-msgstr ""
+msgstr "ستون خالی"
 
 #. module: html_editor
 #. odoo-javascript
@@ -740,7 +746,7 @@ msgstr "فرمت"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/chatgpt/chatgpt_alternatives_dialog.js:0
 msgid "Friendly"
-msgstr ""
+msgstr "دوستانه"
 
 #. module: html_editor
 #. odoo-javascript
@@ -853,12 +859,6 @@ msgstr "<h6>عنوان ۶</h6>"
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.js:0
-msgid "Hide Dailymotion logo"
-msgstr "مخفی کردن لوگوی Dailymotion"
-
-#. module: html_editor
-#. odoo-javascript
-#: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.js:0
 msgid "Hide fullscreen button"
 msgstr "مخفی کردن دکمه تمام صفحه"
 
@@ -867,12 +867,6 @@ msgstr "مخفی کردن دکمه تمام صفحه"
 #: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.js:0
 msgid "Hide player controls"
 msgstr "کنترل‌های پخش‌کننده را مخفی کن"
-
-#. module: html_editor
-#. odoo-javascript
-#: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.js:0
-msgid "Hide sharing button"
-msgstr "پنهان کردن دکمه اشتراک‌گذاری"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1015,7 +1009,7 @@ msgstr "افزودن یک خط افقی جداکننده"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/star_plugin.js:0
 msgid "Insert a rating"
-msgstr ""
+msgstr "درج امتیاز"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1069,7 +1063,7 @@ msgstr "متن را اینجا وارد کنید"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/media/media_plugin.js:0
 msgid "Insert image or icon"
-msgstr ""
+msgstr "درج تصویر یا آیکون"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1088,6 +1082,12 @@ msgstr "درج راست"
 #: code:addons/html_editor/static/src/main/signature_plugin.js:0
 msgid "Insert your signature"
 msgstr "افزودن امضای خود را وارد کنید"
+
+#. module: html_editor
+#. odoo-javascript
+#: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.xml:0
+msgid "Instagram"
+msgstr "اینستاگرام"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1130,9 +1130,9 @@ msgstr "لینک به کلیپ‌بورد کپی شد."
 #. odoo-python
 #: code:addons/html_editor/controllers/main.py:0
 msgid ""
-"Link preview is not available because %s, please check if your url is "
-"correct"
+"Link preview is not available because %s, please check if your url is correct"
 msgstr ""
+"پیش‌نمایش لینک به دلیل %s در دسترس نیست، لطفاً از صحت URL اطمینان حاصل کنید"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1189,13 +1189,13 @@ msgstr "عنوان بخش متوسط"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/others/embedded_components/core/file/readonly_file.js:0
 msgid "Missing File"
-msgstr ""
+msgstr "فایل وجود ندارد"
 
 #. module: html_editor
 #. odoo-javascript
-#: code:addons/html_editor/static/src/main/powerbox/powerbox_plugin.js:0
+#: code:addons/html_editor/static/src/main/powerbox/search_powerbox_plugin.js:0
 msgid "More options"
-msgstr ""
+msgstr "گزینه‌های بیشتر"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1278,6 +1278,18 @@ msgstr "فهرست شماره‌گذاری‌شده"
 #. module: html_editor
 #. odoo-python
 #: code:addons/html_editor/controllers/main.py:0
+msgid "Only internal users can save media to the library."
+msgstr ""
+
+#. module: html_editor
+#. odoo-python
+#: code:addons/html_editor/controllers/main.py:0
+msgid "Only internal users can use AI text generation."
+msgstr "فقط کاربران داخلی می‌توانند از تولید متن با هوشواره استفاده کنند."
+
+#. module: html_editor
+#. odoo-python
+#: code:addons/html_editor/controllers/main.py:0
 msgid "Oops, it looks like our AI is unreachable!"
 msgstr "اوه، به نظر می‌رسد که هوش مصنوعی ما در دسترس نیست!"
 
@@ -1288,12 +1300,14 @@ msgid ""
 "Oops, the file %s could not be found. Please replace this file box by a new "
 "one to re-upload the file."
 msgstr ""
+"متأسفانه فایل %s یافت نشد. برای آپلود مجدد فایل، کادر مربوط به فایل را با "
+"کادر جدیدی جایگزین کنید."
 
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/link/link_popover.xml:0
 msgid "Open in a new tab"
-msgstr ""
+msgstr "باز کردن در تب جدید"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1340,7 +1354,7 @@ msgstr "چسباندن به عنوان URL"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/chatgpt/chatgpt_alternatives_dialog.js:0
 msgid "Persuasive"
-msgstr ""
+msgstr "متقاعدکننده"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1408,19 +1422,19 @@ msgstr ""
 #: code:addons/html_editor/static/src/main/link/link_plugin.js:0
 #: code:addons/html_editor/static/src/main/link/link_popover.xml:0
 msgid "Remove Link"
-msgstr ""
+msgstr "حذف لینک"
 
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/column_plugin.js:0
-msgid "Remove columns"
-msgstr "حذف ستون‌ها"
+msgid "Remove column layout"
+msgstr "حذف چیدمان ستونی"
 
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/link/link_popover.xml:0
 msgid "Replace URL with its title?"
-msgstr ""
+msgstr "URL با عنوان آن جایگزین شود؟"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1614,14 +1628,14 @@ msgstr ""
 #: code:addons/html_editor/controllers/main.py:0
 msgid "Sorry, your prompt is too long. Try to say it in fewer words."
 msgstr ""
-"متاسفم، درخواست شما بیش از حد طولانی است. سعی کنید آن را با کلمات کمتری بیان"
-" کنید."
+"متاسفم، درخواست شما بیش از حد طولانی است. سعی کنید آن را با کلمات کمتری بیان "
+"کنید."
 
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/star_plugin.js:0
 msgid "Stars"
-msgstr ""
+msgstr "ستاره"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1824,7 +1838,7 @@ msgstr "کد \"/\" برای دستورات را وارد کنید"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/link/link_popover.xml:0
 msgid "Type your URL"
-msgstr ""
+msgstr "URL خود را وارد کنید"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1855,7 +1869,7 @@ msgstr "یک سند بارگذاری کنید"
 #: code:addons/html_editor/static/src/main/media/file_plugin.js:0
 #: code:addons/html_editor/static/src/others/embedded_components/plugins/file_plugin/file_plugin.js:0
 msgid "Upload a file"
-msgstr ""
+msgstr "آپلود فایل"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1891,7 +1905,7 @@ msgstr "کد ویدئو"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/others/embedded_components/core/video/video.xml:0
 msgid "Video player"
-msgstr ""
+msgstr "پخش کننده ویدیو"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1947,8 +1961,7 @@ msgid ""
 "You have reached the maximum number of requests for this service. Try again "
 "later."
 msgstr ""
-"شما به حداکثر تعداد درخواست‌ها برای این خدمت رسیده‌اید. بعداً دوباره تلاش "
-"کنید."
+"شما به حداکثر تعداد درخواست‌ها برای این خدمت رسیده‌اید. بعداً دوباره تلاش کنید."
 
 #. module: html_editor
 #. odoo-javascript
@@ -1962,12 +1975,6 @@ msgstr "برای باز کردن انتخابگر پویا، نیاز است ک�
 #: code:addons/html_editor/controllers/main.py:0
 msgid "You need to specify either data or url to create an attachment."
 msgstr "برای ایجاد یک پیوست، باید یا داده‌ها یا آدرس URL را مشخص کنید."
-
-#. module: html_editor
-#. odoo-javascript
-#: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.xml:0
-msgid "Youku"
-msgstr "یوتکو"
 
 #. module: html_editor
 #. odoo-javascript
@@ -2015,7 +2022,7 @@ msgstr "و"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/font/gradient_picker.xml:0
 msgid "deg"
-msgstr ""
+msgstr "درجه"
 
 #. module: html_editor
 #. odoo-javascript
@@ -2040,3 +2047,24 @@ msgstr "یا"
 #: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.xml:0
 msgid "videos"
 msgstr "ویدیوها"
+
+#. module: html_editor
+#. odoo-javascript
+#: code:addons/html_editor/static/src/main/table/table_picker.xml:0
+msgid "x"
+msgstr "x"
+
+#~ msgid "Back to one column"
+#~ msgstr "بازگشت به یک ستون"
+
+#~ msgid "Remove columns"
+#~ msgstr "حذف ستون‌ها"
+
+#~ msgid "Hide Dailymotion logo"
+#~ msgstr "مخفی کردن لوگوی Dailymotion"
+
+#~ msgid "Hide sharing button"
+#~ msgstr "پنهان کردن دکمه اشتراک‌گذاری"
+
+#~ msgid "Youku"
+#~ msgstr "یوتکو"

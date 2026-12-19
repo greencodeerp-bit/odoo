@@ -336,14 +336,12 @@ class Field(MetaField('DummyField', (object,), {}), typing.Generic[T]):
         self.args = self._args__ = {key: val for key, val in kwargs.items() if val is not SENTINEL}
 
     def __str__(self):
-        if self.name is None:
+        if getattr(self, 'name', None) is None:
             return "<%s.%s>" % (__name__, type(self).__name__)
         return "%s.%s" % (self.model_name, self.name)
 
     def __repr__(self):
-        if self.name is None:
-            return f"{'<%s.%s>'!r}" % (__name__, type(self).__name__)
-        return f"{'%s.%s'!r}" % (self.model_name, self.name)
+        return repr(str(self))
 
     ############################################################################
     #
@@ -545,6 +543,8 @@ class Field(MetaField('DummyField', (object,), {}), typing.Generic[T]):
                 warnings.warn(f'Property {self}.readonly should be a boolean ({self.readonly}).')
 
             self._setup_done = True
+            # column_type might be changed during Field.setup
+            lazy_property.reset_all(self)
 
     #
     # Setup of non-related fields
@@ -899,6 +899,8 @@ class Field(MetaField('DummyField', (object,), {}), typing.Generic[T]):
     def _description_sortable(self, env):
         if self.column_type and self.store:  # shortcut
             return True
+        if self.inherited_field and self.inherited_field._description_sortable(env):  # avoid compuation for inherited field
+            return True
 
         model = env[self.model_name]
         query = model._as_query(ordered=False)
@@ -910,6 +912,8 @@ class Field(MetaField('DummyField', (object,), {}), typing.Generic[T]):
 
     def _description_groupable(self, env):
         if self.column_type and self.store:  # shortcut
+            return True
+        if self.inherited_field and self.inherited_field._description_groupable(env):  # avoid compuation for inherited field
             return True
 
         model = env[self.model_name]
@@ -924,6 +928,8 @@ class Field(MetaField('DummyField', (object,), {}), typing.Generic[T]):
     def _description_aggregator(self, env):
         if not self.aggregator or self.column_type and self.store:  # shortcut
             return self.aggregator
+        if self.inherited_field and self.inherited_field._description_aggregator(env):  # avoid compuation for inherited field
+            return self.inherited_field.aggregator
 
         model = env[self.model_name]
         query = model._as_query(ordered=False)
@@ -1576,6 +1582,14 @@ class Float(Field[float]):
         :class:`~odoo.addons.base.models.decimal_precision.DecimalPrecision` record name.
     :type digits: tuple(int,int) or str
 
+    :param min_display_digits: An int or a string referencing a
+        :class:`~odoo.addons.base.models.decimal_precision.DecimalPrecision` record name.
+        Represents the minimum number of decimal digits to display in the UI.
+        So if it's equal to 3:
+        - `3.1` will be shown as `'3.100'`.
+        - `3.1234` will be shown as `'3.1234'`.
+    :type min_display_digits: int or str
+
     When a float is a quantity associated with an unit of measure, it is important
     to use the right tool to compare or round values with the correct precision.
 
@@ -1609,10 +1623,19 @@ class Float(Field[float]):
 
     type = 'float'
     _digits = None                      # digits argument passed to class initializer
+    _min_display_digits = None
     aggregator = 'sum'
 
-    def __init__(self, string: str | Sentinel = SENTINEL, digits: str | tuple[int, int] | None | Sentinel = SENTINEL, **kwargs):
-        super(Float, self).__init__(string=string, _digits=digits, **kwargs)
+    def __init__(
+        self,
+        string: str | Sentinel = SENTINEL,
+        digits: str | tuple[int, int] | typing.Literal[0, False] | Sentinel | None = SENTINEL,
+        min_display_digits: str | int | Sentinel | None = SENTINEL,
+        **kwargs,
+    ):
+        if digits is SENTINEL and min_display_digits is not SENTINEL:
+            digits = False
+        super().__init__(string=string, _digits=digits, _min_display_digits=min_display_digits, **kwargs)
 
     @property
     def _column_type(self):
@@ -1631,10 +1654,19 @@ class Float(Field[float]):
         else:
             return self._digits
 
+    def get_min_display_digits(self, env):
+        if isinstance(self._min_display_digits, str):
+            return env['decimal.precision'].precision_get(self._min_display_digits)
+        return self._min_display_digits
+
     _related__digits = property(attrgetter('_digits'))
+    _related__min_display_digits = property(attrgetter('_min_display_digits'))
 
     def _description_digits(self, env):
         return self.get_digits(env)
+
+    def _description_min_display_digits(self, env):
+        return self.get_min_display_digits(env)
 
     def convert_to_column(self, value, record, values=None, validate=True):
         value_float = value = float(value or 0.0)
@@ -1781,6 +1813,11 @@ class _String(Field[str | typing.Literal[False]]):
 
     _related_translate = property(attrgetter('translate'))
 
+    def _compute_related(self, records):
+        if records.env.context.get('edit_translations'):
+            records = records.with_context(edit_translations=None, check_translations=True)
+        super()._compute_related(records)
+
     def _description_translate(self, env):
         return bool(self.translate)
 
@@ -1838,19 +1875,31 @@ class _String(Field[str | typing.Literal[False]]):
         if value is None:
             return False
         if callable(self.translate) and record.env.context.get('edit_translations'):
+            field_ = self
+            record_ = record
+            while not field_.store and field_.related:
+                record_ = record_.mapped(field_.related.rsplit('.', 1)[0])[:1]
+                field_ = field_.related_field
+            if field_ is not self:
+                return field_.convert_to_record(value, record_)
+
             if not self.get_trans_terms(value):
                 return value
             base_lang = record._get_base_lang()
             lang = record.env.lang or 'en_US'
+            delay_translation = value != record.with_context(edit_translations=None, check_translations=None, lang=lang)[self.name]
 
             if lang != base_lang:
                 base_value = record.with_context(edit_translations=None, check_translations=True, lang=base_lang)[self.name]
-                base_terms_iter = iter(self.get_trans_terms(base_value))
-                get_base = lambda term: next(base_terms_iter)
+                base_terms = self.get_trans_terms(base_value)
+                translated_terms = self.get_trans_terms(value) if value != base_value else base_terms
+                if len(base_terms) != len(translated_terms):
+                    # term number mismatch, ignore all translations
+                    value = base_value
+                    translated_terms = base_terms
+                get_base = dict(zip(translated_terms, base_terms)).__getitem__
             else:
                 get_base = lambda term: term
-
-            delay_translation = value != record.with_context(edit_translations=None, check_translations=None, lang=lang)[self.name]
 
             # use a wrapper to let the frontend js code identify each term and
             # its metadata in the 'edit_translations' context
@@ -1949,7 +1998,7 @@ class _String(Field[str | typing.Literal[False]]):
 
         # not dirty fields
         if not dirty:
-            if self.compute and self.inverse:
+            if self.compute and self.inverse and any(records._ids):
                 # invalidate the values in other languages to force their recomputation
                 values = [{lang: cache_value} for _id in records._ids]
                 cache.update_raw(records, self, values, dirty=False)
@@ -2738,7 +2787,14 @@ class Image(Binary):
             record.env.cache.set(record, self, value, dirty=(self.store and self.column_type))
 
     def _image_process(self, value, env):
-        if self.readonly and not self.max_width and not self.max_height:
+        if self.readonly and (
+            (not self.max_width and not self.max_height)
+            or (
+                isinstance(self.related_field, Image)
+                and self.max_width == self.related_field.max_width
+                and self.max_height == self.related_field.max_height
+            )
+        ):
             # no need to process images for computed fields, or related fields
             return value
         try:
@@ -3251,19 +3307,21 @@ class Many2one(_Relational[M]):
             cache.set(record, self, self.convert_to_cache(value, record, validate=False))
 
     def convert_to_column(self, value, record, values=None, validate=True):
+        if validate:
+            value = self.convert_to_cache(value, record)
         return value or None
 
     def convert_to_cache(self, value, record, validate=True):
         # cache format: id or None
         if type(value) is int or type(value) is NewId:
-            id_ = value
+            id_ = None if value == 0 else value
         elif isinstance(value, BaseModel):
             if validate and (value._name != self.comodel_name or len(value) > 1):
                 raise ValueError("Wrong value for %s: %r" % (self, value))
             id_ = value._ids[0] if value._ids else None
         elif isinstance(value, tuple):
             # value is either a pair (id, name), or a tuple of ids
-            id_ = value[0] if value else None
+            return self.convert_to_cache(value[0], record, validate=validate) if value else None
         elif isinstance(value, dict):
             # return a new record (with the given field 'id' as origin)
             comodel = record.env[self.comodel_name]
@@ -3369,6 +3427,9 @@ class Many2one(_Relational[M]):
             return
         cache = records.env.cache
         corecord = self.convert_to_record(value, records)
+        if corecord.id:
+            # the inverse of a real record only contains real records
+            records = records.filtered('id')
         for invf in records.pool.field_inverses[self]:
             valid_records = records.filtered_domain(invf.get_domain_list(corecord))
             if not valid_records:
@@ -4175,6 +4236,10 @@ class PropertiesDefinition(Field):
 
         return value
 
+    def convert_to_export(self, value, record):
+        # record format -> export format (the JSON the import reads back)
+        return json.dumps(value) if value else ''
+
     @classmethod
     def _validate_properties_definition(cls, properties_definition, env):
         """Raise an error if the property definition is not valid."""
@@ -4190,8 +4255,6 @@ class PropertiesDefinition(Field):
                     ', '.join(invalid_keys),
                 )
 
-            check_property_field_value_name(property_definition['name'])
-
             required_keys = set(cls.REQUIRED_KEYS) - property_definition_keys
             if required_keys:
                 raise ValueError(
@@ -4202,6 +4265,7 @@ class PropertiesDefinition(Field):
             property_name = property_definition.get('name')
             if not property_name or property_name in properties_names:
                 raise ValueError(f'The property name {property_name!r} is not set or duplicated.')
+            check_property_field_value_name(property_name)
             properties_names.add(property_name)
 
             property_type = property_definition.get('type')
@@ -4907,8 +4971,15 @@ class Many2many(_RelationalMulti[M]):
             **kwargs
         )
 
+    def setup_related(self, model):
+        super().setup_related(model)
+        self._setup_relation(model)
+
     def setup_nonrelated(self, model):
         super().setup_nonrelated(model)
+        self._setup_relation(model)
+
+    def _setup_relation(self, model):
         # 2 cases:
         # 1) The ondelete attribute is defined and its definition makes sense
         # 2) The ondelete attribute is explicitly defined as 'set null' for a m2m,

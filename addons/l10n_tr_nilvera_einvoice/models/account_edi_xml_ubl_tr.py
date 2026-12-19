@@ -1,4 +1,4 @@
-import math
+from lxml import etree
 from num2words import num2words
 
 from odoo import _, api, models
@@ -17,6 +17,20 @@ class AccountEdiXmlUblTr(models.AbstractModel):
     def _export_invoice_filename(self, invoice):
         # EXTENDS account_edi_ubl_cii
         return '%s_einvoice.xml' % invoice.name.replace("/", "_")
+
+    def _export_invoice(self, invoice, convert_fixed_taxes=True):
+        # EXTENDS account.edi.xml.ubl_20
+        xml, errors = super()._export_invoice(invoice, convert_fixed_taxes=convert_fixed_taxes)
+        # Nilvera requires the position of each TaxSubtotal in its tax total, which the UBL 2.0 template has no node for.
+        xml_root = etree.fromstring(xml)
+        for tax_total_tag in ('cac:TaxTotal', 'cac:WithholdingTaxTotal'):
+            for tax_total in xml_root.findall(f'.//{tax_total_tag}', namespaces=xml_root.nsmap):
+                tax_amounts = tax_total.findall('cac:TaxSubtotal/cbc:TaxAmount', namespaces=xml_root.nsmap)
+                for sequence, tax_amount in enumerate(tax_amounts, start=1):
+                    calculation_sequence = etree.Element(etree.QName(xml_root.nsmap['cbc'], 'CalculationSequenceNumeric'))
+                    calculation_sequence.text = str(sequence)
+                    tax_amount.addnext(calculation_sequence)
+        return etree.tostring(xml_root, xml_declaration=True, encoding='UTF-8'), errors
 
     def _export_invoice_vals(self, invoice):
         def _get_formatted_id(invoice):
@@ -52,7 +66,7 @@ class AccountEdiXmlUblTr(models.AbstractModel):
             'uuid': invoice.l10n_tr_nilvera_uuid,
             'document_type_code': 'SATIS' if invoice.move_type == 'out_invoice' else 'IADE',
             'due_date': False,
-            'line_count_numeric': len(invoice.line_ids),
+            'line_count_numeric': len(invoice.line_ids.filtered(lambda line: line.display_type == 'product')),
             'order_issue_date': invoice.invoice_date,
             'pricing_currency_code': invoice.currency_id.name.upper() if invoice.currency_id != invoice.company_id.currency_id else False,
             'currency_dp': 2,
@@ -61,20 +75,19 @@ class AccountEdiXmlUblTr(models.AbstractModel):
         if vals['vals'].get('buyer_reference'):
             del vals['vals']['buyer_reference']
 
-        vals['vals']['note_vals'].append({'note': self._l10n_tr_get_amount_integer_partn_text_note(invoice.amount_residual_signed, self.env.ref('base.TRY')), 'note_attrs': {}})
+        vals['vals']['note_vals'].append({'note': self._l10n_tr_get_amount_integer_partn_text_note(invoice.amount_total_signed, self.env.ref('base.TRY')), 'note_attrs': {}})
         if vals['invoice'].currency_id.name != 'TRY':
-            vals['vals']['note_vals'].append({'note': self._l10n_tr_get_amount_integer_partn_text_note(invoice.amount_residual, vals['invoice'].currency_id), 'note_attrs': {}})
+            vals['vals']['note_vals'].append({'note': self._l10n_tr_get_amount_integer_partn_text_note(invoice.amount_total, vals['invoice'].currency_id), 'note_attrs': {}})
             vals['vals']['note_vals'].append({'note': self._get_invoice_currency_exchange_rate(invoice)})
         return vals
 
     @api.model
     def _l10n_tr_get_amount_integer_partn_text_note(self, amount, currency):
-        sign = math.copysign(1.0, amount)
         amount_integer_part, amount_decimal_part = divmod(abs(amount), 1)
-        amount_decimal_part = int(amount_decimal_part * 100)
+        amount_decimal_part = round(amount_decimal_part * 100)
 
-        text_i = num2words(amount_integer_part * sign, lang="tr") or 'Sifir'
-        text_d = num2words(amount_decimal_part * sign, lang="tr") or 'Sifir'
+        text_i = num2words(amount_integer_part, lang="tr") or 'Sifir'
+        text_d = num2words(amount_decimal_part, lang="tr") or 'Sifir'
         return f'YALNIZ : {text_i} {currency.name} {text_d} {currency.currency_subunit_label}'.upper()
 
     def _get_invoice_currency_exchange_rate(self, invoice):
@@ -332,9 +345,9 @@ class AccountEdiXmlUblTr(models.AbstractModel):
         })
         return partner_vals
 
-    def _import_fill_invoice_form(self, invoice, tree, qty_factor):
+    def _import_fill_invoice(self, invoice, tree, qty_factor):
         # EXTENDS account.edi.xml.ubl_20
-        logs = super()._import_fill_invoice_form(invoice, tree, qty_factor)
+        logs = super()._import_fill_invoice(invoice, tree, qty_factor)
 
         # ==== Nilvera UUID ====
         if uuid_node := tree.findtext('./{*}UUID'):

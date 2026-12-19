@@ -408,3 +408,57 @@ class TestSalePurchase(TestCommonSalePurchaseNoChart):
         self.assertEqual(so.order_line.tax_id, self.company_data['default_tax_sale'])
         so.action_confirm()
         self.assertEqual(so.order_line.purchase_line_ids.taxes_id, self.company_data['default_tax_purchase'])
+
+    def test_purchase_service_qty_increase_with_uom_conversion(self):
+        """Ensure that increasing the quantity of a service-to-purchase product
+        with different Sales UoM and Purchase UoM correctly computes the qty
+        in the Purchase Order.
+
+        Case:
+        - SO created with 1 dozen → PO = 12 units
+        - SO increased to 2 dozen → new PO should be 12 units
+        """
+        so = self.env['sale.order'].create({
+            'partner_id': self.partner_a.id,
+            'order_line': [
+                Command.create({
+                    'name': self.service_purchase_2.name,
+                    'product_id': self.service_purchase_2.id,
+                    'product_uom_qty': 1,
+                })
+            ],
+        })
+        so.action_confirm()
+        # Case 1: initial confirmation with 1 dozen
+        po_1 = so._get_purchase_orders()
+        self.assertEqual(po_1.order_line.product_qty, 12, "Initial PO should have 12 units (1 dozen  from SOL converted to PO uom)")
+        po_1.button_confirm()
+        # Case 2: increase SO quantity to 2 dozen
+        so.order_line.product_uom_qty = 2
+        po_2 = so._get_purchase_orders() - po_1
+        self.assertEqual(po_2.order_line.product_qty, 12, "The quantity on the SO line should be converted to the purchase UoM.")
+
+    def test_purchase_service_qty_second_increase_on_draft_po(self):
+        """ Increasing the SO line qty twice after the first PO is confirmed
+        should only add the increase to the draft PO line, not the full SO qty.
+        """
+        so = self.env['sale.order'].create({
+            'partner_id': self.partner_a.id,
+            'order_line': [Command.create({
+                'product_id': self.service_purchase_1.id,
+                'product_uom_qty': 5,
+            })],
+        })
+        so.action_confirm()
+        po_1 = so._get_purchase_orders()
+        self.assertEqual(po_1.order_line.product_qty, 5)
+        po_1.button_confirm()
+
+        so.order_line.product_uom_qty = 8
+        po_2 = so._get_purchase_orders() - po_1
+        self.assertEqual(po_2.order_line.product_qty, 3)
+
+        so.order_line.product_uom_qty = 10
+        self.assertEqual(so._get_purchase_orders(), po_1 | po_2, "No new PO should be created while the last one is still a draft")
+        self.assertEqual(po_2.order_line.product_qty, 5, "Only the increase should be added on the draft PO line")
+        self.assertEqual(sum(so.order_line.purchase_line_ids.mapped('product_qty')), 10, "The purchased qty should match the sold qty")

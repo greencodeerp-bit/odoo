@@ -39,7 +39,7 @@
                         <group>
                             <field name="ewaybill_date" invisible="not ewaybill_date"/>
                             <field name="document_number"/>
-                            <field name="document_date" invisible="picking_type_code == 'incoming'" readonly="1"/>
+                            <field name="document_date" invisible="picking_type_code == 'incoming'" readonly="1" widget="datetime" options="{'show_time': false}"/>
                         </group>
                     </group>
                     <group name="partners" string="Address Details">
@@ -89,10 +89,11 @@
                             <label for="transportation_doc_no" invisible="mode != '2'" string="RR No"/>
                             <label for="transportation_doc_no" invisible="mode != '3'" string="Airway Bill"/>
                             <label for="transportation_doc_no" invisible="mode != '4'" string="Bill of lading No"/>
+                            <label for="transportation_doc_no" invisible="mode != '6'" string="Metro Rail Doc No"/>
                             <div class="o_row">
                                 <field name="transportation_doc_no"
                                        readonly="state != 'pending'"
-                                       required="mode in ('2', '3', '4')"
+                                       required="mode in ('2', '3', '4', '6')"
                                        invisible="not mode"/>
                             </div>
 
@@ -101,10 +102,11 @@
                             <label for="transportation_doc_date" invisible="mode != '2'" string="RR Date"/>
                             <label for="transportation_doc_date" invisible="mode != '3'" string="Airway Bill Date"/>
                             <label for="transportation_doc_date" invisible="mode != '4'" string="Bill of lading Date"/>
+                            <label for="transportation_doc_date" invisible="mode != '6'" string="Metro Rail Doc Date"/>
                             <div class="o_row">
                                 <field name="transportation_doc_date"
                                        readonly="state != 'pending'"
-                                       required="mode in ('2', '3', '4')"
+                                       required="mode in ('2', '3', '4', '6')"
                                        invisible="not mode"/>
                             </div>
                         </group>
@@ -123,6 +125,7 @@
                                 <list editable="bottom" create="0" delete="0">
                                     <field name="company_currency_id" column_invisible="1"/> <!-- To display the currency symbol  -->
                                     <field name="product_id" readonly="1"/>
+                                    <field name="description_picking" string="Description" help="Max 100-character description is allowed" readonly="1"/>
                                     <field name="quantity" string="Quantity" readonly="1"/>
                                     <field name="ewaybill_price_unit" string="Unit Price"/>
                                     <field name="ewaybill_tax_ids" widget="many2many_tags"/>

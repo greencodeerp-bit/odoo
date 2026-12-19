@@ -1,7 +1,7 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* html_editor
-# 
+# * html_editor
+#
 # Translators:
 # Sanna Edelman <direct@generare.com>, 2024
 # Tiffany Chang, 2024
@@ -19,20 +19,23 @@
 # Ossi Mantylahti <ossi.mantylahti@obs-solutions.fi>, 2025
 # Jarmo Kortetjärvi <jarmo.kortetjarvi@gmail.com>, 2025
 # Wil Odoo, 2025
-# 
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
+# Saara Hakanen <sahak@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-05-14 20:47+0000\n"
-"PO-Revision-Date: 2024-09-29 00:00+0000\n"
-"Last-Translator: Wil Odoo, 2025\n"
-"Language-Team: Finnish (https://app.transifex.com/odoo/teams/41243/fi/)\n"
+"POT-Creation-Date: 2026-12-18 17:55+0000\n"
+"PO-Revision-Date: 2026-12-19 11:34+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"Language-Team: Finnish <https://translate.odoo.com/projects/odoo-18/"
+"html_editor/fi/>\n"
+"Language: fi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Language: fi\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: html_editor
 #. odoo-javascript
@@ -49,7 +52,7 @@ msgstr ""
 #: code:addons/html_editor/static/src/main/media/image_description.xml:0
 msgid "'Title tag' is shown as a tooltip when you hover the picture."
 msgstr ""
-"'Otsikkotunniste' näytetään työkaluvihjeenä, kun viet kuvan yläpuolelle."
+"'Otsikkotunniste' näytetään työkaluvihjeenä viedessäsi valitsimen kuvan ylle."
 
 #. module: html_editor
 #. odoo-javascript
@@ -115,7 +118,7 @@ msgstr "Tekoälyhaamukirjoittaja"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/chatgpt/chatgpt_plugin.js:0
 msgid "AI Tools"
-msgstr "AI-työkalut"
+msgstr "Tekoälytyökalut"
 
 #. module: html_editor
 #. odoo-javascript
@@ -134,8 +137,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/html_editor/controllers/main.py:0
 msgid ""
-"Action %s not found, link preview is not available, please check your url is"
-" correct"
+"Action %s not found, link preview is not available, please check your url is "
+"correct"
 msgstr ""
 "Toimintaa %s ei löytynyt, linkin esikatselu ei ole käytettävissä, tarkista, "
 "että URL on oikein"
@@ -275,12 +278,6 @@ msgstr "Automaattinen toisto"
 
 #. module: html_editor
 #. odoo-javascript
-#: code:addons/html_editor/static/src/main/column_plugin.js:0
-msgid "Back to one column"
-msgstr "Takaisin yhteen sarakkeeseen"
-
-#. module: html_editor
-#. odoo-javascript
 #: code:addons/html_editor/static/src/main/font/color_plugin.js:0
 #: code:addons/html_editor/static/src/main/media/icon_plugin.js:0
 msgid "Background Color"
@@ -386,7 +383,7 @@ msgstr "Tarkistuslista"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/others/x2many_image_field.xml:0
 msgid "Clear"
-msgstr "Pyyhi"
+msgstr "Tyhjennä"
 
 #. module: html_editor
 #. odoo-javascript
@@ -430,6 +427,12 @@ msgstr "Sisältö"
 #: code:addons/html_editor/static/src/main/chatgpt/chatgpt_dialog.js:0
 msgid "Content generated"
 msgstr "Tuotettu sisältö"
+
+#. module: html_editor
+#. odoo-javascript
+#: code:addons/html_editor/static/src/main/column_plugin.js:0
+msgid "Convert columns to regular content"
+msgstr "Muunna sarakkeet tavalliseksi sisällöksi"
 
 #. module: html_editor
 #. odoo-javascript
@@ -564,7 +567,7 @@ msgstr ""
 #: code:addons/html_editor/static/src/main/media/file_plugin.js:0
 #: code:addons/html_editor/static/src/main/media/media_dialog/file_media_dialog.js:0
 msgid "Documents"
-msgstr "Dokumentit"
+msgstr "Asiakirjat"
 
 #. module: html_editor
 #. odoo-javascript
@@ -858,12 +861,6 @@ msgstr "Väliotsikko 6"
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.js:0
-msgid "Hide Dailymotion logo"
-msgstr "Piilota Dailymotion-logo"
-
-#. module: html_editor
-#. odoo-javascript
-#: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.js:0
 msgid "Hide fullscreen button"
 msgstr "Piilota koko näytön painike"
 
@@ -872,12 +869,6 @@ msgstr "Piilota koko näytön painike"
 #: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.js:0
 msgid "Hide player controls"
 msgstr "Piilota toiston ohjainpainikkeet"
-
-#. module: html_editor
-#. odoo-javascript
-#: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.js:0
-msgid "Hide sharing button"
-msgstr "Piilota jakopainike"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1096,6 +1087,12 @@ msgstr "Lisää allekirjoituksesi"
 
 #. module: html_editor
 #. odoo-javascript
+#: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.xml:0
+msgid "Instagram"
+msgstr "Instagram"
+
+#. module: html_editor
+#. odoo-javascript
 #: code:addons/html_editor/static/src/main/link/link_popover.xml:0
 msgid "Label"
 msgstr "Otsikko"
@@ -1135,8 +1132,7 @@ msgstr "Linkki kopioitu leikepöydälle."
 #. odoo-python
 #: code:addons/html_editor/controllers/main.py:0
 msgid ""
-"Link preview is not available because %s, please check if your url is "
-"correct"
+"Link preview is not available because %s, please check if your url is correct"
 msgstr ""
 "Linkin esikatselu ei ole käytettävissä, koska %s, tarkista, onko URL oikea"
 
@@ -1159,7 +1155,7 @@ msgstr "Lataa lisää..."
 #: code:addons/html_editor/static/src/main/chatgpt/chatgpt_translate_dialog.xml:0
 #: code:addons/html_editor/static/src/main/media/media_dialog/file_selector.xml:0
 msgid "Loading..."
-msgstr "Lataa..."
+msgstr "Ladataan..."
 
 #. module: html_editor
 #. odoo-javascript
@@ -1199,7 +1195,7 @@ msgstr "Puuttuva tiedosto"
 
 #. module: html_editor
 #. odoo-javascript
-#: code:addons/html_editor/static/src/main/powerbox/powerbox_plugin.js:0
+#: code:addons/html_editor/static/src/main/powerbox/search_powerbox_plugin.js:0
 msgid "More options"
 msgstr "Lisää vaihtoehtoja"
 
@@ -1280,6 +1276,20 @@ msgstr "Normaali"
 #: code:addons/html_editor/static/src/main/list/list_plugin.js:0
 msgid "Numbered list"
 msgstr "Numeroitu luettelo"
+
+#. module: html_editor
+#. odoo-python
+#: code:addons/html_editor/controllers/main.py:0
+msgid "Only internal users can save media to the library."
+msgstr ""
+
+#. module: html_editor
+#. odoo-python
+#: code:addons/html_editor/controllers/main.py:0
+msgid "Only internal users can use AI text generation."
+msgstr ""
+"Vain sisäiset käyttäjät voivat käyttää tekoälyllä tapahtuvaa tekstin "
+"luomista."
 
 #. module: html_editor
 #. odoo-python
@@ -1421,8 +1431,8 @@ msgstr "Poista linkki"
 #. module: html_editor
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/column_plugin.js:0
-msgid "Remove columns"
-msgstr "Poista sarakkeet"
+msgid "Remove column layout"
+msgstr "Poista sarakkeen asettelu"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1774,7 +1784,7 @@ msgstr "Vaihda alleviivaus"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/media/image_description.xml:0
 msgid "Tooltip"
-msgstr "Työkaluvinkki"
+msgstr "Työkaluvihje"
 
 #. module: html_editor
 #. odoo-javascript
@@ -1973,12 +1983,6 @@ msgstr "Sinun on määritettävä joko data tai url luodaksesi liitetiedoston."
 
 #. module: html_editor
 #. odoo-javascript
-#: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.xml:0
-msgid "Youku"
-msgstr "Youku"
-
-#. module: html_editor
-#. odoo-javascript
 #: code:addons/html_editor/static/src/others/embedded_components/core/video/video.xml:0
 msgid "Your browser does not support iframe."
 msgstr "Selaimesi ei tue iframea."
@@ -2029,7 +2033,7 @@ msgstr "astetta"
 #. odoo-javascript
 #: code:addons/html_editor/static/src/main/media/file_plugin.js:0
 msgid "document"
-msgstr "dokumentti"
+msgstr "asiakirja"
 
 #. module: html_editor
 #. odoo-javascript
@@ -2048,3 +2052,24 @@ msgstr "tai"
 #: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.xml:0
 msgid "videos"
 msgstr "videot"
+
+#. module: html_editor
+#. odoo-javascript
+#: code:addons/html_editor/static/src/main/table/table_picker.xml:0
+msgid "x"
+msgstr "x"
+
+#~ msgid "Back to one column"
+#~ msgstr "Takaisin yhteen sarakkeeseen"
+
+#~ msgid "Remove columns"
+#~ msgstr "Poista sarakkeet"
+
+#~ msgid "Hide Dailymotion logo"
+#~ msgstr "Piilota Dailymotion-logo"
+
+#~ msgid "Hide sharing button"
+#~ msgstr "Piilota jakopainike"
+
+#~ msgid "Youku"
+#~ msgstr "Youku"

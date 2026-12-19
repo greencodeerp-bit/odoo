@@ -150,3 +150,59 @@ QUnit.test("update presence when user status changes to away", async () => {
     advanceTime(AWAY_DELAY);
     await assertSteps(["update_presence"]);
 });
+
+QUnit.test("new tab update presence when user comes back from away", async () => {
+    // Tabs notify presence with a debounced update, and the status service skips
+    // duplicates. This test ensures a new tab that never sent presence still issues
+    // its first update (important when old tabs close and new ones replace them).
+    browser.localStorage.setItem("presence.lastPresence", Date.now() - AWAY_DELAY);
+    const pyEnv = await startServer();
+    pyEnv["res.partner"].write([pyEnv.currentPartner.id], { im_status: "offline" });
+    const tabEnv_1 = await makeTestEnv({ activateMockServer: true });
+    patchWithCleanup(tabEnv_1.services.bus_service, {
+        send: (type) => {
+            if (type === "update_presence") {
+                step("update_presence");
+            }
+        },
+    });
+    await tabEnv_1.services.bus_service.start();
+    await assertSteps(["update_presence"]);
+    const tabEnv_2 = await makeTestEnv({ activateMockServer: true });
+    patchWithCleanup(tabEnv_2.services.bus_service, {
+        send: (type) => {
+            if (type === "update_presence") {
+                step("update_presence");
+            }
+        },
+    });
+    await tabEnv_2.services.bus_service.start();
+    await assertSteps([]);
+    browser.localStorage.setItem("presence.lastPresence", Date.now()); // Simulate user presence.
+    await assertSteps(["update_presence", "update_presence"]);
+});
+
+QUnit.test("im status service doesn't confuse unset inactivity with 0", async () => {
+    const env = await makeTestEnv();
+    patchWithCleanup(env.services.bus_service, {
+        send: (type, payload) => {
+            if (type === "update_presence") {
+                assertAlmostEqual(expectedInactivityPeriod, payload.inactivity_period);
+                step("update_presence");
+            }
+        },
+    });
+    patchWithCleanup(env.services.presence, {
+        getLastPresence: () => new Date().getTime() - AWAY_DELAY,
+    });
+    let expectedInactivityPeriod = AWAY_DELAY;
+    env.services.bus_service.start();
+    await assertSteps(["update_presence"]);
+    patchWithCleanup(env.services.presence, { getInactivityPeriod: () => 0 });
+    expectedInactivityPeriod = 0;
+    document.body.click();
+    await assertSteps(["update_presence"]);
+    document.body.click();
+    await nextTick();
+    await assertSteps([]);
+});

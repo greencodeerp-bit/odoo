@@ -123,6 +123,12 @@ const CLIPBOARD_BLACKLISTS = {
     unwrap: ['.Apple-interchange-newline', 'DIV'], // These elements' children will be unwrapped.
     remove: ['META', 'STYLE', 'SCRIPT'], // These elements will be removed along with their children.
 };
+const DOMPURIFY_CONFIG = {
+    IN_PLACE: true,
+    ADD_TAGS: ["#document-fragment", "fake-el"],
+    ADD_ATTR: ["contenteditable"],
+    FORBID_ATTR: ["data-tooltip-template", "data-tooltip-info"],
+};
 export const CLIPBOARD_WHITELISTS = {
     nodes: [
         // Style
@@ -184,7 +190,7 @@ export const CLIPBOARD_WHITELISTS = {
         /^btn/,
         /^fa/,
     ],
-    attributes: ['class', 'href', 'src', 'target'],
+    attributes: ['class', 'href', 'src', 'target', 'rowspan', 'colspan'],
     styledTags: ['SPAN', 'B', 'STRONG', 'I', 'S', 'U', 'FONT', 'TD'],
 };
 
@@ -1415,11 +1421,7 @@ export class OdooEditor extends EventTarget {
                 if (this._collabClientId) {
                     const fakeNode = document.createElement('fake-el');
                     fakeNode.appendChild(node);
-                    DOMPurify.sanitize(fakeNode, {
-                        IN_PLACE: true,
-                        ADD_TAGS: ["#document-fragment", "fake-el"],
-                        ADD_ATTR: ["contenteditable"],
-                    });
+                    DOMPurify.sanitize(fakeNode, DOMPURIFY_CONFIG);
                     node = fakeNode.childNodes[0];
                     if (!node) {
                         continue;
@@ -1574,21 +1576,17 @@ export class OdooEditor extends EventTarget {
                         nodeToRemove = this.unserializeNode(mutation.node);
                         const fakeNode = document.createElement('fake-el');
                         fakeNode.appendChild(nodeToRemove);
-                        DOMPurify.sanitize(fakeNode, {
-                            IN_PLACE: true,
-                            ADD_TAGS: ["#document-fragment", "fake-el"],
-                            ADD_ATTR: ["contenteditable"],
-                        });
+                        DOMPurify.sanitize(fakeNode, DOMPURIFY_CONFIG);
                         nodeToRemove = fakeNode.childNodes[0];
                         if (!nodeToRemove) {
                             continue;
                         }
                         this.idSet(nodeToRemove);
                     }
-                    if (mutation.nextId && this.idFind(mutation.nextId)?.isConnected) {
+                    if (mutation.nextId && this.idFind(mutation.nextId)?.parentElement) {
                         const node = this.idFind(mutation.nextId);
                         node && node.before(nodeToRemove);
-                    } else if (mutation.previousId && this.idFind(mutation.previousId)?.isConnected) {
+                    } else if (mutation.previousId && this.idFind(mutation.previousId)?.parentElement) {
                         const node = this.idFind(mutation.previousId);
                         node && node.after(nodeToRemove);
                     } else {
@@ -3036,7 +3034,9 @@ export class OdooEditor extends EventTarget {
                 const sizeDelta = newSize - currentSize;
                 const currentNeighborSize = neighborRect[sizeProp];
                 const newNeighborSize = currentNeighborSize - sizeDelta;
-                const maxWidth = this.editable.clientWidth - pxToFloat(editableStyle.paddingLeft) - pxToFloat(editableStyle.paddingRight);
+                const enclosingCell = closestElement(table, "td, th");
+                const containerWidth = enclosingCell?.getBoundingClientRect().width || this.editable.clientWidth;
+                const maxWidth = containerWidth - pxToFloat(editableStyle.paddingLeft) - pxToFloat(editableStyle.paddingRight);
                 const tableRect = table.getBoundingClientRect();
                 if (newSize > MIN_SIZE &&
                     // prevent resizing horizontally beyond the bounds of
@@ -3854,11 +3854,7 @@ export class OdooEditor extends EventTarget {
     _safeSetAttribute(node, attributeName, attributeValue) {
         const clone = document.createElement(node.tagName);
         clone.setAttribute(attributeName, attributeValue);
-        DOMPurify.sanitize(clone, {
-            IN_PLACE: true,
-            ADD_TAGS: ["#document-fragment", "fake-el"],
-            ADD_ATTR: ["contenteditable"],
-        });
+        DOMPurify.sanitize(clone, DOMPURIFY_CONFIG);
         if (clone.hasAttribute(attributeName)) {
             node.setAttribute(attributeName, clone.getAttribute(attributeName));
         } else {
@@ -3993,7 +3989,23 @@ export class OdooEditor extends EventTarget {
                 this.historyRollback();
                 ev.preventDefault();
                 this._handleAutomaticLinkInsertion();
-                getDeepRange(this.editable, { select: true, correctTripleClick: true });
+                const deepRange = getDeepRange(this.editable, { correctTripleClick: true });
+                const startEl = deepRange && closestElement(deepRange.startContainer);
+                const endEl = deepRange && closestElement(deepRange.endContainer);
+                if (startEl && endEl && startEl.isContentEditable && endEl.isContentEditable) {
+                    const { startContainer, startOffset, endContainer, endOffset } = deepRange;
+                    const direction = getCursorDirection(
+                        newSelection.anchorNode,
+                        newSelection.anchorOffset,
+                        newSelection.focusNode,
+                        newSelection.focusOffset
+                    );
+                    if (direction === DIRECTIONS.RIGHT) {
+                        setSelection(startContainer, startOffset, endContainer, endOffset);
+                    } else {
+                        setSelection(endContainer, endOffset, startContainer, startOffset);
+                    }
+                }
                 // To remove only the anchor cell's content when multiple table cells are selected on Enter,
                 // we need to change the selection to focus only on the anchor cell. This can't be done in `oEnter`
                 // because `deleteRange` responsible for removing content, execute before `oEnter` in `_applyRawCommand`.
@@ -5348,12 +5360,8 @@ export class OdooEditor extends EventTarget {
                 }
             }
             // Instantiate DOMPurify with the correct window.
-            this.DOMPurify ??= DOMPurify(this.document.defaultView,);
-            this.DOMPurify.sanitize(fragment, {
-                IN_PLACE: true,
-                ADD_TAGS: ["#document-fragment", "fake-el"],
-                ADD_ATTR: ["contenteditable"],
-            });
+            this.DOMPurify ??= DOMPurify(this.document.defaultView);
+            this.DOMPurify.sanitize(fragment, DOMPURIFY_CONFIG);
             if (fragment.hasChildNodes()) {
                 this._applyCommand('insert', fragment);
             }
